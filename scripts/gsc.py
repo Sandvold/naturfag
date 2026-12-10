@@ -36,6 +36,16 @@ def clean(rows, key):
              "ctr": round(r["ctr"], 4), "position": round(r["position"], 1)} for r in rows]
 
 
+try:
+    tilgjengelige = [e["siteUrl"] for e in svc.sites().list().execute().get("siteEntry", [])]
+except Exception as e:
+    tilgjengelige = []
+    print("Kunne ikke liste eiendommer:", str(e)[:200])
+print("Service-kontoen har tilgang til:", tilgjengelige or "ingen eiendommer")
+for t in tilgjengelige:
+    if "sandvold" in t and t not in SITES:
+        SITES.insert(0, t)
+
 last_err = None
 for site in SITES:
     try:
