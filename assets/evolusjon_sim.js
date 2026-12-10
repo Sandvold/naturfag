@@ -159,6 +159,85 @@
     return g;
   }
 
+  // Prosedyregenerert tilfeldig Stillehavsøy (organisk kystlinje, varierte biomer og slyngende elv)
+  function createRandomIsland(seed) {
+    var baseSeed = (seed != null ? seed : Math.floor(Math.random() * 100000)) >>> 0;
+    for (var attempt = 0; attempt < 15; attempt++) {
+      var rng = createRng(baseSeed + attempt * 997);
+      var g = new Uint8Array(N);
+      var elev = new Float32Array(N);
+      var cx = W * (0.44 + rng() * 0.12), cy = H * (0.44 + rng() * 0.12);
+      var rx = W * (0.34 + rng() * 0.10), ry = H * (0.34 + rng() * 0.10);
+      var rot = rng() * Math.PI * 2, cosR = Math.cos(rot), sinR = Math.sin(rot);
+      var p1 = rng() * 6.28, p2 = rng() * 6.28, p3 = rng() * 6.28, p4 = rng() * 6.28;
+      var a1 = 0.12 + rng() * 0.14, a2 = 0.08 + rng() * 0.12;
+      var f1 = 2 + ((rng() * 3) | 0), f2 = 3 + ((rng() * 3) | 0);
+      // 2-3 tilfeldige biom-sentre for tydelige, varierte soner
+      var mthX = cx + (rng() - 0.5) * rx * 1.1, mthY = cy + (rng() - 0.5) * ry * 1.1;
+      var forX = cx + (rng() - 0.5) * rx * 1.2, forY = cy + (rng() - 0.5) * ry * 1.2;
+      var sndX = cx + (rng() - 0.5) * rx * 1.3, sndY = cy + (rng() - 0.5) * ry * 1.3;
+      var mthThresh = 0.42 + rng() * 0.22;
+      var dryBias = (rng() - 0.5) * 0.35;
+      var bestPeak = -1, bestElev = -9;
+
+      for (var y = 0; y < H; y++) {
+        for (var x = 0; x < W; x++) {
+          var idx = y * W + x;
+          if (x === 0 || y === 0 || x === W - 1 || y === H - 1) { g[idx] = BIOME.SEA; continue; }
+          var dx = x - cx, dy = y - cy;
+          var u = (dx * cosR - dy * sinR) / rx;
+          var v = (dx * sinR + dy * cosR) / ry;
+          var ang = Math.atan2(v, u);
+          var coast = 1.0 + a1 * Math.sin(f1 * ang + p1) + a2 * Math.cos(f2 * ang + p2);
+          var dist = Math.sqrt(u * u + v * v) / coast;
+          if (dist > 1.0) { g[idx] = BIOME.SEA; continue; }
+
+          var dm = Math.hypot((x - mthX) / rx, (y - mthY) / ry);
+          var df = Math.hypot((x - forX) / rx, (y - forY) / ry);
+          var ds = Math.hypot((x - sndX) / rx, (y - sndY) / ry);
+          var n1 = 0.18 * Math.sin(x * 0.45 + p3) * Math.cos(y * 0.45 + p4);
+          var e = (1.0 - dist) * 0.7 + Math.max(0, 1.0 - dm * 1.1) * 0.8 + n1;
+          elev[idx] = e;
+          if (e > bestElev && dist < 0.72) { bestElev = e; bestPeak = idx; }
+
+          var moist = Math.max(0, 1.0 - df * 0.95) - Math.max(0, 1.0 - ds * 0.95) + dryBias + n1;
+          if (e > mthThresh + 0.35) g[idx] = BIOME.MOUNTAIN;
+          else if (dist > 0.79 && moist < 0.15) g[idx] = BIOME.SAND;
+          else if (moist < -0.22) g[idx] = BIOME.SAND;
+          else if (moist > 0.18) g[idx] = BIOME.FOREST;
+          else g[idx] = BIOME.GRASS;
+        }
+      }
+
+      // Slyngende elv fra høyeste punkt ned mot havet
+      if (bestPeak >= 0) {
+        var rxp = bestPeak % W, ryp = (bestPeak / W) | 0;
+        var visited = new Uint8Array(N);
+        for (var step = 0; step < 45; step++) {
+          var ridx = ryp * W + rxp;
+          if (g[ridx] === BIOME.SEA) break;
+          if (step > 0) g[ridx] = BIOME.RIVER;
+          visited[ridx] = 1;
+          var bestN = -1, bestScore = 999;
+          var dirs = [[1,0],[-1,0],[0,1],[0,-1]];
+          for (var d2 = 0; d2 < 4; d2++) {
+            var nx2 = rxp + dirs[d2][0], ny2 = ryp + dirs[d2][1];
+            if (nx2 < 0 || nx2 >= W || ny2 < 0 || ny2 >= H) continue;
+            var ni2 = ny2 * W + nx2;
+            if (visited[ni2]) continue;
+            var sc = (g[ni2] === BIOME.SEA ? -5 : elev[ni2]) + (rng() - 0.5) * 0.12;
+            if (sc < bestScore) { bestScore = sc; bestN = ni2; }
+          }
+          if (bestN < 0) break;
+          rxp = bestN % W; ryp = (bestN / W) | 0;
+        }
+      }
+
+      if (validateIsland(g).ok) return g;
+    }
+    return createIslandPreset('blandet');
+  }
+
   function validateIsland(grid) {
     var counts = [0, 0, 0, 0, 0, 0], land = 0;
     for (var i = 0; i < N; i++) {
@@ -568,6 +647,7 @@
     encodeIsland: encodeIsland,
     decodeIsland: decodeIsland,
     createIslandPreset: createIslandPreset,
+    createRandomIsland: createRandomIsland,
     validateIsland: validateIsland,
     runPhase: runPhase
   };

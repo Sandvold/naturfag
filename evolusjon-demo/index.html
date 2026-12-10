@@ -106,7 +106,9 @@
       </div>
       <div class="timeline" id="timeline-bar" hidden>
         <button type="button" class="btn-primary" id="play-btn">▶ Spill av</button>
-        <button type="button" id="speed-btn">Hastighet: 4×</button>
+        <button type="button" id="step1-btn">+1 år</button>
+        <button type="button" id="step10-btn">+10 år</button>
+        <button type="button" id="speed-btn">Hastighet: 1×</button>
         <input type="range" id="year-slider" min="0" max="100" value="0" aria-label="Velg år">
         <strong id="year-label" style="min-width: 5.5em; text-align: right; font-variant-numeric: tabular-nums;">År 0 / 100</strong>
       </div>
@@ -171,7 +173,7 @@
     activeRes: null,
     yearIdx: 0,
     playing: false,
-    speed: 4,
+    speed: 1,
     raf: null,
     lastTick: 0
   };
@@ -445,7 +447,7 @@
   }
   function loop(now) {
     if (!state.playing || !state.activeRes) return;
-    var stepMs = 1000 / (state.speed * 2.5);
+    var stepMs = 1000 / (state.speed * 3);
     if (now - state.lastTick >= stepMs) {
       state.lastTick = now;
       if (state.yearIdx < state.activeRes.history.length - 1) {
@@ -495,9 +497,10 @@
           '<button type="button" id="bsize-btn">Pensel: ' + (state.brushSize === 1 ? 'Liten (1×1)' : 'Stor (3×3)') + '</button>' +
         '</div>' +
         '<div class="row">' +
-          '<span class="note">Ferdige startøyer:</span>' +
+          '<button type="button" class="btn-warn" id="rand-island-btn">🎲 Lag tilfeldig øy</button>' +
+          '<span class="note">eller mal ut fra:</span>' +
           ['blandet', 'skogoy', 'fjelloy', 'sandoy'].map(function (k) {
-            var lbl = { blandet: 'Blandet øy', skogoy: 'Skogøy', fjelloy: 'Fjelløy', sandoy: 'Sandøy' }[k];
+            var lbl = { blandet: 'Blandet', skogoy: 'Skogøy', fjelloy: 'Fjelløy', sandoy: 'Sandøy' }[k];
             return '<button type="button" data-preset="' + k + '">' + lbl + '</button>';
           }).join('') +
           '<button type="button" class="btn-primary" id="go-p2">Gå til Fase 2 (1000 hamstere) →</button>' +
@@ -506,6 +509,11 @@
         b.onclick = function () { state.brush = parseInt(b.dataset.b, 10); renderControls(); };
       });
       document.getElementById('bsize-btn').onclick = function () { state.brushSize = state.brushSize === 1 ? 2 : 1; renderControls(); };
+      document.getElementById('rand-island-btn').onclick = function () {
+        state.grid = Sim.createRandomIsland(Math.floor(Math.random() * 1000000));
+        state.res2 = state.res3 = state.res4 = state.activeRes = null;
+        redrawMapBg(); renderCanvas(); renderValidation();
+      };
       box.querySelectorAll('[data-preset]').forEach(function (b) {
         b.onclick = function () { state.grid = Sim.createIslandPreset(b.dataset.preset); state.res2 = state.res3 = state.res4 = state.activeRes = null; redrawMapBg(); renderCanvas(); renderValidation(); };
       });
@@ -521,10 +529,10 @@
     } else if (state.phase === 3) {
       box.innerHTML =
         '<div class="topbar"><div><p class="kicker">Fase 3 · Nullstilt til 1000 hamstere med variasjon</p><h2>Tilfeldige egenskaper &amp; naturlig utvalg (100 år)</h2></div>' +
-        '<div class="row"><button type="button" class="btn-primary" id="run-btn">▶ Kjør 100 år</button><button type="button" id="reseed-btn">🎲 Nytt terningkast (frø ' + state.seed + ')</button><button type="button" id="go-p4">Neste: Fase 4 (Rovfugl) →</button></div></div>' +
+        '<div class="row"><button type="button" class="btn-primary" id="run-btn">▶ Kjør 100 år</button><button type="button" id="reseed-btn">🎲 Nytt terningkast</button><button type="button" id="go-p4">Neste: Fase 4 (Rovfugl) →</button></div></div>' +
         '<div class="row">' +
           '<label style="font-size:.88rem;font-weight:700;display:flex;align-items:center;gap:8px;">Startandel per egenskap: <input type="range" id="pct-sl" min="0.5" max="5" step="0.5" value="' + (state.traitPct * 100) + '" style="accent-color:var(--primary);"><span id="pct-out">' + (state.traitPct * 100).toFixed(1).replace('.', ',') + ' %</span></label>' +
-          '<span class="note">Samme øy og samme frø som i Fase 2 (stiplet linje i grafen). Komboer oppstår ved arv!</span>' +
+          '<span class="note">Samme øy som i Fase 2 (stiplet linje i grafen). Komboer oppstår ved arv!</span>' +
         '</div>';
       document.getElementById('pct-sl').oninput = function (e) {
         state.traitPct = parseFloat(e.target.value) / 100;
@@ -584,9 +592,23 @@
     b.onclick = function () { switchPhase(parseInt(b.dataset.phase, 10)); };
   });
   document.getElementById('play-btn').onclick = function () { setPlaying(!state.playing); };
+  document.getElementById('step1-btn').onclick = function () {
+    if (!state.activeRes) return;
+    setPlaying(false);
+    state.yearIdx = Math.min(state.activeRes.history.length - 1, state.yearIdx + 1);
+    updateAll();
+  };
+  document.getElementById('step10-btn').onclick = function () {
+    if (!state.activeRes) return;
+    setPlaying(false);
+    state.yearIdx = Math.min(state.activeRes.history.length - 1, state.yearIdx + 10);
+    updateAll();
+  };
   document.getElementById('speed-btn').onclick = function () {
-    state.speed = state.speed === 1 ? 4 : (state.speed === 4 ? 12 : 1);
-    this.textContent = 'Hastighet: ' + state.speed + '×';
+    var speeds = [0.5, 1, 3, 10];
+    var idx = speeds.indexOf(state.speed);
+    state.speed = speeds[(idx + 1) % speeds.length];
+    this.textContent = 'Hastighet: ' + String(state.speed).replace('.', ',') + '×';
   };
   document.getElementById('year-slider').oninput = function (e) {
     setPlaying(false);
