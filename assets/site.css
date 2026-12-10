@@ -971,3 +971,30 @@
 
     .topnav { display: flex; flex-wrap: wrap; gap: var(--space-xs); flex-basis: 100%; }
     .topnav a { text-decoration: none; }
+
+    /* ---- Tankekart for trinn-sider (bygges av scripts/build.py fra src/maps/*.json) ---- */
+    .tree-map { display: none; position: relative; border-radius: 28px; overflow: hidden; width: 100%;
+      background: radial-gradient(120% 110% at 50% -10%, #2c2554 0%, #1a1737 55%, #121028 100%); }
+    .tree-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .tree-map svg path { fill: none; stroke: var(--tc); stroke-width: 2.2; opacity: .75; vector-effect: non-scaling-stroke; }
+    .tree-map .tn { position: absolute; transform: translate(-50%, -50%); box-sizing: border-box; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center; gap: 2px; text-decoration: none; color: #fff; background: #25214a;
+      border: 2px solid var(--tc); border-radius: 22px; padding: .5rem .8rem; line-height: 1.2; font-family: var(--font-body); }
+    .tree-map .tn b { font-size: .95rem; font-weight: 800; }
+    .tree-map .tn small { font-size: .76rem; font-weight: 500; opacity: .82; }
+    .tree-map .tn small.snart { font-size: .68rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; opacity: .9; color: var(--tc); }
+    .tree-map .center { background: var(--tc); color: #0e1220; }
+    .tree-map .center small { opacity: .85; }
+    .tree-map .topic { border-width: 2.5px; }
+    .tree-map .topic.soon { border-style: dashed; opacity: .85; }
+    .tree-map .leaf { border-radius: 999px; font-size: .84rem; font-weight: 700; padding: .38rem .6rem; background: #1d1a3d; }
+    .tree-map a.tn:hover, .tree-map a.tn:focus-visible { background: var(--tc); color: #0e1220; outline: none; }
+    .tree-map a.tn:hover small.snart, .tree-map a.tn:focus-visible small.snart { color: #0e1220; }
+    .tree-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-sm); }
+    .tree-list > li { background: var(--surface-container-low); border-left: 5px solid var(--tc); border-radius: var(--rounded-lg); padding: var(--space-md); }
+    .tree-list a.t { text-decoration: none; color: var(--on-surface); display: block; }
+    .tree-list a.t span { display: block; color: var(--on-surface-variant); font-size: .9rem; }
+    .tree-list ul { list-style: none; margin: .5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+    .tree-list ul a { display: inline-block; padding: .3rem .7rem; border-radius: 999px; background: var(--surface-container); color: var(--primary); font-weight: 700; font-size: .88rem; text-decoration: none; }
+    @media (min-width: 900px) { .tree-map { display: block; } .tree-list { display: none; } }
+    .topnav .back { margin-right: var(--space-sm); }

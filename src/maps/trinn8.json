@@ -1,0 +1,71 @@
+{
+  "center": {
+    "name": "8. trinn",
+    "short": "Hvorfor ser verden ut som den gjør?"
+  },
+  "color": "#7fdcc9",
+  "label": "Tankekart over temaene på 8. trinn",
+  "topics": [
+    {
+      "id": "kjemi",
+      "name": "Grunnleggende kjemi",
+      "short": "Hva er alt laget av?",
+      "href": "/8-trinn/kjemi/",
+      "soon": false,
+      "children": [
+        {
+          "name": "Atomer",
+          "href": "/8-trinn/kjemi/#atomer"
+        },
+        {
+          "name": "Periodesystemet",
+          "href": "/8-trinn/kjemi/#periodesystemet"
+        },
+        {
+          "name": "Oktettregelen",
+          "href": "/8-trinn/kjemi/#oktettregelen"
+        },
+        {
+          "name": "Tre bindinger",
+          "href": "/8-trinn/kjemi/#bindinger"
+        },
+        {
+          "name": "Faser og koking",
+          "href": "/8-trinn/kjemi/#faser"
+        },
+        {
+          "name": "Kjemiske reaksjoner",
+          "href": "/8-trinn/kjemi/#kjemiske-reaksjoner"
+        },
+        {
+          "name": "Massebevaring",
+          "href": "/8-trinn/kjemi/#massebevaring"
+        }
+      ]
+    },
+    {
+      "id": "platetektonikk",
+      "name": "Platetektonikk",
+      "short": "Vulkaner, jordskjelv og kontinenter i bevegelse",
+      "href": "#tema-platetektonikk",
+      "soon": true,
+      "children": []
+    },
+    {
+      "id": "celler",
+      "name": "Celler (funksjon og arv)",
+      "short": "Livets minste byggesteiner og arv",
+      "href": "#tema-celler",
+      "soon": true,
+      "children": []
+    },
+    {
+      "id": "evolusjon",
+      "name": "Evolusjon",
+      "short": "Hvordan livet har utviklet seg",
+      "href": "#tema-evolusjon",
+      "soon": true,
+      "children": []
+    }
+  ]
+}

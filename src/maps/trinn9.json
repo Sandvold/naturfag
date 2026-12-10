@@ -1,0 +1,50 @@
+{
+  "center": {
+    "name": "9. trinn",
+    "short": "Hva er liv, og hvorfor er det liv?"
+  },
+  "color": "#f0a58e",
+  "label": "Tankekart over temaene på 9. trinn",
+  "topics": [
+    {
+      "id": "okosystem",
+      "name": "Økosystemet",
+      "short": "Hvem spiser hvem i naturen?",
+      "href": "#tema-okosystem",
+      "soon": true,
+      "children": []
+    },
+    {
+      "id": "immun",
+      "name": "Immunforsvaret",
+      "short": "Kroppens forsvar og vaksiner",
+      "href": "#tema-immun",
+      "soon": true,
+      "children": []
+    },
+    {
+      "id": "nerve",
+      "name": "Nerve- og hormonsystemet",
+      "short": "Hjernen, nervene og hormonene",
+      "href": "#tema-nerve",
+      "soon": true,
+      "children": []
+    },
+    {
+      "id": "seksualitet",
+      "name": "Seksualitet",
+      "short": "Kropp, grenser og sunn helse",
+      "href": "#tema-seksualitet",
+      "soon": true,
+      "children": []
+    },
+    {
+      "id": "mer-celler",
+      "name": "Mer om celler",
+      "short": "Fotosyntese og celleånding",
+      "href": "#tema-mer-celler",
+      "soon": true,
+      "children": []
+    }
+  ]
+}

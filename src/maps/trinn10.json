@@ -1,0 +1,34 @@
+{
+  "center": {
+    "name": "10. trinn",
+    "short": "Hva er energi?"
+  },
+  "color": "#a9b2f5",
+  "label": "Tankekart over temaene på 10. trinn",
+  "topics": [
+    {
+      "id": "organisk",
+      "name": "Organisk kjemi og kjemisk energi",
+      "short": "Karbon, mat, plast og brann",
+      "href": "#tema-organisk",
+      "soon": true,
+      "children": []
+    },
+    {
+      "id": "fysikk",
+      "name": "Fysikk",
+      "short": "Bevegelses- og stillingsenergi",
+      "href": "#tema-fysikk",
+      "soon": true,
+      "children": []
+    },
+    {
+      "id": "baerekraft",
+      "name": "Bærekraft, klima og karbonkretsløpet",
+      "short": "Drivhuseffekt og renere energi",
+      "href": "#tema-baerekraft",
+      "soon": true,
+      "children": []
+    }
+  ]
+}

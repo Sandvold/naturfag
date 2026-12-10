@@ -59,6 +59,48 @@ def jsonld(cfg, page):
     return '  <script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>\n'
 
 
+def tree_map(name):
+    """Tankekart (venstre mot høyre) fra src/maps/<name>.json. Barn-noder lenker rett til undersider/dyplenker."""
+    m = json.loads(read('src', 'maps', name + '.json'))
+    has_kids = any(t['children'] for t in m['topics'])
+    rowh = 64 if has_kids else 104
+    rows = []  # y-sentre
+    ty = []
+    y = rowh / 2 + 20
+    for t in m['topics']:
+        k = max(1, len(t['children']))
+        rh = rowh if t['children'] else max(rowh, 96)   # temaer uten undertemaer trenger plass til forklaringen
+        ys = [y + i * rh for i in range(k)]
+        if not t['children']: ys = [y + (rh - rowh) / 2]
+        t['_ys'] = ys if t['children'] else []
+        ty.append(sum(ys) / len(ys)); y += k * rh
+    H = y + 20
+    cx, tx, lx = 135, (440 if has_kids else 600), 830
+    cw, tw, lw = 220, 290, 210
+    cy = (ty[0] + ty[-1]) / 2
+    px = lambda v: f'{v / 10:.2f}%'
+    py = lambda v: f'{v / H * 100:.2f}%'
+    paths, nodes, lis = [], [], []
+    def curve(x1, y1, x2, y2):
+        mx = (x1 + x2) / 2
+        return f'<path d="M{x1:.0f},{y1:.0f} C{mx:.0f},{y1:.0f} {mx:.0f},{y2:.0f} {x2:.0f},{y2:.0f}"/>'
+    nodes.append(f'<div class="tn center" style="left:{px(cx)};top:{py(cy)};width:{px(cw)}"><b>{esc(m["center"]["name"])}</b><small>{esc(m["center"]["short"])}</small></div>')
+    for t, yy in zip(m['topics'], ty):
+        cls = 'tn topic' + (' soon' if t['soon'] else '')
+        paths.append(curve(cx + cw / 2, cy, tx - tw / 2, yy))
+        soon = '<small class="snart">Kommer snart</small>' if t['soon'] else ''
+        nodes.append(f'<a class="{cls}" href="{t["href"]}" style="left:{px(tx)};top:{py(yy)};width:{px(tw)}"><b>{esc(t["name"])}</b><small>{esc(t["short"])}</small>{soon}</a>')
+        sub = ''
+        for c, cy2 in zip(t['children'], t['_ys']):
+            paths.append(curve(tx + tw / 2, yy, lx - lw / 2, cy2))
+            nodes.append(f'<a class="tn leaf" href="{c["href"]}" style="left:{px(lx)};top:{py(cy2)};width:{px(lw)}">{esc(c["name"])}</a>')
+            sub += f'<li><a href="{c["href"]}">{esc(c["name"])}</a></li>'
+        lis.append(f'<li><a class="t" href="{t["href"]}"><b>{esc(t["name"])}</b> <span>{esc(t["short"])}</span></a>' + (f'<ul>{sub}</ul>' if sub else '') + '</li>')
+    svg = f'<svg viewBox="0 0 1000 {H:.0f}" preserveAspectRatio="none" aria-hidden="true">' + ''.join(paths) + '</svg>'
+    return (f'<div class="tree-map" style="--tc:{m["color"]};aspect-ratio:1000/{H:.0f}" role="group" aria-label="{esc(m["label"])}">{svg}' + ''.join(nodes) + '</div>\n'
+            f'      <ul class="tree-list" style="--tc:{m["color"]}" aria-label="{esc(m["label"])}">' + ''.join(lis) + '</ul>')
+
+
 def build():
     cfg = json.loads(read('src', 'pages.json'))
     layout = read('src', 'layout.html')
@@ -72,6 +114,13 @@ def build():
     tops = [p for p in cfg['pages'] if p.get('topnav')]
     def topnav(page):
         out = []
+        cr = page.get('crumbs') or []
+        if page['path'] != '/' and not page.get('noindex'):
+            if len(cr) >= 2:
+                href, label = cr[-2][1], cr[-2][0]
+            else:
+                href, label = '/', 'forsiden'
+            out.append(f'<a class="btn btn-secondary btn-sm back" href="{href}">← Tilbake til {esc(label)}</a>')
         for t in tops:
             cur = page['path'] == t['path'] or (t['path'] != '/' and page['path'].startswith(t['path']))
             cls = 'btn btn-primary btn-sm' if cur else 'btn btn-soft btn-sm'
@@ -81,6 +130,8 @@ def build():
     css_v, core_v = ver('assets/site.css'), ver('assets/core.js')
     for page in cfg['pages']:
         body = read('src', 'pages', page['body'] + '.html').rstrip('\n')
+        import re as _re
+        body = _re.sub(r'\{\{map:(\w+)\}\}', lambda mo: tree_map(mo.group(1)), body)
         scripts = ''.join(f'  <script src="/assets/{n}.js?v={ver(f"assets/{n}.js")}"></script>\n' for n in page.get('scripts', []))
         legacy = ''
         if page.get('legacy'):
