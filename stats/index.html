@@ -23,6 +23,17 @@
   button[aria-pressed="true"] { background: var(--neon); color: #07131a; }
   button:focus-visible, a:focus-visible { outline: 3px solid #ffd23f; outline-offset: 3px; }
   .note { color: var(--dim); font-size: .92rem; max-width: 52ch; margin: 0 auto; }
+  .gsc { border: 2px solid var(--neon2); border-radius: 28px; padding: 24px 18px; background: rgb(8 7 24 / .7); box-shadow: 0 0 16px rgb(255 79 216 / .4), inset 0 0 20px rgb(255 79 216 / .12); text-align: left; display: grid; gap: 18px; }
+  .gsc h2 { margin: 0; font-size: .85rem; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); text-align: center; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; text-align: center; }
+  .kpi b { display: block; font-size: 1.9rem; font-weight: 900; color: #fff; text-shadow: 0 0 10px var(--neon2); }
+  .kpi span { font-size: .8rem; color: var(--dim); }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  th { text-align: left; color: var(--dim); font-weight: 500; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; padding: 4px 6px; }
+  td { padding: 7px 6px; border-top: 1px solid rgb(255 255 255 / .08); word-break: break-word; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tw { overflow-x: auto; }
+  .gsc[hidden] { display: none; }
   @keyframes flicker { 0%, 92%, 100% { opacity: 1; } 93% { opacity: .82; } 94% { opacity: 1; } 96% { opacity: .9; } }
   @media (prefers-reduced-motion: reduce) { .num { animation: none; } }
 </style>
@@ -34,6 +45,13 @@
     <div class="label">Sidevisninger totalt</div>
     <div class="num" id="total">···</div>
     <div class="sub"><span class="chip" id="today">i dag: ···</span></div>
+  </section>
+  <section class="gsc" id="gsc" hidden aria-label="Søkestatistikk fra Google">
+    <h2>Google-søk siste 28 dager</h2>
+    <div class="kpis" id="kpis"></div>
+    <div class="tw"><table><thead><tr><th>Søkeord</th><th class="n">Klikk</th><th class="n">Visn.</th><th class="n">Pos.</th></tr></thead><tbody id="qrows"></tbody></table></div>
+    <div class="tw"><table><thead><tr><th>Side</th><th class="n">Klikk</th><th class="n">Visn.</th><th class="n">Pos.</th></tr></thead><tbody id="prows"></tbody></table></div>
+    <p class="note" id="gscnote"></p>
   </section>
   <section class="row">
     <button type="button" id="skip" aria-pressed="false">Ikke tell mine besøk</button>
@@ -52,6 +70,14 @@
   var d = new Date(), iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   get(base + "TOTAL.json", function (n) { countUp(tot, n); }, function () { tot.textContent = "–"; document.querySelector(".label").textContent = "Telleren er ikke slått på i GoatCounter ennå"; });
   get(base + "TOTAL.json?start=" + iso + "&end=" + iso, function (n) { today.textContent = "i dag: " + fmt(n); }, function () { today.hidden = true; });
+  fetch("gsc.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (g) {
+    var esc = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    document.getElementById("gsc").hidden = false;
+    document.getElementById("kpis").innerHTML = [[fmt(g.clicks), "klikk"], [fmt(g.impressions), "visninger"], [(g.ctr * 100).toFixed(1).replace(".", ",") + " %", "klikkrate"], [g.position === null ? "–" : String(g.position).replace(".", ","), "snittposisjon"]].map(function (k) { return '<div class="kpi"><b>' + k[0] + "</b><span>" + k[1] + "</span></div>"; }).join("");
+    function rows(list, key, id, short) { document.getElementById(id).innerHTML = list.length ? list.map(function (r) { var t = short ? r[key].replace(/^https?:\/\/naturfag\.sandvold\.as/, "") || "/" : r[key]; return "<tr><td>" + esc(t) + '</td><td class="n">' + fmt(r.clicks) + '</td><td class="n">' + fmt(r.impressions) + '</td><td class="n">' + String(r.position).replace(".", ",") + "</td></tr>"; }).join("") : '<tr><td colspan="4">Ingen data ennå</td></tr>'; }
+    rows(g.queries, "query", "qrows", false); rows(g.pages, "page", "prows", true);
+    document.getElementById("gscnote").textContent = "Periode " + g.from + " til " + g.to + ". Google melder med 2–3 dagers forsinkelse. Oppdatert " + g.updated + ".";
+  }).catch(function () {});
   var btn = document.getElementById("skip"), note = document.getElementById("skipnote");
   function paint() { var on = false; try { on = localStorage.getItem("skipgc") === "t"; } catch (e) {} btn.setAttribute("aria-pressed", String(on)); btn.textContent = on ? "Dine besøk telles ikke (trykk for å telle igjen)" : "Ikke tell mine besøk"; note.textContent = on ? "Denne nettleseren er utelukket fra statistikken." : "Gjelder bare denne nettleseren på denne enheten."; }
   btn.addEventListener("click", function () { try { if (localStorage.getItem("skipgc") === "t") localStorage.removeItem("skipgc"); else localStorage.setItem("skipgc", "t"); } catch (e) { note.textContent = "Nettleseren tillater ikke lagring her."; return; } paint(); });
