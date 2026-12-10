@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hamsterøya (demo) · Evolusjon 8. trinn | Naturfag-laben</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f8f7; --surface: #ffffff; --soft: #ebf3f1; --soft2: #dfece9;
+    --ink: #13262b; --ink2: #4b656c; --line: #d4e3e0;
+    --primary: #0b7a6c; --primary-soft: #e2f5f1;
+    --sec: #6d48a3; --sec-soft: #f0e9fa;
+    --sky: #0077a8; --sky-soft: #e3f3fa;
+    --ok: #157336; --ok-soft: #dcfce7;
+    --warn: #9a5b00; --warn-soft: #fef3c7;
+    --bad: #b91c1c; --bad-soft: #fee2e2;
+    --radius: 18px; --shadow: 0 6px 24px rgb(19 38 43 / .07);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'DM Sans', system-ui, sans-serif; line-height: 1.5; padding: 16px max(12px, env(safe-area-inset-left)) 40px; }
+  .shell { max-width: 1180px; margin: 0 auto; display: grid; gap: 16px; }
+  .shell * { min-width: 0; }
+  .card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 20px; display: grid; gap: 14px; }
+  .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .kicker { margin: 0; font-size: .76rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); }
+  h1 { margin: 2px 0 0; font-size: clamp(1.35rem, 1rem + 1.2vw, 1.85rem); font-weight: 900; letter-spacing: -.025em; }
+  h2 { margin: 0; font-size: 1.08rem; font-weight: 800; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn, button { font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; border-radius: 999px; padding: 8px 14px; min-height: 38px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: background .15s, border-color .15s; }
+  .btn:hover, button:hover { background: var(--soft); border-color: var(--primary); }
+  .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn-primary:hover { background: #096458; border-color: #096458; color: #fff; }
+  .btn-warn { background: var(--warn-soft); border-color: #f59e0b; color: var(--warn); }
+  .btn.active, button.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .phases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .phase-btn { border-radius: 14px; padding: 10px 12px; text-align: left; display: grid; gap: 2px; background: var(--soft); border: 2px solid transparent; }
+  .phase-btn small { font-size: .75rem; font-weight: 700; opacity: .78; }
+  .phase-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .phase-btn.active small { color: #d8f7f1; }
+
+  .main-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 920px) {
+    .main-grid { grid-template-columns: 1fr; }
+    .phases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .canvas-wrap { position: relative; border-radius: 14px; overflow: hidden; border: 2px solid var(--line); background: #0e7490; touch-action: none; }
+  canvas { display: block; width: 100%; height: auto; cursor: crosshair; }
+  .swatch { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex: none; border: 1px solid rgb(0 0 0 / .2); }
+  .pill { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; font-weight: 800; padding: 4px 11px; border-radius: 999px; background: var(--soft); color: var(--ink); }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); }
+  .pill.warn { background: var(--warn-soft); color: var(--warn); }
+  .pill.bad { background: var(--bad-soft); color: var(--bad); }
+  .stats-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .stat { background: var(--soft); border-radius: 12px; padding: 10px 12px; }
+  .stat span { display: block; font-size: .74rem; font-weight: 700; color: var(--ink2); text-transform: uppercase; letter-spacing: .04em; }
+  .stat b { font-size: 1.35rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .chart-box { background: var(--soft); border-radius: 14px; padding: 12px 14px; display: grid; gap: 6px; }
+  .chart-box svg { width: 100%; height: 145px; display: block; overflow: visible; }
+  .timeline { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: var(--soft); border-radius: 14px; padding: 10px 14px; }
+  .timeline input[type=range] { flex: 1; min-width: 140px; accent-color: var(--primary); }
+  .log-box { background: var(--primary-soft); border-left: 4px solid var(--primary); border-radius: 10px; padding: 10px 14px; font-size: .9rem; font-weight: 600; color: var(--ink); }
+  .note { margin: 0; font-size: .84rem; color: var(--ink2); }
+  .trait-chip { padding: 5px 10px; font-size: .8rem; min-height: 32px; }
+  .trait-chip.hl { box-shadow: 0 0 0 2.5px var(--ink); }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="card topbar">
+    <div>
+      <p class="kicker">Tidlig demo · Evolusjon 8. trinn (NAT01-05)</p>
+      <h1>Hamsterøya — naturlig utvalg i sanntid</h1>
+    </div>
+    <div class="row">
+      <a class="btn" href="/8-trinn/">← Til 8. trinn</a>
+      <button type="button" id="copy-url-btn">Kopier øylenke</button>
+    </div>
+  </header>
+
+  <!-- 4-fase velger -->
+  <nav class="phases" aria-label="Spillfaser">
+    <button type="button" class="phase-btn active" data-phase="1"><small>Fase 1 · Time 1</small><strong>Design øya</strong></button>
+    <button type="button" class="phase-btn" data-phase="2"><small>Fase 2 · Time 2</small><strong>1000 vanlige (100 år)</strong></button>
+    <button type="button" class="phase-btn" data-phase="3"><small>Fase 3 · Time 3</small><strong>Variasjon &amp; utvalg</strong></button>
+    <button type="button" class="phase-btn" data-phase="4"><small>Fase 4 · Time 4</small><strong>Rovfugler kommer!</strong></button>
+  </nav>
+
+  <!-- Fase-kontroller -->
+  <section class="card" id="phase-controls"></section>
+
+  <!-- Hovedområde: Kart + Grafer -->
+  <section class="main-grid">
+    <div class="card">
+      <div class="topbar">
+        <h2 id="map-heading">Øykart (32 × 22 ruter)</h2>
+        <div class="row" id="highlight-bar"></div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="island-canvas" width="640" height="440" aria-label="Interaktivt øykart for Hamsterøya"></canvas>
+      </div>
+      <div class="timeline" id="timeline-bar" hidden>
+        <button type="button" class="btn-primary" id="play-btn">▶ Spill av</button>
+        <button type="button" id="speed-btn">Hastighet: 4×</button>
+        <input type="range" id="year-slider" min="0" max="100" value="0" aria-label="Velg år">
+        <strong id="year-label" style="min-width: 5.5em; text-align: right; font-variant-numeric: tabular-nums;">År 0 / 100</strong>
+      </div>
+      <div class="log-box" id="auto-log">Tegn øya di med minst 3 biomer, eller velg en ferdig øy over, og gå videre til Fase 2!</div>
+    </div>
+
+    <div class="card">
+      <div class="stats-strip">
+        <div class="stat"><span>Bestand</span><b id="k-pop">–</b></div>
+        <div class="stat"><span>Født i år</span><b id="k-born">–</b></div>
+        <div class="stat"><span>Døde i år</span><b id="k-dead">–</b></div>
+        <div class="stat"><span>Komboer</span><b id="k-combo">–</b></div>
+      </div>
+
+      <div class="chart-box">
+        <div class="topbar">
+          <strong style="font-size: .88rem;">Total bestand over tid</strong>
+          <span class="note" id="pop-legend">Stiplet = Fase 2</span>
+        </div>
+        <svg id="pop-svg" viewBox="0 0 420 140" role="img" aria-label="Graf over total hamsterbestand"></svg>
+      </div>
+
+      <div class="chart-box">
+        <div class="topbar">
+          <strong style="font-size: .88rem;">Andel egenskaper (%)</strong>
+          <div class="row" id="biome-filter"></div>
+        </div>
+        <svg id="trait-svg" viewBox="0 0 420 140" role="img" aria-label="Graf over andel egenskaper i bestanden"></svg>
+      </div>
+
+      <div class="chart-box">
+        <div class="topbar">
+          <strong style="font-size: .88rem;">Dødsårsaker dette året</strong>
+          <span class="note" id="death-summary">Sult · Kulde · Tørst · Rovfugl · Alder</span>
+        </div>
+        <div id="death-bars" style="display: grid; gap: 6px; font-size: .82rem;"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="/assets/evolusjon_sim.js"></script>
+<script>
+(function () {
+  var Sim = window.HamsterSim;
+  var BIOME_COLOR = ['#0e7490', '#86efac', '#15803d', '#94a3b8', '#fde68a', '#38bdf8'];
+  var DEATH_COLORS = { hunger: '#d97706', cold: '#2563eb', thirst: '#ea580c', predator: '#dc2626', oldAge: '#64748b' };
+  var DEATH_NAMES = { hunger: 'Sult', cold: 'Kulde', thirst: 'Tørst/varme', predator: 'Rovfugl', oldAge: 'Alderdom' };
+
+  var state = {
+    phase: 1,
+    grid: Sim.createIslandPreset('blandet'),
+    brush: Sim.BIOME.FOREST,
+    brushSize: 2,
+    seed: 42,
+    traitPct: 0.01,
+    highlightTrait: -1, // -1 = alle
+    biomeFilter: 0,     // 0 = hele øya, 1..5 = spesifikt biom
+    res2: null,
+    res3: null,
+    res4: null,
+    activeRes: null,
+    yearIdx: 0,
+    playing: false,
+    speed: 4,
+    raf: null,
+    lastTick: 0
+  };
+
+  // Last øy fra URL-hash hvis tilgjengelig
+  (function loadHash() {
+    var m = location.hash.match(/o=([A-Za-z0-9_-]+)/);
+    if (m) {
+      var dec = Sim.decodeIsland(m[1]);
+      if (dec) state.grid = dec;
+    }
+    var ms = location.hash.match(/s=(\d+)/);
+    if (ms) state.seed = parseInt(ms[1], 10) || 42;
+  })();
+
+  function syncUrl() {
+    var code = Sim.encodeIsland(state.grid);
+    try { history.replaceState(null, '', '#o=' + code + '&s=' + state.seed); } catch (e) {}
+  }
+
+  // Offscreen canvas for rask bakgrunnstegning
+  var canvas = document.getElementById('island-canvas');
+  var ctx = canvas.getContext('2d');
+  var bgCanvas = document.createElement('canvas');
+  bgCanvas.width = canvas.width; bgCanvas.height = canvas.height;
+  var bgCtx = bgCanvas.getContext('2d');
+  var CW = canvas.width / Sim.W, CH = canvas.height / Sim.H;
+
+  function redrawMapBg() {
+    for (var y = 0; y < Sim.H; y++) {
+      for (var x = 0; x < Sim.W; x++) {
+        var b = state.grid[y * Sim.W + x];
+        bgCtx.fillStyle = BIOME_COLOR[b];
+        bgCtx.fillRect(x * CW, y * CH, CW + 0.5, CH + 0.5);
+        // Enkel tekstur for lesbarhet (også for fargeblinde)
+        if (b === Sim.BIOME.FOREST) {
+          bgCtx.fillStyle = '#14532d';
+          bgCtx.beginPath(); bgCtx.arc(x * CW + CW * 0.5, y * CH + CH * 0.5, 3.2, 0, Math.PI * 2); bgCtx.fill();
+        } else if (b === Sim.BIOME.MOUNTAIN) {
+          bgCtx.fillStyle = '#64748b';
+          bgCtx.beginPath(); bgCtx.moveTo(x * CW + CW * 0.5, y * CH + 4); bgCtx.lineTo(x * CW + CW - 4, y * CH + CH - 4); bgCtx.lineTo(x * CW + 4, y * CH + CH - 4); bgCtx.closePath(); bgCtx.fill();
+        } else if (b === Sim.BIOME.RIVER) {
+          bgCtx.fillStyle = '#e0f2fe';
+          bgCtx.fillRect(x * CW + 4, y * CH + CH * 0.45, CW - 8, 2);
+        }
+      }
+    }
+    syncUrl();
+  }
+
+  function renderCanvas() {
+    ctx.drawImage(bgCanvas, 0, 0);
+    if (!state.activeRes || state.phase === 1) return;
+    var frame = state.activeRes.history[state.yearIdx];
+    if (!frame) return;
+    var snap = frame.snap;
+    var hl = state.highlightTrait;
+    for (var i = 0; i < snap.length; i++) {
+      var packed = snap[i];
+      var tile = packed & 1023;
+      var tr = (packed >> 10) & 63;
+      var gx = tile % Sim.W, gy = (tile / Sim.W) | 0;
+      // Deterministisk jitter per indeks så prikkene fyller ruta fint
+      var jx = ((i * 73) % 13) / 13 * (CW - 5) + 2.5;
+      var jy = ((i * 41) % 11) / 11 * (CH - 5) + 2.5;
+      var px = gx * CW + jx, py = gy * CH + jy;
+
+      var hasHl = hl >= 0 && (tr & (1 << hl));
+      if (hl >= 0 && !hasHl) {
+        ctx.fillStyle = 'rgba(19, 38, 43, 0.22)';
+        ctx.fillRect(px - 1.5, py - 1.5, 3, 3);
+      } else {
+        var col = '#f97316'; // gyllenoransje standard
+        if (hasHl) col = Sim.TRAIT_LIST[hl].color;
+        else if (tr & Sim.TRAIT.CAMO) col = '#0d9488';
+        else if (tr & Sim.TRAIT.FUR) col = '#2563eb';
+        else if (tr & Sim.TRAIT.CLIMB) col = '#16a34a';
+        else if (tr & Sim.TRAIT.DIG) col = '#9333ea';
+        else if (tr & Sim.TRAIT.WATER) col = '#d97706';
+        else if (tr & Sim.TRAIT.BLIND) col = '#dc2626';
+        ctx.fillStyle = col;
+        var sz = hasHl ? 5 : 3.6;
+        ctx.beginPath(); ctx.arc(px, py, sz * 0.55, 0, Math.PI * 2); ctx.fill();
+        if (hasHl) {
+          ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.stroke();
+        }
+      }
+    }
+    // Rovfugl-skygger i Fase 4
+    if (state.phase === 4 && state.yearIdx > 0) {
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.35)';
+      for (var r = 0; r < 5; r++) {
+        var rx = ((state.yearIdx * 23 + r * 137) % (canvas.width - 40)) + 20;
+        var ry = ((state.yearIdx * 17 + r * 89) % (canvas.height - 40)) + 20;
+        ctx.beginPath();
+        ctx.moveTo(rx - 14, ry + 4); ctx.quadraticCurveTo(rx - 5, ry - 6, rx, ry);
+        ctx.quadraticCurveTo(rx + 5, ry - 6, rx + 14, ry + 4);
+        ctx.quadraticCurveTo(rx + 5, ry, rx, ry + 4);
+        ctx.quadraticCurveTo(rx - 5, ry, rx - 14, ry + 4);
+        ctx.fill();
+      }
+    }
+  }
+
+  // Maling på øya i Fase 1
+  var painting = false;
+  function paintAt(ev) {
+    if (state.phase !== 1) return;
+    var rect = canvas.getBoundingClientRect();
+    var cx = ((ev.clientX - rect.left) / rect.width) * Sim.W;
+    var cy = ((ev.clientY - rect.top) / rect.height) * Sim.H;
+    var gx = Math.floor(cx), gy = Math.floor(cy);
+    var r = state.brushSize === 1 ? 0 : 1;
+    for (var dy = -r; dy <= r; dy++) {
+      for (var dx = -r; dx <= r; dx++) {
+        var nx = gx + dx, ny = gy + dy;
+        if (nx >= 1 && nx < Sim.W - 1 && ny >= 1 && ny < Sim.H - 1) {
+          state.grid[ny * Sim.W + nx] = state.brush;
+        }
+      }
+    }
+    state.res2 = state.res3 = state.res4 = state.activeRes = null;
+    redrawMapBg();
+    renderCanvas();
+    renderValidation();
+  }
+  canvas.addEventListener('pointerdown', function (e) { painting = true; canvas.setPointerCapture(e.pointerId); paintAt(e); });
+  canvas.addEventListener('pointermove', function (e) { if (painting) paintAt(e); });
+  canvas.addEventListener('pointerup', function () { painting = false; });
+
+  function renderValidation() {
+    var el = document.getElementById('val-pill');
+    if (!el) return;
+    var v = Sim.validateIsland(state.grid);
+    if (v.ok) {
+      el.className = 'pill ok';
+      el.textContent = '✓ Godkjent øy (' + v.land + ' landruter, ' + Math.round(v.toughPct * 100) + ' % krevende)';
+    } else {
+      el.className = 'pill warn';
+      el.textContent = '⚠ ' + v.messages[0];
+    }
+  }
+
+  function renderCharts() {
+    var popSvg = document.getElementById('pop-svg');
+    var trSvg = document.getElementById('trait-svg');
+    var deathBars = document.getElementById('death-bars');
+    if (!state.activeRes) {
+      popSvg.innerHTML = '<text x="210" y="75" text-anchor="middle" fill="#4b656c" font-size="13">Start en simulering for å se bestandsgrafen</text>';
+      trSvg.innerHTML = '<text x="210" y="75" text-anchor="middle" fill="#4b656c" font-size="13">Andel av hver egenskap vises her</text>';
+      deathBars.innerHTML = '<p class="note">Ingen data ennå.</p>';
+      ['k-pop', 'k-born', 'k-dead', 'k-combo'].forEach(function (id) { document.getElementById(id).textContent = '–'; });
+      return;
+    }
+
+    var hist = state.activeRes.history;
+    var cur = hist[state.yearIdx];
+    var dSum = cur.deaths.hunger + cur.deaths.cold + cur.deaths.thirst + cur.deaths.predator + cur.deaths.oldAge;
+    document.getElementById('k-pop').textContent = cur.total;
+    document.getElementById('k-born').textContent = cur.births;
+    document.getElementById('k-dead').textContent = dSum;
+    document.getElementById('k-combo').textContent = cur.total ? Math.round((cur.combos / cur.total) * 100) + ' %' : '0 %';
+
+    // 1. Bestandsgraf
+    var W = 420, H = 135, pL = 34, pR = 10, pT = 10, pB = 22, cw = W - pL - pR, ch = H - pT - pB;
+    var maxP = 1100;
+    for (var i = 0; i < hist.length; i++) if (hist[i].total > maxP) maxP = hist[i].total;
+    var refLine = '';
+    if (state.phase === 3 && state.res2) {
+      var rPts = state.res2.history.map(function (h, idx) {
+        return (pL + (idx / 100) * cw).toFixed(1) + ',' + (pT + ch - (h.total / maxP) * ch).toFixed(1);
+      }).join(' ');
+      refLine = '<polyline fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4" points="' + rPts + '"/>';
+    }
+    var pts = [];
+    for (var j = 0; j <= state.yearIdx; j++) {
+      pts.push((pL + (j / (hist.length - 1)) * cw).toFixed(1) + ',' + (pT + ch - (hist[j].total / maxP) * ch).toFixed(1));
+    }
+    var curX = pL + (state.yearIdx / (hist.length - 1)) * cw;
+    var curY = pT + ch - (cur.total / maxP) * ch;
+    var yearOff = state.phase === 4 ? 100 : 0;
+    popSvg.innerHTML =
+      '<line x1="' + pL + '" y1="' + (pT + ch) + '" x2="' + (W - pR) + '" y2="' + (pT + ch) + '" stroke="#cbd5e1"/>' +
+      '<text x="' + (pL - 5) + '" y="' + (pT + 6) + '" text-anchor="end" font-size="11" fill="#4b656c">' + maxP + '</text>' +
+      '<text x="' + (pL - 5) + '" y="' + (pT + ch + 3) + '" text-anchor="end" font-size="11" fill="#4b656c">0</text>' +
+      '<text x="' + pL + '" y="' + (H - 4) + '" font-size="11" fill="#4b656c">År ' + yearOff + '</text>' +
+      '<text x="' + (W - pR) + '" y="' + (H - 4) + '" text-anchor="end" font-size="11" fill="#4b656c">År ' + (yearOff + 100) + '</text>' +
+      refLine +
+      '<polyline fill="none" stroke="#0b7a6c" stroke-width="2.8" stroke-linejoin="round" points="' + pts.join(' ') + '"/>' +
+      '<circle cx="' + curX.toFixed(1) + '" cy="' + curY.toFixed(1) + '" r="4.5" fill="#0b7a6c"/>';
+
+    // 2. Egenskapsgraf (%) filtrert på valgt biom
+    var bf = state.biomeFilter;
+    var tLines = '';
+    for (var t = 0; t < Sim.TRAIT_LIST.length; t++) {
+      var tPts = [];
+      for (var y = 0; y <= state.yearIdx; y++) {
+        var hy = hist[y];
+        var denom = bf === 0 ? hy.total : hy.biomeCounts[bf];
+        var num = bf === 0 ? hy.traitCounts[t] : hy.biomeTraits[bf][t];
+        var pct = denom > 0 ? (num / denom) : 0;
+        tPts.push((pL + (y / (hist.length - 1)) * cw).toFixed(1) + ',' + (pT + ch - pct * ch).toFixed(1));
+      }
+      var op = (state.highlightTrait === -1 || state.highlightTrait === t) ? 1 : 0.2;
+      var sw = state.highlightTrait === t ? 3.2 : 2;
+      tLines += '<polyline fill="none" stroke="' + Sim.TRAIT_LIST[t].color + '" stroke-width="' + sw + '" opacity="' + op + '" points="' + tPts.join(' ') + '"/>';
+    }
+    trSvg.innerHTML =
+      '<line x1="' + pL + '" y1="' + (pT + ch) + '" x2="' + (W - pR) + '" y2="' + (pT + ch) + '" stroke="#cbd5e1"/>' +
+      '<line x1="' + pL + '" y1="' + (pT + ch * 0.5) + '" x2="' + (W - pR) + '" y2="' + (pT + ch * 0.5) + '" stroke="#e2e8f0" stroke-dasharray="3 3"/>' +
+      '<text x="' + (pL - 5) + '" y="' + (pT + 6) + '" text-anchor="end" font-size="11" fill="#4b656c">100%</text>' +
+      '<text x="' + (pL - 5) + '" y="' + (pT + ch * 0.5 + 3) + '" text-anchor="end" font-size="11" fill="#4b656c">50%</text>' +
+      '<text x="' + (pL - 5) + '" y="' + (pT + ch + 3) + '" text-anchor="end" font-size="11" fill="#4b656c">0%</text>' +
+      tLines;
+
+    // 3. Dødsårsaker dette året
+    var keys = ['hunger', 'cold', 'thirst', 'predator', 'oldAge'];
+    deathBars.innerHTML = keys.map(function (k) {
+      var n = cur.deaths[k] || 0;
+      var pct = dSum ? Math.round((n / dSum) * 100) : 0;
+      return '<div style="display:grid;grid-template-columns:86px 1fr 48px;gap:8px;align-items:center;">' +
+        '<span>' + DEATH_NAMES[k] + '</span>' +
+        '<div style="height:9px;background:#dfece9;border-radius:99px;overflow:hidden;"><div style="height:100%;width:' + pct + '%;background:' + DEATH_COLORS[k] + ';border-radius:99px;"></div></div>' +
+        '<strong style="text-align:right;font-variant-numeric:tabular-nums;">' + n + '</strong></div>';
+    }).join('');
+
+    // Auto-logg uten forbudte ord (aldri trengte/ville/lærte)
+    var log = document.getElementById('auto-log');
+    if (cur.total === 0) {
+      log.textContent = 'År ' + (yearOff + state.yearIdx) + ': Bestanden døde ut på øya. I Fase 4 kan du teste «Parallell verden» for å se effekten av eksisterende variasjon.';
+    } else if (state.phase === 2) {
+      log.textContent = 'År ' + state.yearIdx + ': ' + cur.total + ' vanlige hamstere lever på øya (uten spesielle egenskaper). Se i dødsårsakene hvorfor noen dør.';
+    } else {
+      var topT = -1, topPct = 0;
+      var den = bf === 0 ? cur.total : cur.biomeCounts[bf];
+      for (var ti = 0; ti < 5; ti++) {
+        var nm = bf === 0 ? cur.traitCounts[ti] : cur.biomeTraits[bf][ti];
+        var pc = den > 0 ? Math.round((nm / den) * 100) : 0;
+        if (pc > topPct) { topPct = pc; topT = ti; }
+      }
+      var area = bf === 0 ? 'hele øya' : Sim.BIOME_NAMES[bf].toLowerCase();
+      log.textContent = 'År ' + (yearOff + state.yearIdx) + ': ' + cur.total + ' hamstere. ' +
+        (topT >= 0 && topPct >= 10
+          ? Sim.TRAIT_LIST[topT].name + ' finnes nå hos ' + topPct + ' % i ' + area + ' fordi bærere overlevde og fikk flere unger.'
+          : 'Egenskapene er fortsatt sjeldne i ' + area + '.');
+    }
+  }
+
+  function updateAll() {
+    var tl = document.getElementById('timeline-bar');
+    tl.hidden = !state.activeRes || state.phase === 1;
+    if (state.activeRes) {
+      var sl = document.getElementById('year-slider');
+      sl.max = state.activeRes.history.length - 1;
+      sl.value = state.yearIdx;
+      var off = state.phase === 4 ? 100 : 0;
+      document.getElementById('year-label').textContent = 'År ' + (off + state.yearIdx) + ' / ' + (off + state.activeRes.history.length - 1);
+    }
+    renderCanvas();
+    renderCharts();
+  }
+
+  function setPlaying(on) {
+    state.playing = on;
+    document.getElementById('play-btn').textContent = on ? '⏸ Pause' : '▶ Spill av';
+    if (on) {
+      if (state.activeRes && state.yearIdx >= state.activeRes.history.length - 1) state.yearIdx = 0;
+      state.lastTick = performance.now();
+      requestAnimationFrame(loop);
+    }
+  }
+  function loop(now) {
+    if (!state.playing || !state.activeRes) return;
+    var stepMs = 1000 / (state.speed * 2.5);
+    if (now - state.lastTick >= stepMs) {
+      state.lastTick = now;
+      if (state.yearIdx < state.activeRes.history.length - 1) {
+        state.yearIdx++;
+        updateAll();
+      } else {
+        setPlaying(false);
+        return;
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+
+  function runCurrentPhase(opts) {
+    opts = opts || {};
+    setPlaying(false);
+    if (state.phase === 2) {
+      state.res2 = Sim.runPhase(state.grid, { seed: state.seed, phase: 2, years: 100 });
+      state.activeRes = state.res2;
+    } else if (state.phase === 3) {
+      if (!state.res2) state.res2 = Sim.runPhase(state.grid, { seed: state.seed, phase: 2, years: 100 });
+      state.res3 = Sim.runPhase(state.grid, { seed: state.seed, phase: 3, years: 100, traitPct: state.traitPct });
+      state.activeRes = state.res3;
+    } else if (state.phase === 4) {
+      if (!state.res3) state.res3 = Sim.runPhase(state.grid, { seed: state.seed, phase: 3, years: 100, traitPct: state.traitPct });
+      state.res4 = Sim.runPhase(state.grid, {
+        seed: state.seed + 1000, phase: 4, years: 100,
+        startState: opts.fromPhase2 ? state.res2.endState : state.res3.endState,
+        injectDefense: !!opts.injectDefense, injectPct: 0.015
+      });
+      state.activeRes = state.res4;
+    }
+    state.yearIdx = 0;
+    updateAll();
+    setPlaying(true);
+  }
+
+  function renderControls() {
+    var box = document.getElementById('phase-controls');
+    if (state.phase === 1) {
+      box.innerHTML =
+        '<div class="topbar"><div><p class="kicker">Fase 1 · Øy-byggeren</p><h2>Mal din egen øy i Stillehavet</h2></div><span class="pill ok" id="val-pill"></span></div>' +
+        '<div class="row" id="brush-bar">' +
+          Sim.BIOME_NAMES.map(function (name, i) {
+            return '<button type="button" class="' + (state.brush === i ? 'active' : '') + '" data-b="' + i + '"><span class="swatch" style="background:' + BIOME_COLOR[i] + '"></span>' + name + '</button>';
+          }).join('') +
+          '<button type="button" id="bsize-btn">Pensel: ' + (state.brushSize === 1 ? 'Liten (1×1)' : 'Stor (3×3)') + '</button>' +
+        '</div>' +
+        '<div class="row">' +
+          '<span class="note">Ferdige startøyer:</span>' +
+          ['blandet', 'skogoy', 'fjelloy', 'sandoy'].map(function (k) {
+            var lbl = { blandet: 'Blandet øy', skogoy: 'Skogøy', fjelloy: 'Fjelløy', sandoy: 'Sandøy' }[k];
+            return '<button type="button" data-preset="' + k + '">' + lbl + '</button>';
+          }).join('') +
+          '<button type="button" class="btn-primary" id="go-p2">Gå til Fase 2 (1000 hamstere) →</button>' +
+        '</div>';
+      box.querySelectorAll('[data-b]').forEach(function (b) {
+        b.onclick = function () { state.brush = parseInt(b.dataset.b, 10); renderControls(); };
+      });
+      document.getElementById('bsize-btn').onclick = function () { state.brushSize = state.brushSize === 1 ? 2 : 1; renderControls(); };
+      box.querySelectorAll('[data-preset]').forEach(function (b) {
+        b.onclick = function () { state.grid = Sim.createIslandPreset(b.dataset.preset); state.res2 = state.res3 = state.res4 = state.activeRes = null; redrawMapBg(); renderCanvas(); renderValidation(); };
+      });
+      document.getElementById('go-p2').onclick = function () { switchPhase(2); };
+      renderValidation();
+    } else if (state.phase === 2) {
+      box.innerHTML =
+        '<div class="topbar"><div><p class="kicker">Fase 2 · Kontrollforsøk uten variasjon</p><h2>1000 vanlige, gyllenoransje hamstere (100 år)</h2></div>' +
+        '<div class="row"><button type="button" class="btn-primary" id="run-btn">▶ Kjør 100 år</button><button type="button" id="go-p3">Neste: Fase 3 →</button></div></div>' +
+        '<p class="note"><strong>Gjett først:</strong> Hvor på øya di tror du vanlige hamstere vil overleve — og hva skjer med bestanden etter 100 år uten spesielle egenskaper?</p>';
+      document.getElementById('run-btn').onclick = function () { runCurrentPhase(); };
+      document.getElementById('go-p3').onclick = function () { switchPhase(3); };
+    } else if (state.phase === 3) {
+      box.innerHTML =
+        '<div class="topbar"><div><p class="kicker">Fase 3 · Nullstilt til 1000 hamstere med variasjon</p><h2>Tilfeldige egenskaper &amp; naturlig utvalg (100 år)</h2></div>' +
+        '<div class="row"><button type="button" class="btn-primary" id="run-btn">▶ Kjør 100 år</button><button type="button" id="reseed-btn">🎲 Nytt terningkast (frø ' + state.seed + ')</button><button type="button" id="go-p4">Neste: Fase 4 (Rovfugl) →</button></div></div>' +
+        '<div class="row">' +
+          '<label style="font-size:.88rem;font-weight:700;display:flex;align-items:center;gap:8px;">Startandel per egenskap: <input type="range" id="pct-sl" min="0.5" max="5" step="0.5" value="' + (state.traitPct * 100) + '" style="accent-color:var(--primary);"><span id="pct-out">' + (state.traitPct * 100).toFixed(1).replace('.', ',') + ' %</span></label>' +
+          '<span class="note">Samme øy og samme frø som i Fase 2 (stiplet linje i grafen). Komboer oppstår ved arv!</span>' +
+        '</div>';
+      document.getElementById('pct-sl').oninput = function (e) {
+        state.traitPct = parseFloat(e.target.value) / 100;
+        document.getElementById('pct-out').textContent = (state.traitPct * 100).toFixed(1).replace('.', ',') + ' %';
+      };
+      document.getElementById('run-btn').onclick = function () { runCurrentPhase(); };
+      document.getElementById('reseed-btn').onclick = function () { state.seed++; state.res2 = null; syncUrl(); renderControls(); runCurrentPhase(); };
+      document.getElementById('go-p4').onclick = function () { switchPhase(4); };
+    } else {
+      box.innerHTML =
+        '<div class="topbar"><div><p class="kicker">Fase 4 · Endret seleksjonspress (År 100–200)</p><h2>Rovfugler ankommer øya!</h2></div>' +
+        '<div class="row">' +
+          '<button type="button" class="btn-primary" id="run-4a">▶ Variant A (fra Fase 3)</button>' +
+          '<button type="button" class="btn-warn" id="run-4b">🧪 Variant B (Parallell verden: +1,5 % kamuflasje/graving)</button>' +
+        '</div></div>' +
+        '<p class="note"><strong>Ingen nye mutasjoner ved start:</strong> Rovfuglene spiser synlige hamstere på åpne sletter. Undergrupper som <em>allerede</em> har kamuflasje, graveklør eller bor i skog klarer seg best.</p>';
+      document.getElementById('run-4a').onclick = function () { runCurrentPhase(); };
+      document.getElementById('run-4b').onclick = function () { runCurrentPhase({ injectDefense: true }); };
+    }
+  }
+
+  function renderHighlightAndFilter() {
+    var hb = document.getElementById('highlight-bar');
+    hb.innerHTML = '<button type="button" class="trait-chip ' + (state.highlightTrait === -1 ? 'active' : '') + '" data-hl="-1">Alle</button>' +
+      Sim.TRAIT_LIST.map(function (t) {
+        return '<button type="button" class="trait-chip ' + (state.highlightTrait === t.idx ? 'hl' : '') + '" data-hl="' + t.idx + '" title="' + t.desc + '"><span class="swatch" style="background:' + t.color + '"></span>' + t.name + '</button>';
+      }).join('');
+    hb.querySelectorAll('[data-hl]').forEach(function (b) {
+      b.onclick = function () { state.highlightTrait = parseInt(b.dataset.hl, 10); renderHighlightAndFilter(); updateAll(); };
+    });
+
+    var bf = document.getElementById('biome-filter');
+    var opts = [{ id: 0, n: 'Hele øya' }, { id: 1, n: 'Gress' }, { id: 2, n: 'Skog' }, { id: 3, n: 'Fjell' }, { id: 4, n: 'Sand' }];
+    bf.innerHTML = opts.map(function (o) {
+      return '<button type="button" class="trait-chip ' + (state.biomeFilter === o.id ? 'active' : '') + '" data-bf="' + o.id + '">' + o.n + '</button>';
+    }).join('');
+    bf.querySelectorAll('[data-bf]').forEach(function (b) {
+      b.onclick = function () { state.biomeFilter = parseInt(b.dataset.bf, 10); renderHighlightAndFilter(); renderCharts(); };
+    });
+  }
+
+  function switchPhase(p) {
+    setPlaying(false);
+    state.phase = p;
+    document.querySelectorAll('.phase-btn').forEach(function (b) { b.classList.toggle('active', parseInt(b.dataset.phase, 10) === p); });
+    if (p === 1) state.activeRes = null;
+    else if (p === 2) state.activeRes = state.res2;
+    else if (p === 3) state.activeRes = state.res3;
+    else if (p === 4) state.activeRes = state.res4;
+    state.yearIdx = state.activeRes ? state.activeRes.history.length - 1 : 0;
+    renderControls();
+    updateAll();
+    if (p >= 2 && !state.activeRes) runCurrentPhase();
+  }
+
+  document.querySelectorAll('.phase-btn').forEach(function (b) {
+    b.onclick = function () { switchPhase(parseInt(b.dataset.phase, 10)); };
+  });
+  document.getElementById('play-btn').onclick = function () { setPlaying(!state.playing); };
+  document.getElementById('speed-btn').onclick = function () {
+    state.speed = state.speed === 1 ? 4 : (state.speed === 4 ? 12 : 1);
+    this.textContent = 'Hastighet: ' + state.speed + '×';
+  };
+  document.getElementById('year-slider').oninput = function (e) {
+    setPlaying(false);
+    state.yearIdx = parseInt(e.target.value, 10);
+    updateAll();
+  };
+  document.getElementById('copy-url-btn').onclick = function () {
+    syncUrl();
+    var btn = this;
+    if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { btn.textContent = '✓ Lenke kopiert!'; setTimeout(function () { btn.textContent = 'Kopier øylenke'; }, 1800); });
+  };
+
+  redrawMapBg();
+  renderHighlightAndFilter();
+  renderControls();
+  updateAll();
+})();
+</script>
+</body>
+</html>
