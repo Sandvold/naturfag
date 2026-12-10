@@ -575,9 +575,18 @@
     }
 
     var origCount = st.count;
+    var mutEvents = [];
+    var artBit = opts.artificialTrait || 0;
     for (var a = 0; a < origCount; a++) {
       if (st.count >= MAX_POP - 3) break;
-      if (st.age[a] < 1 || st.energy[a] < 8.8) continue;
+      if (st.age[a] < 1) continue;
+      if (artBit) {
+        var hasArt = !!(st.traits[a] & artBit);
+        if (!hasArt && rng() > 0.14) continue;
+        if (st.energy[a] < (hasArt ? 7.2 : 9.6)) continue;
+      } else {
+        if (st.energy[a] < 8.8) continue;
+      }
       // Finn en partner i samme rute eller naborute
       var partner = -1;
       var cur = tileFirst[st.tile[a]];
@@ -598,14 +607,20 @@
       if (partner === -1) continue;
 
       st.energy[a] -= 3.7;
-      var litter = st.energy[a] >= 10.5 ? 2 : 1;
+      var litter = (artBit && (st.traits[a] & artBit)) ? 3 : (st.energy[a] >= 10.5 ? 2 : 1);
       var trA = st.traits[a], trB = st.traits[partner];
       for (var l = 0; l < litter && st.count < MAX_POP; l++) {
         var mask = (rng() * 64) | 0;
         var childTr = (trA & mask) | (trB & (~mask & 63));
         if (mutationRate > 0) {
           for (var bit = 0; bit < 6; bit++) {
-            if (rng() < mutationRate) childTr ^= (1 << bit);
+            if (rng() < mutationRate) {
+              var wasOn = !!(childTr & (1 << bit));
+              childTr ^= (1 << bit);
+              if (!wasOn && mutEvents.length < 3) {
+                mutEvents.push({ year: st.year + 1, traitIdx: bit, biome: grid[st.tile[a]] });
+              }
+            }
           }
         }
         var idx = st.count++;
@@ -626,7 +641,34 @@
     }
 
     st.year++;
-    return collectStats(st, births, deaths);
+    var stats = collectStats(st, births, deaths);
+    stats.events = mutEvents;
+    return stats;
+  }
+
+  function splitIslandGrid(grid) {
+    var out = new Uint8Array(grid);
+    var mid = (W / 2) | 0; // x = 15 og 16 blir hav (2 ruter bredt sund -> full isolasjon)
+    for (var y = 0; y < H; y++) {
+      out[y * W + mid - 1] = BIOME.SEA;
+      out[y * W + mid] = BIOME.SEA;
+    }
+    return out;
+  }
+
+  function applyBottleneck(st, keepPct) {
+    var keep = Math.max(4, Math.round(st.count * (keepPct != null ? keepPct : 0.10)));
+    var rng = st.rng;
+    while (st.count > keep) {
+      var i = (rng() * st.count) | 0;
+      st.count--;
+      if (i < st.count) {
+        st.tile[i] = st.tile[st.count];
+        st.traits[i] = st.traits[st.count];
+        st.age[i] = st.age[st.count];
+        st.energy[i] = st.energy[st.count];
+      }
+    }
   }
 
   function runPhase(grid, opts) {
@@ -634,23 +676,46 @@
     var years = opts.years || 100;
     var st = opts.startState ? cloneState(opts.startState) : makeState(grid, opts.seed || 42, opts);
     if (opts.startState && opts.seed != null) st.rng = createRng(opts.seed);
+    if (opts.splitIsland) {
+      st.grid = splitIslandGrid(st.grid);
+      st.nearRiver = computeNearRiver(st.grid);
+      // Fjern hamstere som tilfeldigvis sto i det nye sundet
+      for (var si = st.count - 1; si >= 0; si--) {
+        if (st.grid[st.tile[si]] === BIOME.SEA) {
+          st.count--;
+          if (si < st.count) {
+            st.tile[si] = st.tile[st.count]; st.traits[si] = st.traits[st.count];
+            st.age[si] = st.age[st.count]; st.energy[si] = st.energy[st.count];
+          }
+        }
+      }
+    }
+    if (opts.bottleneck) applyBottleneck(st, opts.bottleneckKeep != null ? opts.bottleneckKeep : 0.10);
     if (opts.injectDefense) injectDefenseVariation(st, opts.injectPct || 0.015);
     var nb = buildNeighbors(st.grid);
-    var history = [collectStats(st, 0, { hunger: 0, cold: 0, thirst: 0, predator: 0, oldAge: 0 })];
-    var raptors = opts.phase === 4;
-    var mutRate = opts.phase === 3 ? (opts.mutationRate != null ? opts.mutationRate : 0.001) : 0;
+    var initStats = collectStats(st, 0, { hunger: 0, cold: 0, thirst: 0, predator: 0, oldAge: 0 });
+    initStats.events = [];
+    var history = [initStats];
+    var raptors = opts.phase === 4 && !opts.noRaptors;
+    var mutRate = opts.phase === 3 ? (opts.mutationRate != null ? opts.mutationRate : 0.001) : (opts.mutationRate || 0);
+    var allEvents = [];
     for (var y = 0; y < years; y++) {
-      history.push(stepYear(st, nb, { raptors: raptors, raptorYear: y, mutationRate: mutRate }));
+      var fr = stepYear(st, nb, { raptors: raptors, raptorYear: y, mutationRate: mutRate, artificialTrait: opts.artificialTrait || 0 });
+      if (fr.events && fr.events.length) {
+        for (var ei = 0; ei < fr.events.length; ei++) allEvents.push(fr.events[ei]);
+      }
+      history.push(fr);
       if (st.count === 0) {
-        // Fyll ut resten med 0 for ren graf
         for (var rest = y + 1; rest < years; rest++) {
           st.year++;
-          history.push(collectStats(st, 0, { hunger: 0, cold: 0, thirst: 0, predator: 0, oldAge: 0 }));
+          var z = collectStats(st, 0, { hunger: 0, cold: 0, thirst: 0, predator: 0, oldAge: 0 });
+          z.events = [];
+          history.push(z);
         }
         break;
       }
     }
-    return { history: history, endState: st };
+    return { history: history, endState: st, events: allEvents, grid: st.grid };
   }
 
   var api = {
@@ -662,6 +727,7 @@
     decodeIsland: decodeIsland,
     createIslandPreset: createIslandPreset,
     createRandomIsland: createRandomIsland,
+    splitIslandGrid: splitIslandGrid,
     validateIsland: validateIsland,
     runPhase: runPhase
   };

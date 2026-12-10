@@ -79,9 +79,25 @@
     </div>
     <div class="row">
       <a class="btn" href="/8-trinn/">← Til 8. trinn</a>
+      <button type="button" id="teacher-btn" aria-expanded="false">👩‍🏫 Lærermodus</button>
       <button type="button" id="copy-url-btn">Kopier øylenke</button>
     </div>
   </header>
+
+  <!-- Lærermodus (skjult som standard) -->
+  <section class="card" id="teacher-panel" hidden style="border: 2px solid var(--sec); background: #faf7ff;">
+    <div class="topbar">
+      <div>
+        <p class="kicker" style="color: var(--sec);">Lærermodus · Sammenlign kjøringer på tavla</p>
+        <h2>Kontroll og tilfeldighets-test</h2>
+      </div>
+      <div class="row">
+        <button type="button" class="btn-primary" id="run5-btn">▶ Kjør 5 ganger (sammenlign tilfeldighet)</button>
+      </div>
+    </div>
+    <p class="note" id="teacher-meta">Laster parametere…</p>
+    <div id="teacher-table-wrap" style="overflow-x: auto;"></div>
+  </section>
 
   <!-- 4-fase velger -->
   <nav class="phases" aria-label="Spillfaser">
@@ -114,6 +130,7 @@
         <strong id="year-label" style="min-width: 5.5em; text-align: right; font-variant-numeric: tabular-nums;">År 0 / 100</strong>
       </div>
       <div class="log-box" id="auto-log">Tegn øya di med minst 3 biomer, eller velg en ferdig øy over, og gå videre til Fase 2!</div>
+      <div class="note" id="mut-log" hidden style="background: var(--soft); border-radius: 10px; padding: 9px 12px;"></div>
     </div>
 
     <div class="card">
@@ -148,6 +165,33 @@
         <div id="death-bars" style="display: grid; gap: 6px; font-size: .82rem;"></div>
       </div>
     </div>
+  </section>
+
+  <!-- Pakke 5: Bonus-tvister for de som blir fort ferdige -->
+  <section class="card" id="bonus-twists">
+    <div class="topbar">
+      <div>
+        <p class="kicker">Ekstrautfordring · Pakke 5</p>
+        <h2>⚡ Bonus-tvister på øya di</h2>
+      </div>
+      <span class="note">Testes etter Fase 3 (eller når som helst — kjører Fase 3 først ved behov)</span>
+    </div>
+    <div class="row">
+      <button type="button" class="btn-warn" id="twist-storm">🌋 Storm / Flaskehals (90 % dør tilfeldig)</button>
+      <button type="button" id="twist-split">🌊 Delt øy (Artsdannelse: venstre vs. høyre)</button>
+      <div class="row" style="background: var(--soft); padding: 4px 10px; border-radius: 999px;">
+        <label for="art-trait-sel" style="font-size: .82rem; font-weight: 700;">🧬 Kunstig utvalg (avl):</label>
+        <select id="art-trait-sel" style="font: inherit; font-size: .82rem; border-radius: 99px; border: 1px solid var(--line); padding: 4px 8px; background: #fff;">
+          <option value="1">Klatrepoter</option>
+          <option value="2">Tykk pels</option>
+          <option value="4">Graveklør</option>
+          <option value="8">Vannsparer</option>
+          <option value="16" selected>Kamuflasje</option>
+        </select>
+        <button type="button" class="btn-primary" id="twist-breed" style="min-height: 32px; padding: 5px 12px;">Avl 50 år ▶</button>
+      </div>
+    </div>
+    <div class="log-box" id="twist-result" hidden style="background: var(--sec-soft); border-left-color: var(--sec);"></div>
   </section>
 </div>
 
@@ -207,10 +251,11 @@
   var bgCtx = bgCanvas.getContext('2d');
   var CW = canvas.width / Sim.W, CH = canvas.height / Sim.H;
 
-  function redrawMapBg() {
+  function redrawMapBg(customGrid) {
+    var g = customGrid || state.grid;
     for (var y = 0; y < Sim.H; y++) {
       for (var x = 0; x < Sim.W; x++) {
-        var b = state.grid[y * Sim.W + x];
+        var b = g[y * Sim.W + x];
         bgCtx.fillStyle = BIOME_COLOR[b];
         bgCtx.fillRect(x * CW, y * CH, CW + 0.5, CH + 0.5);
         // Enkel tekstur for lesbarhet (også for fargeblinde)
@@ -480,6 +525,21 @@
           ? Sim.TRAIT_LIST[topT].name + ' finnes nå hos ' + topPct + ' % i ' + area + reason
           : 'Egenskapene er fortsatt sjeldne i ' + area + '.') + blindNote;
     }
+
+    // Mutasjonslogg (anti-Lamarck: viser tilfeldige mutasjoner uavhengig av miljø)
+    var mlog = document.getElementById('mut-log');
+    if (mlog) {
+      var evs = (state.activeRes.events || []).filter(function (e) { return e.year <= state.yearIdx; });
+      if (state.phase === 3 && evs.length) {
+        var recent = evs.slice(-4).map(function (e) {
+          return '<strong>År ' + e.year + ':</strong> ' + Sim.TRAIT_LIST[e.traitIdx].name + ' oppsto tilfeldig hos en unge i ' + Sim.BIOME_NAMES[e.biome].toLowerCase();
+        });
+        mlog.hidden = false;
+        mlog.innerHTML = '🧬 <strong>Tilfeldige nye egenskaper ved fødsel (uavhengig av miljø):</strong><br>' + recent.join(' · ');
+      } else {
+        mlog.hidden = true;
+      }
+    }
   }
 
   function updateAll() {
@@ -648,6 +708,7 @@
     if (ph === 3 || ph === 4) {
       var val = state.reflections[ph] || '';
       reflHtml = '<div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--line);">' +
+        '<p class="note" style="margin-bottom:5px;color:var(--ink);"><strong>Forklaringsstige:</strong> <em>«Det fantes tilfeldig variasjon … Egenskapen kunne arves … De med [egenskap] overlevde og fikk flere unger … Etter mange generasjoner …»</em></p>' +
         '<label for="refl-input" style="display:block;font-size:.85rem;font-weight:800;margin-bottom:4px;">Forklar med én setning hvorfor én egenskap ble vanligst (uten ordene «trengte», «ville» eller «lærte»):</label>' +
         '<input id="refl-input" type="text" value="' + val.replace(/"/g, '&quot;') + '" placeholder="F.eks.: Det fantes tilfeldig variasjon, og de som overlevde fikk flere unger…" style="width:100%;padding:8px 11px;border-radius:10px;border:1.5px solid var(--line);font:inherit;font-size:.88rem;">' +
         '<div id="refl-fb">' + checkReflectionText(val) + '</div>' +
@@ -746,7 +807,7 @@
         '<div class="row"><button type="button" class="btn-primary" id="run-btn"' + (g3 ? '' : ' disabled') + '>' + (g3 ? '▶ Kjør 100 år' : 'Velg et gjett først') + '</button><button type="button" id="reseed-btn"' + (g3 ? '' : ' disabled') + '>🎲 Nytt terningkast</button><button type="button" id="go-p4">Neste: Fase 4 (Rovfugl) →</button></div></div>' +
         '<div class="row">' +
           '<label style="font-size:.88rem;font-weight:700;display:flex;align-items:center;gap:8px;">Startandel per egenskap: <input type="range" id="pct-sl" min="0.5" max="5" step="0.5" value="' + (state.traitPct * 100) + '" style="accent-color:var(--primary);"><span id="pct-out">' + (state.traitPct * 100).toFixed(1).replace('.', ',') + ' %</span></label>' +
-          '<span class="note">Samme øy som i Fase 2 (stiplet linje i grafen). Komboer oppstår ved arv!</span>' +
+          '<span class="note">Variasjonen finnes allerede fra start (1 % per egenskap) — ingen får egenskaper fordi de trenger dem.</span>' +
         '</div>' +
         renderGuessBlock(3);
       bindGuessButtons(box, 3);
@@ -754,23 +815,36 @@
         state.traitPct = parseFloat(e.target.value) / 100;
         state.res3 = state.res4 = state.res4a = null;
         document.getElementById('pct-out').textContent = (state.traitPct * 100).toFixed(1).replace('.', ',') + ' %';
+        renderTeacherMeta();
       };
       document.getElementById('run-btn').onclick = function () { runCurrentPhase(); };
       document.getElementById('reseed-btn').onclick = function () {
         state.seed++;
         state.res2 = state.res3 = state.res4 = state.res4a = null;
-        syncUrl(); renderControls(); runCurrentPhase();
+        syncUrl(); renderControls(); renderTeacherMeta(); runCurrentPhase();
       };
       document.getElementById('go-p4').onclick = function () { switchPhase(4); };
       renderGuessSummary();
     } else {
       var g4 = !!state.guesses[4];
+      var beforeHtml = '';
+      if (state.res3) {
+        var b3 = state.res3.history[100];
+        var bParts = Sim.TRAIT_LIST.slice(0, 5).map(function (t) {
+          var p = b3.total ? Math.round((b3.traitCounts[t.idx] / b3.total) * 100) : 0;
+          return '<strong>' + t.name + ':</strong> ' + p + ' %';
+        });
+        beforeHtml = '<div class="note" style="background:var(--sky-soft);color:var(--ink);padding:8px 12px;border-radius:10px;">' +
+          '<strong>Før rovfuglene kom (År 100, ' + b3.total + ' hamstere):</strong> ' + bParts.join(' · ') +
+          ' — <em>ingen nye mutasjoner oppstår når rovfuglene ankommer; de velger blant variasjonen som allerede fantes!</em></div>';
+      }
       box.innerHTML =
         '<div class="topbar"><div><p class="kicker">Fase 4 · Endret seleksjonspress (År 100–200)</p><h2>Rovfugler ankommer øya!</h2></div>' +
         '<div class="row">' +
           '<button type="button" class="btn-primary" id="run-4a"' + (g4 ? '' : ' disabled') + '>' + (g4 ? '▶ Variant A (fra Fase 3)' : 'Velg et gjett først') + '</button>' +
           '<button type="button" class="btn-warn" id="run-4b"' + (g4 ? '' : ' disabled') + '>🧪 Variant B (Parallell verden: +1,5 % kamuflasje/graving)</button>' +
         '</div></div>' +
+        beforeHtml +
         renderGuessBlock(4);
       bindGuessButtons(box, 4);
       document.getElementById('run-4a').onclick = function () { runCurrentPhase(); };
@@ -791,7 +865,6 @@
       b.onclick = function () { state.highlightTrait = parseInt(b.dataset.hl, 10); renderHighlightAndFilter(); updateAll(); };
     });
 
-    // Tydelig infostripe for valgt egenskap (fungerer på iPad og mobil)
     var info = document.getElementById('trait-info');
     if (info) {
       if (state.highlightTrait === -2) {
@@ -826,6 +899,7 @@
     }
     setPlaying(false);
     state.phase = p;
+    redrawMapBg(); // gjenopprett vanlig øy hvis Delt øy-tvist var aktiv
     canvas.style.cursor = p === 1 ? 'crosshair' : 'pointer';
     document.querySelectorAll('.phase-btn').forEach(function (b) { b.classList.toggle('active', parseInt(b.dataset.phase, 10) === p); });
     if (p === 1) state.activeRes = null;
@@ -834,8 +908,116 @@
     else if (p === 4) state.activeRes = state.res4;
     state.yearIdx = state.activeRes ? state.activeRes.history.length - 1 : 0;
     renderControls();
+    renderTeacherMeta();
     updateAll();
   }
+
+  // ---------- LÆRERMODUS (Pakke 4) ----------
+  function renderTeacherMeta() {
+    var el = document.getElementById('teacher-meta');
+    if (!el) return;
+    var v = Sim.validateIsland(state.grid);
+    var pct = function (b) { return v.land ? Math.round((v.counts[b] / v.land) * 100) + ' %' : '0 %'; };
+    el.innerHTML = '<strong>Terningkast-ID (seed):</strong> <code>' + state.seed + '</code> · <strong>Startandel:</strong> ' + (state.traitPct * 100).toFixed(1).replace('.', ',') + ' % per egenskap · ' +
+      '<strong>Biomer:</strong> Gress ' + pct(1) + ', Skog ' + pct(2) + ', Fjell ' + pct(3) + ', Sand ' + pct(4) + ', Elv ' + pct(5) + '.';
+  }
+  document.getElementById('teacher-btn').onclick = function () {
+    var pan = document.getElementById('teacher-panel');
+    var show = pan.hidden;
+    pan.hidden = !show;
+    this.setAttribute('aria-expanded', String(show));
+    this.classList.toggle('active', show);
+    if (show) renderTeacherMeta();
+  };
+  document.getElementById('run5-btn').onclick = function () {
+    var ph = state.phase >= 2 ? state.phase : 3;
+    var rows = [];
+    for (var k = 0; k < 5; k++) {
+      var s = state.seed + k;
+      var res;
+      if (ph === 2) res = Sim.runPhase(state.grid, { seed: s, phase: 2, years: 100 });
+      else if (ph === 3) res = Sim.runPhase(state.grid, { seed: s, phase: 3, years: 100, traitPct: state.traitPct });
+      else {
+        var r3 = Sim.runPhase(state.grid, { seed: s, phase: 3, years: 100, traitPct: state.traitPct });
+        res = Sim.runPhase(state.grid, { seed: s + 1000, phase: 4, years: 100, startState: r3.endState });
+      }
+      var end = res.history[100];
+      var topT = 'Ingen', topP = 0;
+      for (var t = 0; t < 5; t++) {
+        var p = end.total ? Math.round((end.traitCounts[t] / end.total) * 100) : 0;
+        if (p > topP) { topP = p; topT = Sim.TRAIT_LIST[t].name; }
+      }
+      rows.push('<tr><td>Kjøring ' + (k + 1) + ' (ID ' + s + ')</td><td style="text-align:right;font-weight:800;">' + end.total + '</td><td>' + (end.total ? topT + ' (' + topP + ' %)' : 'Utryddet') + '</td><td style="text-align:right;">' + (end.total ? Math.round((end.combos / end.total) * 100) + ' %' : '–') + '</td></tr>');
+    }
+    document.getElementById('teacher-table-wrap').innerHTML =
+      '<p class="note" style="margin-bottom:6px;">5 uavhengige kjøringer av <strong>Fase ' + ph + '</strong> på denne øya (legg merke til at hovedmønsteret går igjen, mens detaljene varierer):</p>' +
+      '<table style="width:100%;border-collapse:collapse;font-size:.86rem;"><thead><tr style="border-bottom:1.5px solid var(--line);text-align:left;"><th style="padding:6px;">Kjøring</th><th style="padding:6px;text-align:right;">Sluttbestand</th><th style="padding:6px;">Vanligste egenskap</th><th style="padding:6px;text-align:right;">Komboer</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>';
+  };
+
+  // ---------- PAKKE 5: BONUS-TVISTER ----------
+  function ensurePhase3ForTwist() {
+    var v = Sim.validateIsland(state.grid);
+    if (!v.ok) {
+      var tr = document.getElementById('twist-result');
+      tr.hidden = false; tr.textContent = '⚠ Øya må oppfylle kravene i Fase 1 før du kan kjøre bonus-tvister.';
+      return false;
+    }
+    if (!state.res3) state.res3 = Sim.runPhase(state.grid, { seed: state.seed, phase: 3, years: 100, traitPct: state.traitPct });
+    return true;
+  }
+  function showTwistResult(res, htmlText, useCustomGrid) {
+    setPlaying(false);
+    state.phase = 4;
+    state.isVariantB = false;
+    state.activeRes = res;
+    state.yearIdx = 0;
+    redrawMapBg(useCustomGrid ? res.grid : null);
+    canvas.style.cursor = 'pointer';
+    var tr = document.getElementById('twist-result');
+    tr.hidden = false;
+    tr.innerHTML = htmlText;
+    updateAll();
+    setPlaying(true);
+  }
+  document.getElementById('twist-storm').onclick = function () {
+    if (!ensurePhase3ForTwist()) return;
+    var before = state.res3.history[100];
+    var res = Sim.runPhase(state.grid, { seed: state.seed + 2000, phase: 4, years: 100, startState: state.res3.endState, bottleneck: true, bottleneckKeep: 0.10, noRaptors: true });
+    var after = res.history[100];
+    var lost = Sim.TRAIT_LIST.slice(0, 5).filter(function (t) { return before.traitCounts[t.idx] > 0 && after.traitCounts[t.idx] === 0; }).map(function (t) { return t.name; });
+    showTwistResult(res, '<strong>🌋 Storm / Flaskehalseffekt:</strong> 90 % av hamstrene døde tilfeldig (fra ' + before.total + ' ned til ' + res.history[0].total + '). Etter 100 nye år er bestanden ' + after.total + '. ' +
+      (lost.length ? 'Disse egenskapene gikk tapt ved ren tilfeldighet: <strong>' + lost.join(', ') + '</strong>!' : 'Alle eksisterende egenskaper overlevde stormen denne gangen — prøv et nytt terningkast for å se hva tilfeldigheter kan fjerne!'), false);
+  };
+  document.getElementById('twist-split').onclick = function () {
+    if (!ensurePhase3ForTwist()) return;
+    var res = Sim.runPhase(state.grid, { seed: state.seed + 3000, phase: 4, years: 100, startState: state.res3.endState, splitIsland: true, noRaptors: true });
+    var snap = res.history[100].snap;
+    var lTot = 0, rTot = 0, lTc = [0,0,0,0,0], rTc = [0,0,0,0,0];
+    for (var i = 0; i < snap.length; i++) {
+      var gx = (snap[i] & 1023) % Sim.W, tr = (snap[i] >> 10) & 63;
+      if (gx < Sim.W / 2) { lTot++; for (var t = 0; t < 5; t++) if (tr & (1 << t)) lTc[t]++; }
+      else { rTot++; for (var t2 = 0; t2 < 5; t2++) if (tr & (1 << t2)) rTc[t2]++; }
+    }
+    var topOf = function (tot, tc) {
+      if (!tot) return 'utryddet';
+      var bt = 0, bp = 0;
+      for (var k = 0; k < 5; k++) { var p = Math.round((tc[k] / tot) * 100); if (p > bp) { bp = p; bt = k; } }
+      return bp ? Sim.TRAIT_LIST[bt].name + ' (' + bp + ' %)' : 'vanlige';
+    };
+    showTwistResult(res, '<strong>🌊 Delt øy (Allopatrisk artsdannelse):</strong> Et nytt sund delte øya i to isolerte halvdeler i 100 år! ' +
+      '<strong>Venstre øy:</strong> ' + lTot + ' hamstere, vanligst: ' + topOf(lTot, lTc) + '. ' +
+      '<strong>Høyre øy:</strong> ' + rTot + ' hamstere, vanligst: ' + topOf(rTot, rTc) + '. Over tusenvis av generasjoner kan to isolerte grupper bli til to helt ulike arter!', true);
+  };
+  document.getElementById('twist-breed').onclick = function () {
+    if (!ensurePhase3ForTwist()) return;
+    var bit = parseInt(document.getElementById('art-trait-sel').value, 10);
+    var tObj = Sim.TRAIT_LIST.filter(function (t) { return t.bit === bit; })[0];
+    var res = Sim.runPhase(state.grid, { seed: state.seed + 4000, phase: 4, years: 50, startState: state.res3.endState, artificialTrait: bit, noRaptors: true, mutationRate: 0.002 });
+    var b0 = res.history[0], b50 = res.history[50];
+    var p0 = b0.total ? Math.round((b0.traitCounts[tObj.idx] / b0.total) * 100) : 0;
+    var p50 = b50.total ? Math.round((b50.traitCounts[tObj.idx] / b50.total) * 100) : 0;
+    showTwistResult(res, '<strong>🧬 Kunstig utvalg (Avl på ' + tObj.name + '):</strong> Mennesket valgte ut hamstere med <strong>' + tObj.name + '</strong> til å få flest unger. På bare 50 år endret andelen seg fra <strong>' + p0 + ' % → ' + p50 + ' %</strong> — legg merke til hvor mye raskere og mer målrettet kunstig utvalg er enn naturlig utvalg!', false);
+  };
 
   document.querySelectorAll('.phase-btn').forEach(function (b) {
     b.onclick = function () { switchPhase(parseInt(b.dataset.phase, 10)); };
@@ -873,6 +1055,7 @@
   redrawMapBg();
   renderHighlightAndFilter();
   renderControls();
+  renderTeacherMeta();
   updateAll();
 })();
 </script>
