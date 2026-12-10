@@ -9,7 +9,7 @@
     {
       "id": "okosystem",
       "name": "Økosystemet",
-      "short": "Hvem spiser hvem i naturen?",
+      "short": "Hvem spiser hvem i naturen, og hva skjer med hele skogen hvis én viktig art forsvinner? Du lærer om næringskjeder og samspill i naturen.",
       "href": "#tema-okosystem",
       "soon": true,
       "children": []
@@ -17,7 +17,7 @@
     {
       "id": "immun",
       "name": "Immunforsvaret",
-      "short": "Kroppens forsvar og vaksiner",
+      "short": "Hvordan kjemper kroppens eget forsvar mot virus og bakterier, og hvordan trener en vaksine det opp? Du lærer hvordan kroppen blir frisk igjen.",
       "href": "#tema-immun",
       "soon": true,
       "children": []
@@ -25,7 +25,7 @@
     {
       "id": "nerve",
       "name": "Nerve- og hormonsystemet",
-      "short": "Hjernen, nervene og hormonene",
+      "short": "Hvordan sender hjernen lynraske meldinger til musklene dine, og hvordan styrer hormoner følelser, vekst og søvn? Du lærer om kroppens to meldingssystemer.",
       "href": "#tema-nerve",
       "soon": true,
       "children": []
@@ -33,7 +33,7 @@
     {
       "id": "seksualitet",
       "name": "Seksualitet",
-      "short": "Kropp, grenser og sunn helse",
+      "short": "Kropp, grenser, pubertet, prevensjon og sunn seksuell helse. Du lærer om forandringene i puberteten og om å ta gode valg.",
       "href": "#tema-seksualitet",
       "soon": true,
       "children": []
@@ -41,7 +41,7 @@
     {
       "id": "mer-celler",
       "name": "Mer om celler",
-      "short": "Fotosyntese og celleånding",
+      "short": "Hvordan lager planter mat av sollys, og hvordan henter cellene dine ut energi fra maten? Du lærer om fotosyntese og celleånding.",
       "href": "#tema-mer-celler",
       "soon": true,
       "children": []

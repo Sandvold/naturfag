@@ -9,7 +9,7 @@
     {
       "id": "kjemi",
       "name": "Grunnleggende kjemi",
-      "short": "Atomer, bindinger og reaksjoner: hva alt er laget av",
+      "short": "Hva er alt rundt oss egentlig bygget av, og hvorfor kan to usynlige gasser plutselig bli til vann? Du lærer om atomer, periodesystemet, bindinger og kjemiske reaksjoner.",
       "href": "/8-trinn/kjemi/",
       "soon": false,
       "children": []
@@ -17,7 +17,7 @@
     {
       "id": "platetektonikk",
       "name": "Platetektonikk",
-      "short": "Vulkaner, jordskjelv og kontinenter i bevegelse",
+      "short": "Hvorfor finnes det vulkaner på Island og jordskjelv i Japan, og hvorfor ser Sør-Amerika og Afrika ut som puslespillbrikker? Du lærer om kontinenter i bevegelse.",
       "href": "#tema-platetektonikk",
       "soon": true,
       "children": []
@@ -25,7 +25,7 @@
     {
       "id": "celler",
       "name": "Celler (funksjon og arv)",
-      "short": "Livets minste byggesteiner og arv",
+      "short": "Hvordan ser kroppens minste byggesteiner ut på innsiden, og hvorfor ligner du på foreldrene dine? Du lærer om cellens deler og om arv.",
       "href": "#tema-celler",
       "soon": true,
       "children": []
@@ -33,7 +33,7 @@
     {
       "id": "evolusjon",
       "name": "Evolusjon",
-      "short": "Hvordan livet har utviklet seg",
+      "short": "Hvordan kan alt liv på jorda, fra bakterier til blåhval, ha utviklet seg gjennom millioner av år? Du lærer om naturlig utvalg og bevis for evolusjon.",
       "href": "#tema-evolusjon",
       "soon": true,
       "children": []

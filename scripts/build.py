@@ -62,7 +62,7 @@ def jsonld(cfg, page):
 def radial_map(m):
     """Temaer rundt midten (uten undertema-tråder). Hele boksen er en lenke."""
     import math
-    n = len(m['topics']); H = 520; cx, cy, rx, ry = 500, H / 2, 335, 190
+    n = len(m['topics']); H = 600; cx, cy, rx, ry = 500, H / 2, 310, 215
     start = -90 + (180 / n if n % 2 == 0 else 0)
     px = lambda v: f'{v / 10:.2f}%'
     py = lambda v: f'{v / H * 100:.2f}%'
@@ -74,7 +74,7 @@ def radial_map(m):
         paths.append(f'<path d="M{cx},{cy} L{x:.0f},{y:.0f}"/>')
         soon = '<small class="snart">Kommer snart</small>' if t['soon'] else ''
         cls = 'tn topic' + (' soon' if t['soon'] else '')
-        nodes.append(f'<a class="{cls}" href="{t["href"]}" style="left:{px(x)};top:{py(y)};width:{px(290)}"><b>{esc(t["name"])}</b><small>{esc(t["short"])}</small>{soon}</a>')
+        nodes.append(f'<a class="{cls}" href="{t["href"]}" style="left:{px(x)};top:{py(y)};width:{px(340)}"><b>{esc(t["name"])}</b><small>{esc(t["short"])}</small>{soon}</a>')
         lis.append(f'<li><a class="t" href="{t["href"]}"><b>{esc(t["name"])}</b> <span>{esc(t["short"])}</span></a></li>')
     svg = f'<svg viewBox="0 0 1000 {H}" preserveAspectRatio="none" aria-hidden="true">' + ''.join(paths) + '</svg>'
     return (f'<div class="tree-map" style="--tc:{m["color"]};aspect-ratio:1000/{H}" role="group" aria-label="{esc(m["label"])}">{svg}' + ''.join(nodes) + '</div>\n'

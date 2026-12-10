@@ -999,3 +999,6 @@
     .tree-list ul a { display: inline-block; padding: .3rem .7rem; border-radius: 999px; background: var(--surface-container); color: var(--primary); font-weight: 700; font-size: .88rem; text-decoration: none; }
     @media (min-width: 900px) { .tree-map { display: block; } .tree-list { display: none; } }
     .topnav .back { margin-right: var(--space-sm); }
+    .tree-map .topic small:not(.snart) { font-size: .8rem; line-height: 1.3; }
+    .tree-map .topic { padding: .6rem .9rem; }
+    .curriculum-list { margin-top: var(--space-md); }

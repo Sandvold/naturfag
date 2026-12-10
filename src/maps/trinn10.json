@@ -9,7 +9,7 @@
     {
       "id": "organisk",
       "name": "Organisk kjemi og kjemisk energi",
-      "short": "Karbon, mat, plast og brann",
+      "short": "Hvorfor er karbon byggeklossen i både mat, plast og drivstoff, og hva skjer når noe brenner? Du lærer om organiske stoffer og forbrenning.",
       "href": "#tema-organisk",
       "soon": true,
       "children": []
@@ -17,7 +17,7 @@
     {
       "id": "fysikk",
       "name": "Fysikk",
-      "short": "Bevegelses- og stillingsenergi",
+      "short": "Hvorfor går en berg-og-dal-bane fortest i bunnen av bakken, og hvor blir energien av når du bremser på sykkelen? Du lærer om bevegelses- og stillingsenergi.",
       "href": "#tema-fysikk",
       "soon": true,
       "children": []
@@ -25,7 +25,7 @@
     {
       "id": "baerekraft",
       "name": "Bærekraft, klima og karbonkretsløpet",
-      "short": "Drivhuseffekt og renere energi",
+      "short": "Hvordan fungerer drivhuseffekten, hvor vandrer karbonet på jorda, og hvordan lager vi renere energi? Du lærer om klima og karbonkretsløpet.",
       "href": "#tema-baerekraft",
       "soon": true,
       "children": []
