@@ -157,6 +157,7 @@
       gap: var(--space-2xl);
     }
     .page-shell * { min-width: 0; }
+    .page-shell > main { display: grid; gap: inherit; }
 
     :focus-visible {
       outline: 3px solid var(--focus);

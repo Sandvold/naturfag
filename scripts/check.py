@@ -9,7 +9,7 @@ Sjekker: sidene finnes og er bygget (build --check), én h1, tittel/beskrivelse/
 interne lenker og #-ankre treffer, sitemap = indekserbare sider, ingen gamle github.io-lenker,
 og (med --browser) ingen JS-feil, ingen sideveis scrolling, dyplenker og delt XP mellom sider.
 """
-import json, os, re, subprocess, sys, threading, http.server, socketserver, functools
+import json, os, re, subprocess, sys, threading, http.server, socketserver, functools, urllib.parse
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -22,7 +22,7 @@ def warn(m): warns.append(m)
 
 
 def file_for(url_path):
-    p = url_path.split('#')[0].split('?')[0]
+    p = urllib.parse.unquote(url_path.split('#')[0].split('?')[0])
     cand = os.path.join(ROOT, p.lstrip('/'))
     if p.endswith('/'): cand = os.path.join(cand, 'index.html')
     return cand if os.path.isfile(cand) else None

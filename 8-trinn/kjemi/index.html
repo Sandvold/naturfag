@@ -14,12 +14,16 @@
   <meta property="og:description" content="Lær kjemi på 8. trinn: bygg atomer, forstå periodesystemet, oktettregelen og bindinger. Interaktivt tankekart, spill, tegneserier, quiz og øvingsoppgaver. Gratis.">
   <meta property="og:url" content="https://naturfag.sandvold.as/8-trinn/kjemi/">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b7a6c'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='3.5'%3E%3Cellipse cx='32' cy='32' rx='22' ry='9'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' transform='rotate(60 32 32)'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' transform='rotate(120 32 32)'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='5' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/favicon.png">
   <script>try{var t=JSON.parse(localStorage.getItem('naturfag_lab_state_v2')||'{}').theme;if(t&&t!=='emerald')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <script data-goatcounter="https://sandvold.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="/assets/site.css?v=1478a514">
+  <script defer src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=57e46bf6">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Naturfag", "item": "https://naturfag.sandvold.as/"}, {"@type": "ListItem", "position": 2, "name": "8. trinn", "item": "https://naturfag.sandvold.as/8-trinn/"}, {"@type": "ListItem", "position": 3, "name": "Grunnleggende kjemi", "item": "https://naturfag.sandvold.as/8-trinn/kjemi/"}]}, {"@type": "LearningResource", "name": "Grunnleggende kjemi 8. trinn", "inLanguage": "nb", "educationalLevel": "Ungdomsskole, 8. trinn", "learningResourceType": ["interaktiv oppgave", "quiz", "spill", "tegneserie", "tankekart"], "teaches": ["atomer", "periodesystemet", "oktettregelen", "kjemiske bindinger", "faser", "kjemiske reaksjoner", "massebevaring"], "isAccessibleForFree": true, "url": "https://naturfag.sandvold.as/8-trinn/kjemi/", "description": "Lær kjemi på 8. trinn: bygg atomer, forstå periodesystemet, oktettregelen og bindinger. Interaktivt tankekart, spill, tegneserier, quiz og øvingsoppgaver. Gratis."}]}</script>
 </head>
 <body>
@@ -56,6 +60,7 @@
           <nav class="topnav" aria-label="Hovedmeny"><a class="btn btn-secondary btn-sm back" href="/8-trinn/">← Tilbake til 8. trinn</a><a class="btn btn-soft btn-sm" href="/">Hovedside</a><a class="btn btn-primary btn-sm" href="/8-trinn/" aria-current="page">8. trinn</a><a class="btn btn-soft btn-sm" href="/9-trinn/">9. trinn</a><a class="btn btn-soft btn-sm" href="/10-trinn/">10. trinn</a></nav>
     </header>
     <nav class="crumbs" aria-label="Brødsmulesti"><a href="/">Naturfag</a> <span class="sep" aria-hidden="true">›</span> <a href="/8-trinn/">8. trinn</a> <span class="sep" aria-hidden="true">›</span> <span aria-current="page">Grunnleggende kjemi</span></nav>
+    <main>
     <section class="kjemi-section" id="kjemi-hoved" aria-labelledby="kjemi-title">
       <div class="kjemi-banner">
         <div class="brand-row" style="justify-content: space-between;">
@@ -75,6 +80,7 @@
           <a class="btn btn-soft btn-sm" href="#flashcards-lab">6. Øvekort</a>
           <a class="btn btn-soft btn-sm" href="#quiz-lab">7. Kjemi-quiz</a>
           <a class="btn btn-soft btn-sm" href="#ovingsoppgaver">8. Øvingsoppgaver</a>
+          <a class="btn btn-soft btn-sm" href="#teoribok">9. Teoribok</a>
         </nav>
       </div>
 
@@ -240,6 +246,9 @@
           <div class="task-card">
             <span class="badge">Podkast</span>
             <h4>Slik fungerer atomer og kjemiske reaksjoner</h4>
+            <p style="margin: 0; font-size: 0.94rem; color: var(--on-surface-variant);">
+              Lytt til en enkel gjennomgang av atomer, elektronskall, periodesystemet, kjemiske bindinger, faseoverganger og massebevaring på 8. trinn.
+            </p>
             <audio controls preload="metadata" onerror="handleAudioError('err-podkast')" src="/kjemi/Slik_fungerer_atomer_og_kjemiske_reaksjoner.m4a">
               Nettleseren din støtter ikke lydavspiller.
             </audio>
@@ -293,7 +302,7 @@
             </div>
             <h4>Jakten på åtte elektroner</h4>
             <p style="margin:0; font-size: 0.9rem; color: var(--on-surface-variant);">
-              Tips på mobil: Trykk på «Åpne hele tegneserien (PDF)» over for fullskjerm!
+              En tegneserie som forklarer oktettregelen, edelgassene og hvorfor atomer deler, gir eller tar imot elektroner for å få fullt ytterskall. Tips på mobil: Trykk på «Åpne hele tegneserien (PDF)» over for fullskjerm!
             </p>
             <iframe class="pdf-frame" loading="lazy" title="Tegneserien Jakten på åtte elektroner" src="/kjemi/Jakten_paa_atte_elektroner.pdf"></iframe>
           </div>
@@ -305,7 +314,7 @@
             </div>
             <h4>Salt, vann og sultne atomer</h4>
             <p style="margin:0; font-size: 0.9rem; color: var(--on-surface-variant);">
-              Tips på mobil: Trykk på «Åpne hele tegneserien (PDF)» over for fullskjerm!
+              En tegneserie om de tre kjemiske bindingene: elektronparbinding (vann, H₂O), ionebinding (koksalt, NaCl) og metallbinding. Tips på mobil: Trykk på «Åpne hele tegneserien (PDF)» over for fullskjerm!
             </p>
             <iframe class="pdf-frame" loading="lazy" title="Tegneserien Salt, vann og sultne atomer" src="/kjemi/Salt_vann_og_sultne_atomer.pdf"></iframe>
           </div>
@@ -333,6 +342,25 @@
             <button type="button" class="btn btn-secondary" onclick="nextFlashcard()">Neste kort</button>
           </div>
         </div>
+        <details class="curriculum-details" style="margin-top: var(--space-md);">
+          <summary>Se hele begrepslisten (14 viktige kjemi-begreper)</summary>
+          <dl style="display: grid; gap: var(--space-xs); margin: var(--space-sm) 0 0 0;">
+            <div><dt style="display:inline; font-weight:800;">Atom:</dt> <dd style="display:inline; margin:0;">Den minste byggesteinen i alle stoffer.</dd></div>
+            <div><dt style="display:inline; font-weight:800;">Molekyl:</dt> <dd style="display:inline; margin:0;">To eller flere atomer som henger sammen (f.eks. H₂O).</dd></div>
+            <div><dt style="display:inline; font-weight:800;">Proton:</dt> <dd style="display:inline; margin:0;">Del med positiv (+) ladning i atomkjernen.</dd></div>
+            <div><dt style="display:inline; font-weight:800;">Nøytron:</dt> <dd style="display:inline; margin:0;">Del uten ladning (0) i atomkjernen.</dd></div>
+            <div><dt style="display:inline; font-weight:800;">Elektron:</dt> <dd style="display:inline; margin:0;">Del med negativ (−) ladning som suser i skall rundt kjernen.</dd></div>
+            <div><dt style="display:inline; font-weight:800;">Ytterskallet:</dt> <dd style="display:inline; margin:0;">Det ytterste elektronskallet. Bestemmer hvordan atomet reagerer.</dd></div>
+            <div><dt style="display:inline; font-weight:800;">Oktettregelen:</dt> <dd style="display:inline; margin:0;">Atomer ønsker fullt ytterskall (8 elektroner ytterst, eller 2 for H og He).</dd></div>
+            <div><dt style="display:inline; font-weight:800;">Grunnstoff:</dt> <dd style="display:inline; margin:0;">Et stoff med bare én type atom (f.eks. O, Fe, Au).</dd></div>
+            <div><dt style="display:inline; font-weight:800;">Kjemisk forbindelse:</dt> <dd style="display:inline; margin:0;">To eller flere ulike typer atomer som henger sammen (f.eks. NaCl).</dd></div>
+            <div><dt style="display:inline; font-weight:800;">Elektronparbinding:</dt> <dd style="display:inline; margin:0;">Ikke-metaller deler elektronpar (f.eks. i vann, H₂O).</dd></div>
+            <div><dt style="display:inline; font-weight:800;">Ionebinding:</dt> <dd style="display:inline; margin:0;">Metall gir elektron til ikke-metall; + og − ioner trekker på hverandre (salter).</dd></div>
+            <div><dt style="display:inline; font-weight:800;">Metallbinding:</dt> <dd style="display:inline; margin:0;">Metallatomer slipper elektronene løs i en sky som leder strøm og varme.</dd></div>
+            <div><dt style="display:inline; font-weight:800;">Kjemisk reaksjon:</dt> <dd style="display:inline; margin:0;">Atomene bytter partner og lager nye stoffer med nye egenskaper.</dd></div>
+            <div><dt style="display:inline; font-weight:800;">Massebevaring:</dt> <dd style="display:inline; margin:0;">Ingen atomer blir borte — det veier like mye før og etter reaksjonen.</dd></div>
+          </dl>
+        </details>
       </article>
 
       <!-- 6. Interaktiv Kjemi-Quiz -->
@@ -726,6 +754,191 @@
           </div>
         </div>
       </section>
+
+      <!-- 9. Teoribok og elevnotater (ren HTML fra PDF-ene) -->
+      <article class="card sky-shadow" id="teoribok" aria-labelledby="teoribok-title" style="display: grid; gap: var(--space-md);">
+        <div>
+          <p class="kicker">Del 9 · Teoribok og elevnotater</p>
+          <h2 id="teoribok-title">Teoribok: Grunnleggende <em>kjemi</em> 8. trinn</h2>
+          <p style="margin: var(--space-xs) 0 0 0; color: var(--on-surface-variant); max-width: 72ch;">
+            Her finner du hele teorien for grunnleggende kjemi på 8. trinn som lesbar tekst — bygd på elevnotatene og supplert med forklaringer fra den enkle teoriboka. Åpne kapitlene du trenger, eller last ned PDF-ene for utskrift.
+          </p>
+        </div>
+
+        <div class="brand-row">
+          <a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="/kjemi/Kjemi%208.%20trinn.pdf">Åpne elevnotater (PDF)</a>
+          <a class="btn btn-soft btn-sm" target="_blank" rel="noopener" href="/kjemi/Kjemi%20-%20en%20enkel%20bok%20(1).pdf">Åpne enkel teoribok (PDF)</a>
+        </div>
+
+        <div class="curriculum-list" style="display: grid; gap: var(--space-sm);">
+          <details class="curriculum-details" open>
+            <summary>Kapittel 1 · Atomer, molekyler og grunnstoffer</summary>
+            <div style="display: grid; gap: var(--space-sm); margin-top: var(--space-sm);">
+              <p style="margin: 0;">Kjemi handler om hvordan alle ting er bygd opp, og hvordan stoffer kan forandre seg. Alt rundt oss — bordet, lufta, vannet og du selv — er laget av bitte små atomer.</p>
+              <ul style="margin: 0; padding-left: 1.25rem; display: grid; gap: 0.35rem;">
+                <li><strong>Atom:</strong> Den minste byggesteinen i alle stoffer. Det finnes 118 ulike grunnstoffer, altså 118 typer atomer.</li>
+                <li><strong>Molekyl:</strong> Flere atomer som henger sammen, for eksempel vann (H₂O).</li>
+                <li><strong>Grunnstoff:</strong> Et stoff som bare består av én type atom. En klump jern er et grunnstoff laget av millioner av jernatomer.</li>
+                <li><strong>Kjemisk forbindelse:</strong> Et stoff med to eller flere ulike typer atomer som henger sammen, for eksempel vann (H₂O) eller koksalt (NaCl).</li>
+                <li><strong>Kjemisk formel:</strong> En kort måte å skrive et stoff på. Bokstavene viser hvilke atomer stoffet har, og det lille tallet viser hvor mange det er av hvert atom. I H₂O er det 2 hydrogenatomer (H) og 1 oksygenatom (O). Står det ikke noe tall, er det ett atom.</li>
+              </ul>
+              <h3 style="margin-top: var(--space-xs); font-size: 1.05rem;">Hvordan et atom er bygd opp</h3>
+              <p style="margin: 0;">I midten av atomet er <strong>atomkjernen</strong>. Rundt kjernen beveger elektronene seg i <strong>elektronskall</strong>. Et nøytralt atom har like mange protoner (+) som elektroner (−), så ladningen blir null.</p>
+              <div class="table-wrap">
+                <table class="chem-table">
+                  <thead><tr><th>Partikkel</th><th>Ladning</th><th>Hvor finnes den?</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Proton</strong></td><td>Positiv (+)</td><td>I atomkjernen</td></tr>
+                    <tr><td><strong>Nøytron</strong></td><td>Nøytral (0), ingen ladning</td><td>I atomkjernen</td></tr>
+                    <tr><td><strong>Elektron</strong></td><td>Negativ (−)</td><td>I elektronskallene rundt kjernen</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+
+          <details class="curriculum-details">
+            <summary>Kapittel 2 · Periodesystemet og elektronskall</summary>
+            <div style="display: grid; gap: var(--space-sm); margin-top: var(--space-sm);">
+              <p style="margin: 0;">I <strong>periodesystemet</strong> står alle de 118 grunnstoffene sortert etter <strong>atomnummer</strong>. Hvert grunnstoff har sin egen rute:</p>
+              <div class="table-wrap">
+                <table class="chem-table">
+                  <thead><tr><th>I ruten</th><th>Hva det betyr</th><th>Eksempel: beryllium</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Atomnummer</strong></td><td>Antall protoner (og like mange elektroner i et nøytralt atom)</td><td>4</td></tr>
+                    <tr><td><strong>Elektronfordeling</strong></td><td>Hvor mange elektroner det er i hvert skall</td><td>2, 2</td></tr>
+                    <tr><td><strong>Kjemisk symbol</strong></td><td>Kort navn med én eller to bokstaver, likt på alle språk</td><td>Be</td></tr>
+                    <tr><td><strong>Navn</strong></td><td>Navnet på grunnstoffet</td><td>Beryllium</td></tr>
+                    <tr><td><strong>Atommasse</strong></td><td>Hvor mye atomet veier (i enheten u)</td><td>9,01</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <h3 style="margin-top: var(--space-xs); font-size: 1.05rem;">Regler for elektronskallene</h3>
+              <ul style="margin: 0; padding-left: 1.25rem; display: grid; gap: 0.35rem;">
+                <li>Elektronene fyller skallene <strong>innenfra og ut</strong>.</li>
+                <li>Skall 1 har plass til <strong>2</strong> elektroner, skall 2 har plass til <strong>8</strong>, og skall 3 har plass til <strong>8</strong> (for de 18 første grunnstoffene).</li>
+                <li><strong>Periode (rad bortover):</strong> Grunnstoffene i samme periode har like mange skall. Natrium (2, 8, 1) står i periode 3 og har 3 skall.</li>
+                <li><strong>Gruppe (kolonne nedover):</strong> Forteller hvor mange elektroner atomet har i <strong>ytterskallet</strong>. Gruppe 1 har 1, gruppe 2 har 2. Fra gruppe 13 til 18 trekker du fra 10 (gruppe 13 har 3, gruppe 17 har 7). Grunnstoffer i samme gruppe har ofte like egenskaper.</li>
+                <li><strong>Metaller</strong> står til venstre og i midten. <strong>Ikke-metaller</strong> står til høyre.</li>
+              </ul>
+              <p style="margin: 0;"><strong>Slik finner du antall nøytroner:</strong> Rund av atommassen til et helt tall og trekk fra antall protoner (<code>Atommasse − protoner = nøytroner</code>). Eksempel: Beryllium har 9 − 4 = <strong>5 nøytroner</strong>, og aluminium (Al, atomnummer 13, masse 27) har 27 − 13 = <strong>14 nøytroner</strong> og elektronfordeling 2, 8, 3.</p>
+            </div>
+          </details>
+
+          <details class="curriculum-details">
+            <summary>Kapittel 3 · Oktettregelen og tre typer kjemiske bindinger</summary>
+            <div style="display: grid; gap: var(--space-sm); margin-top: var(--space-sm);">
+              <p style="margin: 0;"><strong>Oktettregelen:</strong> Alle atomer ønsker et fullt ytterskall. For de fleste betyr det <strong>8 elektroner</strong> i ytterskallet. Unntakene er hydrogen (H) og helium (He), som bare har ett skall og er fornøyde med <strong>2 elektroner</strong>. <strong>Edelgassene</strong> i gruppe 18 (helium, neon og argon) har allerede fullt ytterskall og reagerer ikke med andre stoffer.</p>
+              <p style="margin: 0;">Andre atomer går sammen på tre måter: de <strong>deler</strong> elektroner (elektronparbinding), de <strong>gir og tar</strong> elektroner (ionebinding), eller metallatomer slipper løs elektronene i en felles <strong>elektronsky</strong> (metallbinding).</p>
+
+              <h3 style="margin-top: var(--space-xs); font-size: 1.05rem;">1. Elektronparbinding (kovalent binding)</h3>
+              <p style="margin: 0;">Skjer mellom <strong>ikke-metaller</strong> (for eksempel H, O, N og C). Atomene henger sammen fordi de deler på ett eller flere <strong>elektronpar</strong>. Et molekyl kan vises med <em>kjemisk formel</em> (H₂O), <em>skallmodell</em> eller <em>strukturformel</em> (H–O–H, der hver strek er ett delt elektronpar).</p>
+              <div class="table-wrap">
+                <table class="chem-table">
+                  <thead><tr><th>Binding</th><th>Antall elektronpar</th><th>Strek i strukturformel</th><th>Eksempel</th></tr></thead>
+                  <tbody>
+                    <tr><td>Enkeltbinding</td><td>1</td><td>H–H</td><td>Hydrogengass, H₂</td></tr>
+                    <tr><td>Dobbeltbinding</td><td>2</td><td>O=O</td><td>Oksygengass, O₂</td></tr>
+                    <tr><td>Trippelbinding</td><td>3</td><td>N≡N</td><td>Nitrogengass, N₂</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3 style="margin-top: var(--space-xs); font-size: 1.05rem;">2. Ionebinding (salter)</h3>
+              <p style="margin: 0;">Et <strong>ion</strong> er et atom som har gitt fra seg elektroner (positivt ion, +) eller tatt til seg elektroner (negativt ion, −). Ladningen regnes ut med <code>protoner − elektroner = ladning</code>. I en <strong>ionebinding</strong> (mellom et metall og et ikke-metall) gir ett atom bort elektroner og et annet tar imot, slik at pluss og minus trekker på hverandre som magneter. Eksempel: Natrium (2, 8, 1) gir 1 elektron til klor (2, 8, 7) og danner Na⁺ og Cl⁻ → vanlig koksalt (NaCl).</p>
+              <p style="margin: 0;">Stoffer med ionebinding kalles <strong>salter</strong>, og ladningene må alltid gå opp i null til sammen. Negative ioner får endelsen <strong>-id</strong> (klorid Cl⁻, fluorid F⁻, oksid O²⁻). For eksempel trenger magnesiumionet (Mg²⁺) to kloridioner (2 Cl⁻) for å lage magnesiumklorid (MgCl₂).</p>
+              <div class="table-wrap">
+                <table class="chem-table">
+                  <thead><tr><th>Ioner</th><th>Salt</th><th>Navn</th></tr></thead>
+                  <tbody>
+                    <tr><td>Na⁺ + Cl⁻</td><td>NaCl</td><td>Natriumklorid (koksalt)</td></tr>
+                    <tr><td>K⁺ + Cl⁻</td><td>KCl</td><td>Kaliumklorid</td></tr>
+                    <tr><td>Li⁺ + F⁻</td><td>LiF</td><td>Litiumfluorid</td></tr>
+                    <tr><td>Mg²⁺ + 2 Cl⁻</td><td>MgCl₂</td><td>Magnesiumklorid</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3 style="margin-top: var(--space-xs); font-size: 1.05rem;">3. Metallbinding</h3>
+              <p style="margin: 0;">Finnes bare mellom <strong>metallatomer</strong> (som jern, kobber og aluminium). Metallatomene slipper løs elektronene i ytterskallet til en felles <strong>elektronsky</strong> som holder de positive metallionene sammen. Fordi elektronene kan bevege seg fritt, er metaller blanke, harde og tunge, enkle å forme, og de <strong>leder strøm og varme godt</strong> (og noen, som jern, er magnetiske).</p>
+            </div>
+          </details>
+
+          <details class="curriculum-details">
+            <summary>Kapittel 4 · Faser, faseoverganger og koking</summary>
+            <div style="display: grid; gap: var(--space-sm); margin-top: var(--space-sm);">
+              <p style="margin: 0;">Et stoff kan være i tre <strong>faser</strong>: <strong>fast stoff</strong> (tett i rader, vibrerer på plass), <strong>væske</strong> (tett, men glir forbi hverandre) og <strong>gass</strong> (langt fra hverandre, farer rundt). Når vi varmer opp et stoff, beveger molekylene seg fortere og kommer lenger fra hverandre.</p>
+              <div class="table-wrap">
+                <table class="chem-table">
+                  <thead><tr><th>Fra</th><th>Til</th><th>Navn på overgangen</th><th>Varme</th></tr></thead>
+                  <tbody>
+                    <tr><td>Fast</td><td>Væske</td><td><strong>Smelting</strong></td><td>Varme tilføres</td></tr>
+                    <tr><td>Væske</td><td>Gass</td><td><strong>Fordamping (koking)</strong></td><td>Varme tilføres</td></tr>
+                    <tr><td>Gass</td><td>Væske</td><td><strong>Kondensering</strong></td><td>Varme gis fra seg</td></tr>
+                    <tr><td>Væske</td><td>Fast</td><td><strong>Frysing (størkning)</strong></td><td>Varme gis fra seg</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <ul style="margin: 0; padding-left: 1.25rem; display: grid; gap: 0.35rem;">
+                <li><strong>Smeltepunkt og kokepunkt:</strong> Vann smelter og fryser ved <strong>0 °C</strong>, og koker ved <strong>100 °C</strong>. Andre stoffer har andre smelte- og kokepunkt.</li>
+                <li><strong>Ikke en kjemisk reaksjon:</strong> Is, vann og vanndamp er alle H₂O — molekylene er de samme hele tiden, så det lages ikke noe nytt stoff.</li>
+                <li><strong>Forsøket «vi koker vann»:</strong> Når vannet når 100 °C, slutter temperaturen å stige selv om plata står på, fordi varmen brukes til å rive vannmolekylene løs fra hverandre til gass. Boblene i kokende vann er <strong>vanndamp</strong> (ikke luft). Glasset veier mindre etter koking fordi noe av vannet ble til vanndamp og gikk ut i lufta.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="curriculum-details">
+            <summary>Kapittel 5 · Kjemiske reaksjoner og kjennetegn</summary>
+            <div style="display: grid; gap: var(--space-sm); margin-top: var(--space-sm);">
+              <p style="margin: 0;">I en <strong>kjemisk reaksjon</strong> blir det laget <strong>nye stoffer</strong> med andre egenskaper enn vi startet med. Bindinger brytes og nye bindinger dannes — atomene bytter partner.</p>
+              <ul style="margin: 0; padding-left: 1.25rem; display: grid; gap: 0.35rem;">
+                <li><strong>Eksempler på kjemiske reaksjoner:</strong> En fyrstikk brenner, ved brenner til aske og røyk, jern ruster, et egg blir stekt, kakedeig blir til kake, en brustablett bruser i vann.</li>
+                <li><strong>Ikke kjemiske reaksjoner:</strong> Is smelter, vann koker, sukker løses i te (sukkeret er der fortsatt, teen smaker søtt).</li>
+              </ul>
+              <div class="table-wrap">
+                <table class="chem-table">
+                  <thead><tr><th>Kjennetegn</th><th>Eksempel</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Fargen endres</strong></td><td>BTB skifter farge, en banan blir brun</td></tr>
+                    <tr><td><strong>Det dannes gass (bobler)</strong></td><td>En brustablett bruser i vann</td></tr>
+                    <tr><td><strong>Temperaturen endres</strong></td><td>Et bål blir varmt, en kuldepose blir kald</td></tr>
+                    <tr><td><strong>Lys</strong></td><td>En fyrstikk eller et stjerneskudd lyser</td></tr>
+                    <tr><td><strong>Lukt</strong></td><td>Brent toast lukter vondt</td></tr>
+                    <tr><td><strong>Lyd</strong></td><td>Det freser eller smeller</td></tr>
+                    <tr><td><strong>Nytt fast stoff</strong></td><td>Melk og sitron blir klumpete, eller to klare væsker blir grumsete</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="margin: 0;"><strong>Poseforsøket:</strong> Når vi blander to hvite stoffer og vann med BTB i en lukket pose, ser vi tre kjennetegn samtidig: fargen endrer seg, posen blir varm, og posen blåser seg opp fordi det dannes gass.</p>
+              <p style="margin: 0;"><strong>Pass på:</strong> Ett tegn alene er ikke alltid nok — kokende vann har bobler, men er bare en faseovergang. Spør alltid: <em>Er det laget et nytt stoff?</em></p>
+            </div>
+          </details>
+
+          <details class="curriculum-details">
+            <summary>Kapittel 6 · Reaksjonslikninger, balansering og massebevaring</summary>
+            <div style="display: grid; gap: var(--space-sm); margin-top: var(--space-sm);">
+              <p style="margin: 0;"><strong>Loven om massebevaring:</strong> Atomer kan ikke oppstå eller forsvinne i en kjemisk reaksjon — de bare bytter partner. Derfor veier stoffene like mye før og etter reaksjonen så lenge ingenting slipper ut. En lukket pose på 85 g som blåser seg opp med gass, veier fortsatt <strong>85 g</strong>. Er posen åpen, slipper gassen ut i lufta, så posen veier mindre selv om atomene fortsatt finnes.</p>
+              <p style="margin: 0;">En <strong>reaksjonslikning</strong> viser stoffene vi starter med før pila (<strong>reaktantene</strong>) og stoffene som blir laget etter pila (<strong>produktene</strong>). Fordi ingen atomer blir borte, må likningen <strong>balanseres</strong>:</p>
+              <ol style="margin: 0; padding-left: 1.25rem; display: grid; gap: 0.35rem;">
+                <li>Tell atomene av hvert slag på begge sider av pila.</li>
+                <li>Sett store tall <strong>foran</strong> molekylene der det mangler atomer (tallet foran gjelder hele molekylet, så 2 H₂O betyr 4 H og 2 O).</li>
+                <li>Tell på nytt til det er like mange av hvert atom på begge sider. <strong>Endre aldri de små tallene i formelen</strong> — da blir det et annet stoff!</li>
+              </ol>
+              <p style="margin: 0;"><strong>Eksempel 1 (vann dannes):</strong> H₂ + O₂ → H₂O balanseres til <strong>2 H₂ + O₂ → 2 H₂O</strong> (4 H og 2 O på begge sider).</p>
+              <p style="margin: 0;"><strong>Eksempel 2 (vann deles med strøm):</strong> <strong>2 H₂O → 2 H₂ + O₂</strong> (4 H og 2 O på begge sider).</p>
+              <h3 style="margin-top: var(--space-xs); font-size: 1.05rem;">Kontrollspørsmål til prøven</h3>
+              <ol style="margin: 0; padding-left: 1.25rem; display: grid; gap: 0.3rem;">
+                <li>Svovel har atomnummer 16. Hvor mange protoner og elektroner har det? Tegn skallmodellen, og finn antall elektroner i ytterskallet.</li>
+                <li>Hvorfor reagerer ikke edelgassene med andre stoffer?</li>
+                <li>Forklar forskjellen på elektronparbinding og ionebinding.</li>
+                <li>Når vi koker vann, er det en kjemisk reaksjon? Begrunn svaret.</li>
+                <li>Nevn tre kjennetegn på at en kjemisk reaksjon har skjedd.</li>
+                <li>Balanser likningen: H₂ + Cl₂ → HCl</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </article>
     </section>
 
     <!-- Emneliste: ren HTML-tekst for søkemotorer og uten JavaScript. Ankrene brukes som dyplenker, se assets/kjemi.js -->
@@ -736,37 +949,37 @@
       </div>
       <article id="atomer">
         <h3>Atomer</h3>
-        <p>Alt er laget av atomer. Et atom har en kjerne med protoner og nøytroner, og elektroner i skall rundt kjernen.</p>
+        <p>Alt er laget av atomer. Et atom har en kjerne med positive protoner (+) og nøytrale nøytroner (0), og negative elektroner (−) i skall rundt kjernen (2 i første skall, 8 i andre og 8 i tredje).</p>
         <a class="btn btn-soft btn-sm" href="#lab3c" data-lab="atomer">Åpne i Kjemi-labben</a>
       </article>
       <article id="periodesystemet">
         <h3>Periodesystemet</h3>
-        <p>Grunnstoffene står i en tabell. Raden viser antall skall, og kolonnen viser antall elektroner ytterst.</p>
+        <p>Grunnstoffene står ordnet etter atomnummer (antall protoner). Perioden (raden bortover) viser antall elektronskall, og gruppen (kolonnen nedover) viser antall elektroner i ytterskallet.</p>
         <a class="btn btn-soft btn-sm" href="#lab3c" data-lab="periode">Åpne i Kjemi-labben</a>
       </article>
       <article id="oktettregelen">
         <h3>Oktettregelen</h3>
-        <p>Atomer vil ha fullt ytterskall: åtte elektroner ytterst (to for hydrogen og helium). Derfor deler, gir eller tar de elektroner.</p>
+        <p>Atomer ønsker fullt ytterskall: åtte elektroner ytterst (to for hydrogen og helium). Edelgassene (He, Ne, Ar) har allerede fullt ytterskall og reagerer nesten aldri, mens andre atomer deler, gir eller tar imot elektroner.</p>
         <a class="btn btn-soft btn-sm" href="#lab3c" data-lab="oktett">Åpne i Kjemi-labben</a>
       </article>
       <article id="bindinger">
         <h3>Tre typer bindinger</h3>
-        <p>Ikke-metaller deler elektroner (molekylbinding). Metall og ikke-metall gir og tar (ionebinding). Metaller deler en felles elektronsky (metallbinding).</p>
+        <p>Ikke-metaller deler elektronpar i elektronparbinding (kovalent binding, f.eks. H₂O og O₂). Metall og ikke-metall gir og tar elektroner og danner ioner i ionebinding (salter som NaCl). Metaller deler en felles elektronsky i metallbinding (f.eks. Cu og Fe).</p>
         <a class="btn btn-soft btn-sm" href="#lab3c" data-lab="bindinger">Åpne i Kjemi-labben</a>
       </article>
       <article id="faser">
         <h3>Faser og koking</h3>
-        <p>Vann kan være fast stoff, væske eller gass. Det smelter ved 0 °C og koker ved 100 °C, men er fortsatt H₂O.</p>
+        <p>Stoffer finnes som fast stoff, væske eller gass, og skifter fase ved smelting, fordamping/koking, kondensering og frysing. Vann smelter ved 0 °C og koker ved 100 °C — det er en fysisk endring, ikke en kjemisk reaksjon.</p>
         <a class="btn btn-soft btn-sm" href="#lab3c" data-lab="faser">Åpne i Kjemi-labben</a>
       </article>
       <article id="kjemiske-reaksjoner">
         <h3>Kjemiske reaksjoner</h3>
-        <p>I en kjemisk reaksjon blir det nye stoffer. Tegn på reaksjon er endret farge, gass, lukt, varme, kulde eller lys.</p>
+        <p>I en kjemisk reaksjon bytter atomene partner og danner nye stoffer med nye egenskaper. Vanlige kjennetegn på en kjemisk reaksjon er endret farge, gassbobler, lukt, varme, kulde eller lys.</p>
         <a class="btn btn-soft btn-sm" href="#lab3c" data-lab="reaksjon">Åpne i Kjemi-labben</a>
       </article>
       <article id="massebevaring">
         <h3>Massebevaring</h3>
-        <p>Ingen atomer blir borte eller laget i en reaksjon. Derfor må en reaksjonslikning balanseres.</p>
+        <p>Ingen atomer blir borte eller laget i en kjemisk reaksjon — totalmassen er like stor før og etter. Derfor må en reaksjonslikning balanseres med like mange atomer av hvert grunnstoff på begge sider av pila.</p>
         <a class="btn btn-soft btn-sm" href="#lab3c" data-lab="masse">Åpne i Kjemi-labben</a>
       </article>
     </section>
@@ -1187,6 +1400,7 @@ window.lab3cOpen = function (id) { if (!topic(id)) return false; select(id, fals
 })();
 </script>
 </html>
+    </main>
     <footer class="card" style="box-shadow: var(--shadow-sky);">
       <p class="kicker">Om læringsportalen</p>
       <p style="margin: 0; font-size: 0.92rem; color: var(--on-surface-variant);">
