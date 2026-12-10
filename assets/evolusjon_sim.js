@@ -159,10 +159,10 @@
     return g;
   }
 
-  // Prosedyregenerert tilfeldig Stillehavsøy (organisk kystlinje, varierte biomer og slyngende elv)
-  function createRandomIsland(seed) {
+  // Prosedyregenerert tilfeldig Stillehavsøy (støtter valgfritt tema: 'blandet', 'skogoy', 'fjelloy', 'sandoy')
+  function createRandomIsland(seed, theme) {
     var baseSeed = (seed != null ? seed : Math.floor(Math.random() * 100000)) >>> 0;
-    for (var attempt = 0; attempt < 15; attempt++) {
+    for (var attempt = 0; attempt < 20; attempt++) {
       var rng = createRng(baseSeed + attempt * 997);
       var g = new Uint8Array(N);
       var elev = new Float32Array(N);
@@ -172,12 +172,11 @@
       var p1 = rng() * 6.28, p2 = rng() * 6.28, p3 = rng() * 6.28, p4 = rng() * 6.28;
       var a1 = 0.12 + rng() * 0.14, a2 = 0.08 + rng() * 0.12;
       var f1 = 2 + ((rng() * 3) | 0), f2 = 3 + ((rng() * 3) | 0);
-      // 2-3 tilfeldige biom-sentre for tydelige, varierte soner
       var mthX = cx + (rng() - 0.5) * rx * 1.1, mthY = cy + (rng() - 0.5) * ry * 1.1;
       var forX = cx + (rng() - 0.5) * rx * 1.2, forY = cy + (rng() - 0.5) * ry * 1.2;
       var sndX = cx + (rng() - 0.5) * rx * 1.3, sndY = cy + (rng() - 0.5) * ry * 1.3;
-      var mthThresh = 0.42 + rng() * 0.22;
-      var dryBias = (rng() - 0.5) * 0.35;
+      var mthThresh = theme === 'fjelloy' ? (0.14 + rng() * 0.12) : (theme === 'skogoy' || theme === 'sandoy' ? 0.62 + rng() * 0.16 : 0.42 + rng() * 0.20);
+      var dryBias = theme === 'skogoy' ? (0.34 + rng() * 0.18) : (theme === 'sandoy' ? (-0.42 - rng() * 0.18) : (rng() - 0.5) * 0.30);
       var bestPeak = -1, bestElev = -9;
 
       for (var y = 0; y < H; y++) {
@@ -233,9 +232,14 @@
         }
       }
 
-      if (validateIsland(g).ok) return g;
+      var vld = validateIsland(g);
+      if (!vld.ok) continue;
+      if (theme === 'skogoy' && vld.counts[BIOME.FOREST] / vld.land < 0.42) continue;
+      if (theme === 'fjelloy' && vld.counts[BIOME.MOUNTAIN] / vld.land < 0.38) continue;
+      if (theme === 'sandoy' && vld.counts[BIOME.SAND] / vld.land < 0.42) continue;
+      return g;
     }
-    return createIslandPreset('blandet');
+    return createIslandPreset(theme || 'blandet');
   }
 
   function validateIsland(grid) {

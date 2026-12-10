@@ -174,6 +174,7 @@
     yearIdx: 0,
     playing: false,
     speed: 1,
+    guesses: { 2: null, 3: null, 4: null },
     raf: null,
     lastTick: 0
   };
@@ -434,6 +435,7 @@
     }
     renderCanvas();
     renderCharts();
+    renderGuessSummary();
   }
 
   function setPlaying(on) {
@@ -485,6 +487,116 @@
     setPlaying(true);
   }
 
+  var GUESS_OPTIONS = {
+    2: {
+      q: 'Gjett først: Hva tror du skjer med de 1000 vanlige hamsterne etter 100 år uten spesielle egenskaper?',
+      opts: [
+        { id: 'grow', label: 'A) Bestanden vokser over 1000' },
+        { id: 'same', label: 'B) Den holder seg rundt 1000' },
+        { id: 'drop', label: 'C) Den synker og stabiliserer seg lavere (bæreevne)' },
+        { id: 'extinct', label: 'D) Alle dør ut' }
+      ]
+    },
+    3: {
+      q: 'Gjett først: Hvordan går det når 1 % får tilfeldige egenskaper sammenlignet med Fase 2?',
+      opts: [
+        { id: 'higher', label: 'A) Flere overlever enn i Fase 2 (høyere kurve)' },
+        { id: 'same', label: 'B) Omtrent likt som i Fase 2' },
+        { id: 'lower', label: 'C) Færre overlever enn i Fase 2' },
+        { id: 'blind', label: 'D) Dårlig syn blir like vanlig som de andre' }
+      ]
+    },
+    4: {
+      q: 'Gjett først: Hvem klarer seg best når rovfuglene kommer til øya?',
+      opts: [
+        { id: 'plain', label: 'A) Vanlige gyllenoransje på gressletta' },
+        { id: 'def', label: 'B) Undergrupper med kamuflasje, graveklør eller skjul i skog' },
+        { id: 'extinct', label: 'C) Alle dør ut med én gang' }
+      ]
+    }
+  };
+
+  function evaluateGuess(ph) {
+    var g = state.guesses[ph];
+    if (!g) return null;
+    if (ph === 2 && state.res2) {
+      var end2 = state.res2.history[100].total;
+      var actual = end2 === 0 ? 'extinct' : (end2 > 1050 ? 'grow' : (end2 >= 800 ? 'same' : 'drop'));
+      var ok = g === actual;
+      var txt = end2 === 0
+        ? 'Alle hamstrene døde ut (0 igjen) — øya var for krevende uten variasjon.'
+        : 'Bestanden endte på ' + end2 + ' hamstere (bæreevnen for vanlige hamstere på din øy).';
+      return { ok: ok, text: txt };
+    }
+    if (ph === 3 && state.res3 && state.res2) {
+      var e2 = state.res2.history[100].total, e3 = state.res3.history[100].total;
+      var blindPct = e3 ? Math.round((state.res3.history[100].traitCounts[5] / e3) * 100) : 0;
+      var actual3 = e3 > e2 * 1.15 ? 'higher' : (e3 < e2 * 0.85 ? 'lower' : 'same');
+      var ok3 = g === actual3;
+      var txt3 = 'Fase 3 endte på ' + e3 + ' hamstere (mot ' + e2 + ' i Fase 2), og «Dårlig syn» endte på ' + blindPct + ' %.';
+      return { ok: ok3, text: txt3 };
+    }
+    if (ph === 4 && state.res4) {
+      var e4 = state.res4.history[100];
+      var defPct = e4.total ? Math.round((Math.max(e4.traitCounts[4], e4.traitCounts[2]) / e4.total) * 100) : 0;
+      var actual4 = e4.total === 0 ? 'extinct' : 'def';
+      var ok4 = g === actual4;
+      var txt4 = e4.total === 0
+        ? 'Bestanden døde ut (0 igjen) fordi det manglet nok skjul eller forsvarsegenskaper. Prøv Variant B!'
+        : e4.total + ' hamstere overlevde, med ' + defPct + ' % forsvarsegenskaper (kamuflasje/graveklør) eller skjul i skog.';
+      return { ok: ok4, text: txt4 };
+    }
+    return null;
+  }
+
+  function renderGuessSummary() {
+    var box = document.getElementById('guess-summary');
+    if (!box) return;
+    var ph = state.phase;
+    var done = state.activeRes && state.yearIdx >= state.activeRes.history.length - 1;
+    if (!done) {
+      box.hidden = true;
+      return;
+    }
+    var lines = [];
+    [2, 3, 4].forEach(function (p) {
+      if (p > ph) return;
+      var ev = evaluateGuess(p);
+      if (!ev) return;
+      var opt = GUESS_OPTIONS[p].opts.filter(function (o) { return o.id === state.guesses[p]; })[0];
+      lines.push('<div><strong>Fase ' + p + '</strong> — Du gjettet <em>«' + opt.label + '»</em>: ' +
+        (ev.ok ? '<span style="color:var(--ok);font-weight:800;">✓ Stemte!</span> ' : '<span style="color:var(--warn);font-weight:800;">↻ Annerledes enn gjettet:</span> ') +
+        ev.text + '</div>');
+    });
+    if (!lines.length) { box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML = '<strong style="display:block;margin-bottom:4px;">Oppsummering av gjett og resultat:</strong>' + lines.join('');
+  }
+
+  function renderGuessBlock(ph) {
+    var cfg = GUESS_OPTIONS[ph];
+    if (!cfg) return '';
+    return '<div style="display:grid;gap:8px;padding-top:4px;border-top:1px solid var(--soft2);">' +
+      '<p class="note" style="color:var(--ink);"><strong>' + cfg.q + '</strong></p>' +
+      '<div class="row">' +
+      cfg.opts.map(function (o) {
+        return '<button type="button" class="trait-chip ' + (state.guesses[ph] === o.id ? 'active' : '') + '" data-guess="' + o.id + '">' + o.label + '</button>';
+      }).join('') +
+      '</div>' +
+      '<div class="log-box" id="guess-summary" hidden style="background:var(--soft);border-left-color:var(--sec);"></div>' +
+    '</div>';
+  }
+
+  function bindGuessButtons(box, ph) {
+    box.querySelectorAll('[data-guess]').forEach(function (b) {
+      b.onclick = function () {
+        state.guesses[ph] = b.dataset.guess;
+        renderControls();
+        renderGuessSummary();
+      };
+    });
+  }
+
   function renderControls() {
     var box = document.getElementById('phase-controls');
     if (state.phase === 1) {
@@ -497,10 +609,10 @@
           '<button type="button" id="bsize-btn">Pensel: ' + (state.brushSize === 1 ? 'Liten (1×1)' : 'Stor (3×3)') + '</button>' +
         '</div>' +
         '<div class="row">' +
-          '<button type="button" class="btn-warn" id="rand-island-btn">🎲 Lag tilfeldig øy</button>' +
-          '<span class="note">eller mal ut fra:</span>' +
+          '<button type="button" class="btn-warn" id="rand-island-btn">🎲 Tilfeldig øy</button>' +
+          '<span class="note">eller ny tilfeldig øy med overvekt av:</span>' +
           ['blandet', 'skogoy', 'fjelloy', 'sandoy'].map(function (k) {
-            var lbl = { blandet: 'Blandet', skogoy: 'Skogøy', fjelloy: 'Fjelløy', sandoy: 'Sandøy' }[k];
+            var lbl = { blandet: '🎲 Blandet', skogoy: '🎲 Skogøy', fjelloy: '🎲 Fjelløy', sandoy: '🎲 Sandøy' }[k];
             return '<button type="button" data-preset="' + k + '">' + lbl + '</button>';
           }).join('') +
           '<button type="button" class="btn-primary" id="go-p2">Gå til Fase 2 (1000 hamstere) →</button>' +
@@ -515,7 +627,11 @@
         redrawMapBg(); renderCanvas(); renderValidation();
       };
       box.querySelectorAll('[data-preset]').forEach(function (b) {
-        b.onclick = function () { state.grid = Sim.createIslandPreset(b.dataset.preset); state.res2 = state.res3 = state.res4 = state.activeRes = null; redrawMapBg(); renderCanvas(); renderValidation(); };
+        b.onclick = function () {
+          state.grid = Sim.createRandomIsland(Math.floor(Math.random() * 1000000), b.dataset.preset);
+          state.res2 = state.res3 = state.res4 = state.activeRes = null;
+          redrawMapBg(); renderCanvas(); renderValidation();
+        };
       });
       document.getElementById('go-p2').onclick = function () { switchPhase(2); };
       renderValidation();
@@ -523,9 +639,11 @@
       box.innerHTML =
         '<div class="topbar"><div><p class="kicker">Fase 2 · Kontrollforsøk uten variasjon</p><h2>1000 vanlige, gyllenoransje hamstere (100 år)</h2></div>' +
         '<div class="row"><button type="button" class="btn-primary" id="run-btn">▶ Kjør 100 år</button><button type="button" id="go-p3">Neste: Fase 3 →</button></div></div>' +
-        '<p class="note"><strong>Gjett først:</strong> Hvor på øya di tror du vanlige hamstere vil overleve — og hva skjer med bestanden etter 100 år uten spesielle egenskaper?</p>';
+        renderGuessBlock(2);
+      bindGuessButtons(box, 2);
       document.getElementById('run-btn').onclick = function () { runCurrentPhase(); };
       document.getElementById('go-p3').onclick = function () { switchPhase(3); };
+      renderGuessSummary();
     } else if (state.phase === 3) {
       box.innerHTML =
         '<div class="topbar"><div><p class="kicker">Fase 3 · Nullstilt til 1000 hamstere med variasjon</p><h2>Tilfeldige egenskaper &amp; naturlig utvalg (100 år)</h2></div>' +
@@ -533,7 +651,9 @@
         '<div class="row">' +
           '<label style="font-size:.88rem;font-weight:700;display:flex;align-items:center;gap:8px;">Startandel per egenskap: <input type="range" id="pct-sl" min="0.5" max="5" step="0.5" value="' + (state.traitPct * 100) + '" style="accent-color:var(--primary);"><span id="pct-out">' + (state.traitPct * 100).toFixed(1).replace('.', ',') + ' %</span></label>' +
           '<span class="note">Samme øy som i Fase 2 (stiplet linje i grafen). Komboer oppstår ved arv!</span>' +
-        '</div>';
+        '</div>' +
+        renderGuessBlock(3);
+      bindGuessButtons(box, 3);
       document.getElementById('pct-sl').oninput = function (e) {
         state.traitPct = parseFloat(e.target.value) / 100;
         document.getElementById('pct-out').textContent = (state.traitPct * 100).toFixed(1).replace('.', ',') + ' %';
@@ -541,6 +661,7 @@
       document.getElementById('run-btn').onclick = function () { runCurrentPhase(); };
       document.getElementById('reseed-btn').onclick = function () { state.seed++; state.res2 = null; syncUrl(); renderControls(); runCurrentPhase(); };
       document.getElementById('go-p4').onclick = function () { switchPhase(4); };
+      renderGuessSummary();
     } else {
       box.innerHTML =
         '<div class="topbar"><div><p class="kicker">Fase 4 · Endret seleksjonspress (År 100–200)</p><h2>Rovfugler ankommer øya!</h2></div>' +
@@ -548,9 +669,11 @@
           '<button type="button" class="btn-primary" id="run-4a">▶ Variant A (fra Fase 3)</button>' +
           '<button type="button" class="btn-warn" id="run-4b">🧪 Variant B (Parallell verden: +1,5 % kamuflasje/graving)</button>' +
         '</div></div>' +
-        '<p class="note"><strong>Ingen nye mutasjoner ved start:</strong> Rovfuglene spiser synlige hamstere på åpne sletter. Undergrupper som <em>allerede</em> har kamuflasje, graveklør eller bor i skog klarer seg best.</p>';
+        renderGuessBlock(4);
+      bindGuessButtons(box, 4);
       document.getElementById('run-4a').onclick = function () { runCurrentPhase(); };
       document.getElementById('run-4b').onclick = function () { runCurrentPhase({ injectDefense: true }); };
+      renderGuessSummary();
     }
   }
 
@@ -585,7 +708,6 @@
     state.yearIdx = state.activeRes ? state.activeRes.history.length - 1 : 0;
     renderControls();
     updateAll();
-    if (p >= 2 && !state.activeRes) runCurrentPhase();
   }
 
   document.querySelectorAll('.phase-btn').forEach(function (b) {
