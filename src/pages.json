@@ -4,6 +4,7 @@
   "pages": [
     {
       "path": "/",
+      "topnav": "Hovedside",
       "body": "home",
       "title": "Naturfag-laben 8.–10. trinn — Utforsk verden, livet og energien",
       "og_title": "Naturfag-laben 8.–10. trinn",
@@ -15,6 +16,7 @@
     },
     {
       "path": "/8-trinn/",
+      "topnav": "8. trinn",
       "body": "trinn8",
       "title": "Naturfag 8. trinn — temaer og kompetansemål | Naturfag-laben",
       "og_title": "Naturfag 8. trinn — temaer og kompetansemål",
@@ -47,6 +49,7 @@
     },
     {
       "path": "/9-trinn/",
+      "topnav": "9. trinn",
       "body": "trinn9",
       "title": "Naturfag 9. trinn — temaer og kompetansemål | Naturfag-laben",
       "og_title": "Naturfag 9. trinn — temaer og kompetansemål",
@@ -58,6 +61,7 @@
     },
     {
       "path": "/10-trinn/",
+      "topnav": "10. trinn",
       "body": "trinn10",
       "title": "Naturfag 10. trinn — temaer og kompetansemål | Naturfag-laben",
       "og_title": "Naturfag 10. trinn — temaer og kompetansemål",

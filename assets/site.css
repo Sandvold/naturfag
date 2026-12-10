@@ -969,3 +969,5 @@
     .site-nav a { color: var(--primary); font-weight: 700; text-decoration: none; }
     .site-nav a:hover { text-decoration: underline; }
 
+    .topnav { display: flex; flex-wrap: wrap; gap: var(--space-xs); flex-basis: 100%; }
+    .topnav a { text-decoration: none; }

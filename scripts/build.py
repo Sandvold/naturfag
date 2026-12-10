@@ -69,6 +69,14 @@ def build():
     sitenav = '<nav class="site-nav" aria-label="Sider">\n' + '\n'.join(
         f'        <a href="{p["path"]}">{esc(p["nav"])}</a>' for p in nav_pages) + '\n      </nav>'
     footer = footer.replace('{{sitenav}}', sitenav)
+    tops = [p for p in cfg['pages'] if p.get('topnav')]
+    def topnav(page):
+        out = []
+        for t in tops:
+            cur = page['path'] == t['path'] or (t['path'] != '/' and page['path'].startswith(t['path']))
+            cls = 'btn btn-primary btn-sm' if cur else 'btn btn-soft btn-sm'
+            out.append(f'<a class="{cls}" href="{t["path"]}"' + (' aria-current="page"' if cur else '') + f'>{esc(t["topnav"])}</a>')
+        return '<nav class="topnav" aria-label="Hovedmeny">' + ''.join(out) + '</nav>'
     files = {}
     css_v, core_v = ver('assets/site.css'), ver('assets/core.js')
     for page in cfg['pages']:
@@ -85,7 +93,7 @@ def build():
             'og_title': esc(page.get('og_title', page['title'])), 'site_name': esc(cfg['name']),
             'robots': '<meta name="robots" content="noindex,follow">\n  ' if page.get('noindex') else '',
             'favicon': favicon.strip(), 'css_v': css_v, 'core_v': core_v, 'jsonld': jsonld(cfg, page),
-            'header': header, 'crumbs': crumbs_html(page), 'body': body, 'footer': footer,
+            'header': header.replace('{{topnav}}', topnav(page)), 'crumbs': crumbs_html(page), 'body': body, 'footer': footer,
             'scripts': scripts, 'legacy': legacy,
         }
         out = layout
