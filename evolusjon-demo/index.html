@@ -22,6 +22,7 @@
     --radius: 18px; --shadow: 0 6px 24px rgb(19 38 43 / .07);
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'DM Sans', system-ui, sans-serif; line-height: 1.5; padding: 16px max(12px, env(safe-area-inset-left)) 40px; }
   .shell { max-width: 1180px; margin: 0 auto; display: grid; gap: 16px; }
   .shell * { min-width: 0; }
@@ -68,6 +69,11 @@
   .note { margin: 0; font-size: .84rem; color: var(--ink2); }
   .trait-chip { padding: 5px 10px; font-size: .8rem; min-height: 32px; }
   .trait-chip.hl { box-shadow: 0 0 0 2.5px var(--ink); }
+
+  .tile-ring { position: absolute; pointer-events: none; display: none; border: 2px solid #fff; box-shadow: 0 0 0 1.5px rgb(0 0 0 / .55); border-radius: 6px; }
+  .map-tip { position: absolute; pointer-events: none; display: none; z-index: 3; background: rgb(19 38 43 / .93); color: #fff; font-size: .78rem; font-weight: 700; line-height: 1.4; padding: 7px 10px; border-radius: 10px; width: 186px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .78rem; color: var(--ink2); align-items: center; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
 </style>
 </head>
 <body>
@@ -119,8 +125,18 @@
       </div>
       <div class="note" id="trait-info" style="background:var(--soft);padding:7px 12px;border-radius:10px;" hidden></div>
       <div class="canvas-wrap">
-        <canvas id="island-canvas" width="640" height="440" aria-label="Interaktivt øykart for Hamsterøya"></canvas>
+        <canvas id="island-canvas" width="1280" height="880" aria-label="Interaktivt øykart for Hamsterøya"></canvas>
+        <div class="tile-ring" id="tile-ring"></div>
+        <div class="map-tip" id="map-tip" role="status"></div>
       </div>
+      <div class="row" id="map-mode-bar" role="group" aria-label="Visning av kartet">
+        <strong style="font-size:.82rem;">Vis:</strong>
+        <button type="button" class="trait-chip active" data-mode="dots">Hamstre</button>
+        <button type="button" class="trait-chip" data-mode="density">Tetthet per rute</button>
+        <button type="button" class="trait-chip" data-mode="share">Andel med valgt egenskap</button>
+        <span class="note" id="map-hint"></span>
+      </div>
+      <div class="legend" id="map-legend"></div>
       <div class="timeline" id="timeline-bar" hidden>
         <button type="button" class="btn-primary" id="play-btn">▶ Spill av</button>
         <button type="button" id="step1-btn">+1 år</button>
@@ -147,6 +163,15 @@
           <span class="note" id="pop-legend">Stiplet = Fase 2</span>
         </div>
         <svg id="pop-svg" viewBox="0 0 420 140" role="img" aria-label="Graf over total hamsterbestand"></svg>
+      </div>
+
+      <div class="chart-box" id="raptor-card" hidden style="border: 1.5px solid #fecaca; background: #fff7f7;">
+        <div class="topbar">
+          <strong style="font-size: .88rem; color: #991b1b;">🦅 Rovfuglbestand på øya</strong>
+          <span class="pill" id="raptor-now" style="background: #fee2e2; color: #991b1b;">2 rovfugler</span>
+        </div>
+        <svg id="raptor-svg" viewBox="0 0 420 118" style="height: 118px;" role="img" aria-label="Graf over rovfuglbestand i Fase 4"></svg>
+        <p class="note" style="font-size: .78rem;">Et par (2 rovfugler) ankommer i år 100 og slår seg ned. Når det er mange synlige hamstere, vokser bestanden – når byttet blir sjeldnere eller bedre kamuflert, synker den igjen.</p>
       </div>
 
       <div class="chart-box">
@@ -199,18 +224,20 @@
 <script>
 (function () {
   var Sim = window.HamsterSim;
-  var BIOME_COLOR = ['#0e7490', '#86efac', '#15803d', '#94a3b8', '#fde68a', '#38bdf8'];
+  var BIOME_COLOR = ['#1f8aa6', '#8fd36b', '#2f8f4e', '#9aa3ad', '#f2d98d', '#4cc3f0'];
   var DEATH_COLORS = { hunger: '#d97706', cold: '#2563eb', thirst: '#ea580c', predator: '#dc2626', oldAge: '#64748b' };
   var DEATH_NAMES = { hunger: 'Sult', cold: 'Kulde', thirst: 'Tørst/varme', predator: 'Rovfugl', oldAge: 'Alderdom' };
 
   var state = {
     phase: 1,
     grid: Sim.createIslandPreset('blandet'),
+    activeGrid: null, // brukes hvis en tvist (f.eks. Delt øy) endrer kartet midlertidig
     brush: Sim.BIOME.FOREST,
     brushSize: 2,
     seed: 42,
     traitPct: 0.01,
-    highlightTrait: -1, // -1 = alle
+    highlightTrait: -1, // -1 = alle, -2 = komboer (2+), 0..5 = spesifikk egenskap
+    mapMode: 'dots',    // 'dots' | 'density' | 'share'
     biomeFilter: 0,     // 0 = hele øya, 1..5 = spesifikt biom
     res2: null,
     res3: null,
@@ -243,93 +270,336 @@
     try { history.replaceState(null, '', '#o=' + code + '&s=' + state.seed); } catch (e) {}
   }
 
-  // Offscreen canvas for rask bakgrunnstegning
+  // ===== Kartet: organisk terreng med kystlinje, hamstre med ringer, tetthet/andel, rovfugler =====
   var canvas = document.getElementById('island-canvas');
   var ctx = canvas.getContext('2d');
   var bgCanvas = document.createElement('canvas');
   bgCanvas.width = canvas.width; bgCanvas.height = canvas.height;
   var bgCtx = bgCanvas.getContext('2d');
-  var CW = canvas.width / Sim.W, CH = canvas.height / Sim.H;
+  var CW = canvas.width / Sim.W, CH = canvas.height / Sim.H, CELL = CW;
+  var TAU = 6.283185307;
+
+  // Stedfast pseudo-tilfeldighet per rute (samme øy ser alltid lik ut)
+  function hsh(a, b, c) {
+    var h = (Math.imul(a + 7, 374761393) + Math.imul(b + 13, 668265263) + Math.imul(c + 29, 2147483647)) | 0;
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
+  }
+  function mixHex(a, b, t) {
+    var pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
+    var r = ((pa >> 16) & 255) * (1 - t) + ((pb >> 16) & 255) * t;
+    var g = ((pa >> 8) & 255) * (1 - t) + ((pb >> 8) & 255) * t;
+    var bl = (pa & 255) * (1 - t) + (pb & 255) * t;
+    return 'rgb(' + (r | 0) + ',' + (g | 0) + ',' + (bl | 0) + ')';
+  }
 
   function redrawMapBg(customGrid) {
-    var g = customGrid || state.grid;
-    for (var y = 0; y < Sim.H; y++) {
-      for (var x = 0; x < Sim.W; x++) {
-        var b = g[y * Sim.W + x];
-        bgCtx.fillStyle = BIOME_COLOR[b];
-        bgCtx.fillRect(x * CW, y * CH, CW + 0.5, CH + 0.5);
-        // Enkel tekstur for lesbarhet (også for fargeblinde)
-        if (b === Sim.BIOME.FOREST) {
-          bgCtx.fillStyle = '#14532d';
-          bgCtx.beginPath(); bgCtx.arc(x * CW + CW * 0.5, y * CH + CH * 0.5, 3.2, 0, Math.PI * 2); bgCtx.fill();
-        } else if (b === Sim.BIOME.MOUNTAIN) {
-          bgCtx.fillStyle = '#64748b';
-          bgCtx.beginPath(); bgCtx.moveTo(x * CW + CW * 0.5, y * CH + 4); bgCtx.lineTo(x * CW + CW - 4, y * CH + CH - 4); bgCtx.lineTo(x * CW + 4, y * CH + CH - 4); bgCtx.closePath(); bgCtx.fill();
-        } else if (b === Sim.BIOME.RIVER) {
-          bgCtx.fillStyle = '#e0f2fe';
-          bgCtx.fillRect(x * CW + 4, y * CH + CH * 0.45, CW - 8, 2);
+    state.activeGrid = customGrid || null;
+    var c = bgCtx, g = customGrid || state.grid, W = Sim.W, H = Sim.H, B = Sim.BIOME;
+    var Wd = bgCanvas.width, Hd = bgCanvas.height, x, y, i, k;
+
+    // Hav med dybdegradient og små bølger
+    var grad = c.createLinearGradient(0, 0, 0, Hd);
+    grad.addColorStop(0, '#1f8aa6'); grad.addColorStop(1, '#0b5473');
+    c.fillStyle = grad; c.fillRect(0, 0, Wd, Hd);
+    c.strokeStyle = 'rgba(255,255,255,.12)'; c.lineWidth = 2; c.lineCap = 'round';
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+      if (g[y * W + x] !== B.SEA || hsh(x, y, 1) > 0.32) continue;
+      var wx = (x + hsh(x, y, 2) * 0.6) * CELL, wy = (y + hsh(x, y, 3)) * CELL;
+      c.beginPath(); c.moveTo(wx, wy);
+      c.quadraticCurveTo(wx + 9, wy - 5, wx + 18, wy); c.quadraticCurveTo(wx + 27, wy + 5, wx + 36, wy); c.stroke();
+    }
+
+    // Land per biom
+    var byBiome = [[], [], [], [], [], []], land = [];
+    for (i = 0; i < Sim.N; i++) { var bb = g[i]; if (bb !== B.SEA) { byBiome[bb].push(i); land.push(i); } }
+
+    function blobPath(list, rad, jit) {
+      c.beginPath();
+      for (var n = 0; n < list.length; n++) {
+        var t = list[n], gx = t % W, gy = (t / W) | 0;
+        var cx = (gx + 0.5 + (hsh(gx, gy, 5) - 0.5) * jit) * CELL, cy = (gy + 0.5 + (hsh(gx, gy, 6) - 0.5) * jit) * CELL;
+        var r = rad * CELL * (0.94 + hsh(gx, gy, 7) * 0.12);
+        c.moveTo(cx + r, cy); c.arc(cx, cy, r, 0, TAU);
+      }
+    }
+
+    // Grunt vann, skum og strand rundt hele øya
+    blobPath(land, 1.55, 0); c.fillStyle = 'rgba(63,185,196,.32)'; c.fill();
+    blobPath(land, 1.22, 0); c.fillStyle = 'rgba(127,221,224,.45)'; c.fill();
+    blobPath(land, 1.02, 0.05); c.fillStyle = 'rgba(244,253,255,.9)'; c.fill();
+    blobPath(land, 0.93, 0.05); c.fillStyle = '#f3e3ab'; c.fill();
+
+    // Biomer som runde, litt ujevne flater
+    var order = [[B.GRASS, '#8fd36b'], [B.FOREST, '#2f8f4e'], [B.SAND, '#f2d98d'], [B.MOUNTAIN, '#9aa3ad']];
+    for (k = 0; k < order.length; k++) {
+      if (!byBiome[order[k][0]].length) continue;
+      blobPath(byBiome[order[k][0]], 0.76, 0.1); c.fillStyle = order[k][1]; c.fill();
+    }
+    // Myke fargeflekker for variasjon, klippet til land
+    c.save();
+    blobPath(land, 0.93, 0.05); c.clip();
+    for (i = 0; i < 70; i++) {
+      var px = hsh(i, 1, 11) * Wd, py = hsh(i, 2, 12) * Hd, pr = 40 + hsh(i, 3, 13) * 80;
+      var rg = c.createRadialGradient(px, py, 0, px, py, pr), light = hsh(i, 4, 14) > 0.5;
+      rg.addColorStop(0, light ? 'rgba(255,255,255,.10)' : 'rgba(0,30,20,.09)');
+      rg.addColorStop(1, light ? 'rgba(255,255,255,0)' : 'rgba(0,30,20,0)');
+      c.fillStyle = rg; c.fillRect(px - pr, py - pr, pr * 2, pr * 2);
+    }
+    c.restore();
+
+    // Dekor, rute for rute
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+      var b = g[y * W + x], ox = x * CELL, oy = y * CELL, n2, rx, ry, s;
+      if (b === B.GRASS) {
+        c.strokeStyle = '#62ad43'; c.lineWidth = 2; c.lineCap = 'round';
+        for (n2 = 0; n2 < 3; n2++) {
+          rx = ox + (0.15 + hsh(x, y, 20 + n2) * 0.7) * CELL; ry = oy + (0.25 + hsh(x, y, 30 + n2) * 0.6) * CELL;
+          c.beginPath(); c.moveTo(rx - 3, ry); c.lineTo(rx - 1, ry - 6); c.moveTo(rx, ry); c.lineTo(rx, ry - 8); c.moveTo(rx + 3, ry); c.lineTo(rx + 1, ry - 6); c.stroke();
+        }
+      } else if (b === B.FOREST) {
+        for (n2 = 0; n2 < 3; n2++) {
+          rx = ox + (0.22 + hsh(x, y, 40 + n2) * 0.56) * CELL; ry = oy + (0.3 + hsh(x, y, 50 + n2) * 0.5) * CELL;
+          s = 7 + hsh(x, y, 60 + n2) * 5;
+          c.fillStyle = 'rgba(0,25,10,.28)'; c.beginPath(); c.ellipse(rx + 3, ry + s * 0.7, s * 0.9, s * 0.4, 0, 0, TAU); c.fill();
+          c.fillStyle = '#1d6a39'; c.beginPath(); c.arc(rx, ry, s, 0, TAU); c.fill();
+          c.fillStyle = '#3fa05f'; c.beginPath(); c.arc(rx - s * 0.28, ry - s * 0.3, s * 0.62, 0, TAU); c.fill();
+          c.fillStyle = 'rgba(190,255,200,.28)'; c.beginPath(); c.arc(rx - s * 0.4, ry - s * 0.45, s * 0.28, 0, TAU); c.fill();
+        }
+      } else if (b === B.MOUNTAIN) {
+        for (n2 = 0; n2 < 2; n2++) {
+          rx = ox + (0.28 + hsh(x, y, 70 + n2) * 0.44) * CELL; ry = oy + (0.62 + hsh(x, y, 80 + n2) * 0.22) * CELL;
+          s = 13 + hsh(x, y, 90 + n2) * 9;
+          c.fillStyle = '#7f8996'; c.beginPath(); c.moveTo(rx - s, ry); c.lineTo(rx, ry - s * 1.25); c.lineTo(rx + s, ry); c.closePath(); c.fill();
+          c.fillStyle = '#5f6a77'; c.beginPath(); c.moveTo(rx, ry - s * 1.25); c.lineTo(rx + s, ry); c.lineTo(rx + s * 0.1, ry); c.closePath(); c.fill();
+          c.fillStyle = '#f8fafc'; c.beginPath(); c.moveTo(rx, ry - s * 1.25); c.lineTo(rx - s * 0.32, ry - s * 0.78); c.lineTo(rx - s * 0.08, ry - s * 0.7); c.lineTo(rx + s * 0.1, ry - s * 0.82); c.lineTo(rx + s * 0.3, ry - s * 0.72); c.closePath(); c.fill();
+        }
+      } else if (b === B.SAND) {
+        c.fillStyle = '#dcc17a';
+        for (n2 = 0; n2 < 6; n2++) {
+          rx = ox + hsh(x, y, 100 + n2) * CELL; ry = oy + hsh(x, y, 110 + n2) * CELL;
+          c.beginPath(); c.arc(rx, ry, 1.3 + hsh(x, y, 120 + n2) * 0.9, 0, TAU); c.fill();
         }
       }
+    }
+
+    // Elv: sammenhengende vannlinje med lys midtstripe
+    var river = byBiome[B.RIVER];
+    if (river.length) {
+      var segs = [[1, 0], [0, 1], [1, 1], [-1, 1]];
+      function riverStroke(width, col) {
+        c.strokeStyle = col; c.lineWidth = width; c.lineCap = 'round'; c.lineJoin = 'round';
+        c.beginPath();
+        for (var n3 = 0; n3 < river.length; n3++) {
+          var t = river[n3], gx = t % W, gy = (t / W) | 0;
+          c.moveTo((gx + 0.5) * CELL, (gy + 0.5) * CELL); c.lineTo((gx + 0.5) * CELL + 0.01, (gy + 0.5) * CELL);
+          for (var q = 0; q < 4; q++) {
+            var nx = gx + segs[q][0], ny = gy + segs[q][1];
+            if (nx >= 0 && nx < W && ny >= 0 && ny < H && g[ny * W + nx] === B.RIVER) {
+              c.moveTo((gx + 0.5) * CELL, (gy + 0.5) * CELL); c.lineTo((nx + 0.5) * CELL, (ny + 0.5) * CELL);
+            }
+          }
+        }
+        c.stroke();
+      }
+      riverStroke(CELL * 1.5, '#2f95c9');
+      riverStroke(CELL * 1.2, '#55c6f2');
+      c.fillStyle = 'rgba(232,249,255,.34)';
+      for (var n4 = 0; n4 < river.length; n4++) {
+        var rt = river[n4], rgx = rt % W, rgy = (rt / W) | 0;
+        c.beginPath(); c.arc((rgx + 0.5 + (hsh(rgx, rgy, 15) - 0.5) * 0.4) * CELL, (rgy + 0.5 + (hsh(rgx, rgy, 16) - 0.5) * 0.4) * CELL, CELL * (0.16 + hsh(rgx, rgy, 17) * 0.12), 0, TAU); c.fill();
+      }
+    }
+
+    // Vignett
+    var vg = c.createRadialGradient(Wd / 2, Hd / 2, Hd * 0.35, Wd / 2, Hd / 2, Hd * 0.95);
+    vg.addColorStop(0, 'rgba(0,25,40,0)'); vg.addColorStop(1, 'rgba(0,25,40,.28)');
+    c.fillStyle = vg; c.fillRect(0, 0, Wd, Hd);
+  }
+
+  function isComboTrait(tr) {
+    return (((tr & 1)?1:0) + ((tr & 2)?1:0) + ((tr & 4)?1:0) + ((tr & 8)?1:0) + ((tr & 16)?1:0)) >= 2;
+  }
+
+  // Hamster: kropp = pels (gyllenoransje eller flekket), ring(er) = egenskap(er)
+  var RING_ORDER = [1, 0, 2, 3, 5]; // pels, klatrepoter, graveklør, vannsparer, dårlig syn
+  function drawHamster(x, y, r, tr, alpha, hlIdx) {
+    var camo = (tr & Sim.TRAIT.CAMO) !== 0, small = r < 3.8;
+    ctx.globalAlpha = alpha;
+    ctx.lineWidth = 1.1; ctx.strokeStyle = 'rgba(45,28,10,.65)';
+    ctx.fillStyle = camo ? '#9a8a5c' : '#f6a02d';
+    if (!small) {
+      ctx.beginPath(); ctx.arc(x - r * 0.62, y - r * 0.74, r * 0.42, 0, TAU); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x + r * 0.62, y - r * 0.74, r * 0.42, 0, TAU); ctx.fill(); ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); ctx.stroke();
+    if (camo && !small) {
+      ctx.fillStyle = '#5b4f30';
+      ctx.beginPath(); ctx.arc(x - r * 0.38, y + r * 0.2, r * 0.27, 0, TAU); ctx.moveTo(x + r * 0.7, y - r * 0.1); ctx.arc(x + r * 0.42, y - r * 0.1, r * 0.28, 0, TAU); ctx.fill();
+    }
+    if (r >= 4.4) {
+      ctx.fillStyle = '#2b1b0e';
+      ctx.beginPath(); ctx.moveTo(x - r * 0.18, y - r * 0.12); ctx.arc(x - r * 0.32, y - r * 0.12, r * 0.14, 0, TAU);
+      ctx.moveTo(x + r * 0.46, y - r * 0.12); ctx.arc(x + r * 0.32, y - r * 0.12, r * 0.14, 0, TAU); ctx.fill();
+    }
+    if (hlIdx === -2 && isComboTrait(tr)) {
+      ctx.lineWidth = 5; ctx.strokeStyle = '#13262b'; ctx.beginPath(); ctx.arc(x, y, r + 2.2, 0, TAU); ctx.stroke();
+      ctx.lineWidth = 3; ctx.strokeStyle = '#facc15'; ctx.beginPath(); ctx.arc(x, y, r + 2.2, 0, TAU); ctx.stroke();
+    } else if (hlIdx >= 0) {
+      if (tr & (1 << hlIdx)) {
+        ctx.lineWidth = 5; ctx.strokeStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, r + 2.2, 0, TAU); ctx.stroke();
+        ctx.lineWidth = 3; ctx.strokeStyle = Sim.TRAIT_LIST[hlIdx].color; ctx.beginPath(); ctx.arc(x, y, r + 2.2, 0, TAU); ctx.stroke();
+      }
+    } else {
+      var rings = 0, rr = r + 1.7;
+      for (var q = 0; q < RING_ORDER.length && rings < 2; q++) {
+        if (tr & (1 << RING_ORDER[q])) {
+          ctx.lineWidth = rings ? 1.8 : 2.3; ctx.strokeStyle = Sim.TRAIT_LIST[RING_ORDER[q]].color;
+          ctx.beginPath(); ctx.arc(x, y, rr, 0, TAU); ctx.stroke();
+          rr += 2.4; rings++;
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function tileCounts(snap, hl) {
+    var cnt = new Uint16Array(Sim.N), sh = new Uint16Array(Sim.N);
+    for (var i = 0; i < snap.length; i++) {
+      var t = snap[i] & 1023, tr = (snap[i] >> 10) & 63;
+      cnt[t]++;
+      if (hl === -2 && isComboTrait(tr)) sh[t]++;
+      else if (hl >= 0 && (tr & (1 << hl))) sh[t]++;
+    }
+    return { cnt: cnt, sh: sh };
+  }
+
+  function drawOverlay(tc, hl, mode) {
+    var g = state.activeGrid || state.grid, W = Sim.W, t, gx, gy, m, v, col;
+    ctx.font = '800 15px "DM Sans", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    var hasSel = hl === -2 || hl >= 0;
+    var selCol = hl === -2 ? '#eab308' : (hl >= 0 ? Sim.TRAIT_LIST[hl].color : '#0b7a6c');
+    for (t = 0; t < Sim.N; t++) {
+      m = tc.cnt[t]; if (!m && mode === 'density') continue;
+      if (g[t] === Sim.BIOME.SEA) continue;
+      gx = t % W; gy = (t / W) | 0;
+      var cx = (gx + 0.5) * CELL, cy = (gy + 0.5) * CELL;
+      if (mode === 'density') {
+        v = Math.min(1, m / 12);
+        col = v < 0.5 ? mixHex('#fde68a', '#f97316', v * 2) : mixHex('#f97316', '#b91c1c', (v - 0.5) * 2);
+        ctx.globalAlpha = 0.35 + 0.55 * v; ctx.fillStyle = col;
+        ctx.beginPath(); ctx.arc(cx, cy, CELL * 0.5, 0, TAU); ctx.fill(); ctx.globalAlpha = 1;
+        ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.strokeText(m, cx, cy);
+        ctx.fillStyle = '#1b2733'; ctx.fillText(m, cx, cy);
+      } else if (hasSel && m > 0) {
+        v = tc.sh[t] / m;
+        ctx.globalAlpha = 0.18 + 0.72 * v; ctx.fillStyle = selCol;
+        ctx.beginPath(); ctx.arc(cx, cy, CELL * 0.5, 0, TAU); ctx.fill(); ctx.globalAlpha = 1;
+        if (m >= 3) {
+          var label = Math.round(v * 100) + '';
+          ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.strokeText(label, cx, cy);
+          ctx.fillStyle = '#1b2733'; ctx.fillText(label, cx, cy);
+        }
+      } else if (hasSel) {
+        ctx.fillStyle = 'rgba(15,30,40,.12)'; ctx.beginPath(); ctx.arc(cx, cy, CELL * 0.35, 0, TAU); ctx.fill();
+      }
+    }
+  }
+
+  function drawHamsters(snap, tc, hl) {
+    var slot = new Uint16Array(Sim.N), W = Sim.W;
+    for (var i = 0; i < snap.length; i++) {
+      var p = snap[i], t = p & 1023, tr = (p >> 10) & 63, m = tc.cnt[t], k = slot[t]++;
+      var gx = t % W, gy = (t / W) | 0;
+      var rr = CELL * 0.4 * Math.sqrt((k + 0.5) / m), ang = k * 2.39996 + hsh(gx, gy, 9) * TAU;
+      var rad = Math.max(3.0, Math.min(5.6, 0.46 * CELL / Math.sqrt(m) * 1.25));
+      var dim = (hl === -2 && !isComboTrait(tr)) || (hl >= 0 && !(tr & (1 << hl)));
+      drawHamster((gx + 0.5) * CELL + Math.cos(ang) * rr, (gy + 0.5) * CELL + Math.sin(ang) * rr * 0.92, rad, tr, dim ? 0.25 : 1, dim ? -1 : hl);
+    }
+  }
+
+  function drawBirds(raptorCount) {
+    var nb = Math.min(18, raptorCount || 0), Wd = canvas.width, Hd = canvas.height;
+    for (var r = 0; r < nb; r++) {
+      var sp = 24 + (r % 6) * 8, bx = ((hsh(r, 1, 2) * Wd + state.yearIdx * sp) % (Wd + 180)) - 90;
+      var by = 90 + hsh(r, 3, 4) * (Hd - 200) + Math.sin(state.yearIdx * 0.9 + r) * 26;
+      var flap = Math.sin(state.yearIdx * 2.1 + r * 1.3) * 7;
+      ctx.fillStyle = 'rgba(8,22,32,.24)'; ctx.beginPath(); ctx.ellipse(bx + 36, by + 58, 24, 7, 0, 0, TAU); ctx.fill();
+      ctx.fillStyle = '#1b2733'; ctx.beginPath();
+      ctx.moveTo(bx - 28, by + flap); ctx.quadraticCurveTo(bx - 13, by - 10 - flap, bx, by);
+      ctx.quadraticCurveTo(bx + 13, by - 10 - flap, bx + 28, by + flap);
+      ctx.quadraticCurveTo(bx + 12, by + 3, bx, by + 9); ctx.quadraticCurveTo(bx - 12, by + 3, bx - 28, by + flap); ctx.fill();
     }
   }
 
   function renderCanvas() {
     ctx.drawImage(bgCanvas, 0, 0);
-    if (!state.activeRes || state.phase === 1) return;
+    var hint = document.getElementById('map-hint');
+    if (state.phase === 1) {
+      ctx.strokeStyle = 'rgba(255,255,255,.1)'; ctx.lineWidth = 1; ctx.beginPath();
+      for (var gx = 0; gx <= Sim.W; gx++) { ctx.moveTo(gx * CELL, 0); ctx.lineTo(gx * CELL, canvas.height); }
+      for (var gy = 0; gy <= Sim.H; gy++) { ctx.moveTo(0, gy * CELL); ctx.lineTo(canvas.width, gy * CELL); }
+      ctx.stroke();
+      if (hint) hint.textContent = '';
+      return;
+    }
+    if (!state.activeRes) return;
     var frame = state.activeRes.history[state.yearIdx];
     if (!frame) return;
-    var snap = frame.snap;
-    var hl = state.highlightTrait; // -1 = alle, -2 = komboer (2+), 0..5 = spesifikk egenskap
-    for (var i = 0; i < snap.length; i++) {
-      var packed = snap[i];
-      var tile = packed & 1023;
-      var tr = (packed >> 10) & 63;
-      var gx = tile % Sim.W, gy = (tile / Sim.W) | 0;
-      var jx = ((i * 73) % 13) / 13 * (CW - 5) + 2.5;
-      var jy = ((i * 41) % 11) / 11 * (CH - 5) + 2.5;
-      var px = gx * CW + jx, py = gy * CH + jy;
-
-      var actCnt = ((tr & 1)?1:0) + ((tr & 2)?1:0) + ((tr & 4)?1:0) + ((tr & 8)?1:0) + ((tr & 16)?1:0);
-      var isCombo = actCnt >= 2;
-      var hasHl = (hl === -2 && isCombo) || (hl >= 0 && (tr & (1 << hl)));
-      if ((hl === -2 || hl >= 0) && !hasHl) {
-        ctx.fillStyle = 'rgba(19, 38, 43, 0.20)';
-        ctx.fillRect(px - 1.5, py - 1.5, 3, 3);
-      } else {
-        var col = '#f97316'; // gyllenoransje standard
-        if (hl === -2) col = '#facc15';
-        else if (hasHl) col = Sim.TRAIT_LIST[hl].color;
-        else if (tr & Sim.TRAIT.CAMO) col = '#0d9488';
-        else if (tr & Sim.TRAIT.FUR) col = '#2563eb';
-        else if (tr & Sim.TRAIT.CLIMB) col = '#16a34a';
-        else if (tr & Sim.TRAIT.DIG) col = '#9333ea';
-        else if (tr & Sim.TRAIT.WATER) col = '#d97706';
-        else if (tr & Sim.TRAIT.BLIND) col = '#dc2626';
-        ctx.fillStyle = col;
-        var sz = hasHl ? 5.2 : (isCombo ? 4.4 : 3.6);
-        ctx.beginPath(); ctx.arc(px, py, sz * 0.55, 0, Math.PI * 2); ctx.fill();
-        if (hasHl) {
-          ctx.strokeStyle = '#13262b'; ctx.lineWidth = 1.3; ctx.stroke();
-        } else if (isCombo) {
-          ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 1.1; ctx.stroke();
-        }
-      }
-    }
-    // Rovfugl-skygger i Fase 4
-    if (state.phase === 4 && state.yearIdx > 0) {
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.35)';
-      for (var r = 0; r < 5; r++) {
-        var rx = ((state.yearIdx * 23 + r * 137) % (canvas.width - 40)) + 20;
-        var ry = ((state.yearIdx * 17 + r * 89) % (canvas.height - 40)) + 20;
-        ctx.beginPath();
-        ctx.moveTo(rx - 14, ry + 4); ctx.quadraticCurveTo(rx - 5, ry - 6, rx, ry);
-        ctx.quadraticCurveTo(rx + 5, ry - 6, rx + 14, ry + 4);
-        ctx.quadraticCurveTo(rx + 5, ry, rx, ry + 4);
-        ctx.quadraticCurveTo(rx - 5, ry, rx - 14, ry + 4);
-        ctx.fill();
-      }
-    }
+    var hl = state.highlightTrait, mode = state.mapMode, tc = tileCounts(frame.snap, hl);
+    if (hint) hint.textContent = (mode === 'share' && hl === -1) ? 'Velg en egenskap over kartet for å se andelen i hver rute.' : '';
+    if (mode === 'dots') drawHamsters(frame.snap, tc, hl);
+    else drawOverlay(tc, hl, mode);
+    if (frame.raptors > 0) drawBirds(frame.raptors);
   }
+
+  // Forklaring under kartet
+  (function buildLegend() {
+    var el = document.getElementById('map-legend');
+    if (!el) return;
+    var items = [['#8fd36b', 'Gresslette'], ['#2f8f4e', 'Skog'], ['#9aa3ad', 'Fjell'], ['#f2d98d', 'Sand'], ['#4cc3f0', 'Elv']];
+    el.innerHTML = items.map(function (it) { return '<span><i class="swatch" style="background:' + it[0] + '"></i> ' + it[1] + '</span>'; }).join('') +
+      '<span><i class="swatch" style="background:#f6a02d"></i> Vanlig pels</span><span><i class="swatch" style="background:#9a8a5c"></i> Flekket pels (kamuflasje)</span><span>◯ Ring = egenskap, to ringer = kombo</span>';
+  })();
+  document.querySelectorAll('[data-mode]').forEach(function (b) {
+    b.onclick = function () {
+      state.mapMode = b.dataset.mode;
+      document.querySelectorAll('[data-mode]').forEach(function (o) { o.classList.toggle('active', o === b); });
+      renderCanvas();
+    };
+  });
+
+  // Rute-peker og hover-tooltip (også pensel-ring i Fase 1)
+  var tip = document.getElementById('map-tip'), ring = document.getElementById('tile-ring');
+  function hoverAt(e) {
+    var rect = canvas.getBoundingClientRect(), wrap = canvas.parentNode.getBoundingClientRect();
+    var fx = (e.clientX - rect.left) / rect.width, fy = (e.clientY - rect.top) / rect.height;
+    var gx = Math.floor(fx * Sim.W), gy = Math.floor(fy * Sim.H);
+    if (gx < 0 || gy < 0 || gx >= Sim.W || gy >= Sim.H) { ring.style.display = tip.style.display = 'none'; return; }
+    var cw = rect.width / Sim.W, ch = rect.height / Sim.H;
+    var size = (state.phase === 1 && state.brushSize !== 1) ? 3 : 1, off = size === 3 ? 1 : 0;
+    ring.style.display = 'block';
+    ring.style.left = (rect.left - wrap.left + (gx - off) * cw) + 'px'; ring.style.top = (rect.top - wrap.top + (gy - off) * ch) + 'px';
+    ring.style.width = cw * size + 'px'; ring.style.height = ch * size + 'px';
+    tip.style.display = 'none';
+    if (state.phase === 1 || !state.activeRes) return;
+    var g = state.activeGrid || state.grid, t = gy * Sim.W + gx, b = g[t];
+    if (b === Sim.BIOME.SEA) return;
+    var snap = state.activeRes.history[state.yearIdx].snap, n = 0, tc = [0, 0, 0, 0, 0, 0];
+    for (var i = 0; i < snap.length; i++) {
+      if ((snap[i] & 1023) !== t) continue;
+      n++; var tr = (snap[i] >> 10) & 63;
+      for (var q = 0; q < 6; q++) if (tr & (1 << q)) tc[q]++;
+    }
+    var lines = [Sim.BIOME_NAMES[b] + ' · ' + n + ' hamstere'];
+    for (var q2 = 0; q2 < 6; q2++) if (tc[q2]) lines.push(Sim.TRAIT_LIST[q2].name + ': ' + tc[q2]);
+    tip.innerHTML = lines.join('<br>'); tip.style.display = 'block';
+    var tx = rect.left - wrap.left + (gx + 1) * cw + 8, ty = rect.top - wrap.top + gy * ch;
+    if (tx + 194 > wrap.width) tx = rect.left - wrap.left + gx * cw - 194;
+    tip.style.left = Math.max(4, tx) + 'px'; tip.style.top = Math.max(4, ty) + 'px';
+  }
+  canvas.addEventListener('pointerleave', function () { ring.style.display = tip.style.display = 'none'; });
 
   // Maling på øya i Fase 1, eller rute-inspeksjon i Fase 2-4
   var painting = false;
@@ -340,9 +610,9 @@
     var gy = Math.floor(((ev.clientY - rect.top) / rect.height) * Sim.H);
     if (gx < 0 || gx >= Sim.W || gy < 0 || gy >= Sim.H) return;
     var tidx = gy * Sim.W + gx;
-    var bm = state.grid[tidx];
+    var g = state.activeGrid || state.grid;
+    var bm = g[tidx];
     if (bm === Sim.BIOME.SEA) return;
-    // Filtrer egenskapsgrafen til dette biomet (hvis 1..4)
     if (bm >= 1 && bm <= 4) {
       state.biomeFilter = bm;
       renderHighlightAndFilter();
@@ -379,15 +649,14 @@
       }
     }
     state.res2 = state.res3 = state.res4 = state.res4a = state.activeRes = null;
-    redrawMapBg();
-    renderCanvas();
-    renderValidation();
+    if (!paintAt.raf) paintAt.raf = requestAnimationFrame(function () { paintAt.raf = 0; redrawMapBg(); renderCanvas(); renderValidation(); });
   }
   canvas.addEventListener('pointerdown', function (e) {
+    hoverAt(e);
     if (state.phase === 1) { painting = true; canvas.setPointerCapture(e.pointerId); paintAt(e); }
     else { inspectTileAt(e); }
   });
-  canvas.addEventListener('pointermove', function (e) { if (painting) paintAt(e); });
+  canvas.addEventListener('pointermove', function (e) { hoverAt(e); if (painting) paintAt(e); });
   canvas.addEventListener('pointerup', function () {
     if (painting) { painting = false; syncUrl(); }
   });
@@ -413,8 +682,14 @@
     var popSvg = document.getElementById('pop-svg');
     var trSvg = document.getElementById('trait-svg');
     var deathBars = document.getElementById('death-bars');
+    var raptCard = document.getElementById('raptor-card');
+    var raptSvg = document.getElementById('raptor-svg');
+    var raptNow = document.getElementById('raptor-now');
+    if (raptCard) raptCard.hidden = (state.phase !== 4);
     if (!state.activeRes) {
       popSvg.innerHTML = '<text x="210" y="75" text-anchor="middle" fill="#4b656c" font-size="13">Start en simulering for å se bestandsgrafen</text>';
+      if (raptSvg) raptSvg.innerHTML = '<text x="210" y="62" text-anchor="middle" fill="#991b1b" font-size="13">Start Fase 4 for å følge rovfuglbestanden (starter med 2 fugler)</text>';
+      if (raptNow) raptNow.textContent = '2 rovfugler ved start';
       trSvg.innerHTML = '<text x="210" y="75" text-anchor="middle" fill="#4b656c" font-size="13">Andel av hver egenskap vises her</text>';
       deathBars.innerHTML = '<p class="note">Ingen data ennå.</p>';
       ['k-pop', 'k-born', 'k-dead', 'k-combo'].forEach(function (id) { document.getElementById(id).textContent = '–'; });
@@ -462,6 +737,40 @@
       refLine +
       '<polyline fill="none" stroke="#0b7a6c" stroke-width="2.8" stroke-linejoin="round" points="' + pts.join(' ') + '"/>' +
       '<circle cx="' + curX.toFixed(1) + '" cy="' + curY.toFixed(1) + '" r="4.5" fill="#0b7a6c"/>';
+
+    // 1b. Rovfuglgraf (synlig i Fase 4)
+    if (raptCard && !raptCard.hidden && raptSvg) {
+      var rH = 114, rch = rH - pT - pB;
+      var maxR = 10;
+      for (var rk = 0; rk < hist.length; rk++) if ((hist[rk].raptors || 0) > maxR) maxR = hist[rk].raptors;
+      var rRefLine = '';
+      if (state.isVariantB && state.res4a) {
+        var r4h = state.res4a.history;
+        for (var rk2 = 0; rk2 < r4h.length; rk2++) if ((r4h[rk2].raptors || 0) > maxR) maxR = r4h[rk2].raptors;
+        var rrPts = r4h.map(function (h, idx) {
+          return (pL + (idx / (r4h.length - 1)) * cw).toFixed(1) + ',' + (pT + rch - ((h.raptors || 0) / maxR) * rch).toFixed(1);
+        }).join(' ');
+        rRefLine = '<polyline fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4" points="' + rrPts + '"/>';
+      }
+      maxR = Math.ceil(maxR / 5) * 5;
+      var rLinePts = [];
+      for (var rj = 0; rj <= state.yearIdx; rj++) {
+        rLinePts.push((pL + (rj / (hist.length - 1)) * cw).toFixed(1) + ',' + (pT + rch - ((hist[rj].raptors || 0) / maxR) * rch).toFixed(1));
+      }
+      var rCurVal = cur.raptors || 0;
+      var rCurX = pL + (state.yearIdx / (hist.length - 1)) * cw;
+      var rCurY = pT + rch - (rCurVal / maxR) * rch;
+      if (raptNow) raptNow.textContent = rCurVal + (rCurVal === 1 ? ' rovfugl' : ' rovfugler');
+      raptSvg.innerHTML =
+        '<line x1="' + pL + '" y1="' + (pT + rch) + '" x2="' + (W - pR) + '" y2="' + (pT + rch) + '" stroke="#fecaca"/>' +
+        '<text x="' + (pL - 5) + '" y="' + (pT + 6) + '" text-anchor="end" font-size="11" fill="#991b1b">' + maxR + '</text>' +
+        '<text x="' + (pL - 5) + '" y="' + (pT + rch + 3) + '" text-anchor="end" font-size="11" fill="#991b1b">0</text>' +
+        '<text x="' + pL + '" y="' + (rH - 4) + '" font-size="11" fill="#991b1b">År 100</text>' +
+        '<text x="' + (W - pR) + '" y="' + (rH - 4) + '" text-anchor="end" font-size="11" fill="#991b1b">År 200</text>' +
+        rRefLine +
+        '<polyline fill="none" stroke="#dc2626" stroke-width="2.8" stroke-linejoin="round" points="' + rLinePts.join(' ') + '"/>' +
+        '<circle cx="' + rCurX.toFixed(1) + '" cy="' + rCurY.toFixed(1) + '" r="4.5" fill="#dc2626"/>';
+    }
 
     // 2. Egenskapsgraf (%) filtrert på valgt biom
     var bf = state.biomeFilter;
@@ -839,7 +1148,7 @@
           ' — <em>ingen nye mutasjoner oppstår når rovfuglene ankommer; de velger blant variasjonen som allerede fantes!</em></div>';
       }
       box.innerHTML =
-        '<div class="topbar"><div><p class="kicker">Fase 4 · Endret seleksjonspress (År 100–200)</p><h2>Rovfugler ankommer øya!</h2></div>' +
+        '<div class="topbar"><div><p class="kicker">Fase 4 · Endret seleksjonspress (År 100–200)</p><h2>Et par rovfugler (2 stk.) ankommer øya og slår seg ned!</h2></div>' +
         '<div class="row">' +
           '<button type="button" class="btn-primary" id="run-4a"' + (g4 ? '' : ' disabled') + '>' + (g4 ? '▶ Variant A (fra Fase 3)' : 'Velg et gjett først') + '</button>' +
           '<button type="button" class="btn-warn" id="run-4b"' + (g4 ? '' : ' disabled') + '>🧪 Variant B (Parallell verden: +1,5 % kamuflasje/graving)</button>' +
@@ -901,6 +1210,7 @@
     state.phase = p;
     redrawMapBg(); // gjenopprett vanlig øy hvis Delt øy-tvist var aktiv
     canvas.style.cursor = p === 1 ? 'crosshair' : 'pointer';
+    canvas.style.touchAction = (p === 1) ? 'none' : 'pan-y';
     document.querySelectorAll('.phase-btn').forEach(function (b) { b.classList.toggle('active', parseInt(b.dataset.phase, 10) === p); });
     if (p === 1) state.activeRes = null;
     else if (p === 2) state.activeRes = state.res2;

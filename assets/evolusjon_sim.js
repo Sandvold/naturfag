@@ -310,6 +310,7 @@
       rng: rng,
       year: 0,
       count: 0,
+      raptors: 0,
       tile: new Uint16Array(MAX_POP),
       traits: new Uint8Array(MAX_POP),
       age: new Uint8Array(MAX_POP),
@@ -366,6 +367,7 @@
       rng: rng,
       year: st.year,
       count: st.count,
+      raptors: st.raptors || 0,
       tile: new Uint16Array(st.tile),
       traits: new Uint8Array(st.traits),
       age: new Uint8Array(st.age),
@@ -415,6 +417,7 @@
     return {
       year: st.year,
       total: st.count,
+      raptors: Math.round(st.raptors || 0),
       births: births,
       deaths: deaths,
       traitCounts: traitCounts,
@@ -500,35 +503,49 @@
       }
     }
 
-    // 3. Rovfugl (kun i Fase 4, med 10-års opptrapping og metningsbudsjett)
-    if (raptors && st.count > 0) {
-      var ramp = Math.min(1, (raptorYear + 1) / 10);
-      var vuln = new Float32Array(st.count);
-      var totalW = 0;
-      for (var r = 0; r < st.count; r++) {
-        var bmr = grid[st.tile[r]], trr = st.traits[r];
-        var v = PRED_BASE[bmr];
-        // Synlighet: gyllenoransje er synlig, kamuflasje skjuler godt
-        if (trr & TRAIT.CAMO) {
-          v *= (bmr === BIOME.GRASS ? 0.38 : 0.22);
-        } else if (bmr === BIOME.SAND) {
-          v *= 0.85;
+    // 3. Rovfugl (dynamisk bestand: starter med 2 fugler som slår seg ned og vokser/synker med byttet)
+    if (raptors && st.raptors > 0) {
+      if (st.count > 0) {
+        var vuln = new Float32Array(st.count);
+        var totalW = 0;
+        for (var r = 0; r < st.count; r++) {
+          var bmr = grid[st.tile[r]], trr = st.traits[r];
+          var v = PRED_BASE[bmr];
+          // Synlighet: gyllenoransje er synlig, kamuflasje skjuler godt
+          if (trr & TRAIT.CAMO) {
+            v *= (bmr === BIOME.GRASS ? 0.38 : 0.22);
+          } else if (bmr === BIOME.SAND) {
+            v *= 0.85;
+          }
+          // Graveklør gir huler (ikke i fjell/steinrøys)
+          if (trr & TRAIT.DIG) {
+            if (bmr === BIOME.GRASS || bmr === BIOME.SAND) v *= 0.36;
+            else if (bmr === BIOME.FOREST) v *= 0.72;
+          }
+          if (trr & TRAIT.BLIND) v *= 1.45;
+          vuln[r] = v;
+          totalW += v;
         }
-        // Graveklør gir huler (ikke i fjell/steinrøys)
-        if (trr & TRAIT.DIG) {
-          if (bmr === BIOME.GRASS || bmr === BIOME.SAND) v *= 0.36;
-          else if (bmr === BIOME.FOREST) v *= 0.72;
+        // Hver rovfugl fanger opp til ~18.5 hamstere/år ved rikelig synlig bytte (metningsbudsjett)
+        var maxKills = st.raptors * 18.5;
+        var killBudget = maxKills * (totalW / (totalW + 75));
+        for (var r2 = st.count - 1; r2 >= 0; r2--) {
+          var pKill = totalW > 0 ? Math.min(0.75, (vuln[r2] / totalW) * killBudget) : 0;
+          if (rng() < pKill) killAt(r2, 'predator');
         }
-        if (trr & TRAIT.BLIND) v *= 1.45;
-        vuln[r] = v;
-        totalW += v;
-      }
-      // Metningsbudsjett: kraftig nok til å krasje ubeskyttet bestand, men gir fristed ved få dyr
-      var maxKills = 340 * ramp;
-      var killBudget = maxKills * (totalW / (totalW + 170));
-      for (var r2 = st.count - 1; r2 >= 0; r2--) {
-        var pKill = totalW > 0 ? Math.min(0.72, (vuln[r2] / totalW) * killBudget) : 0;
-        if (rng() < pKill) killAt(r2, 'predator');
+        // Rovfuglbestandens vekst/nedgang etter fangst per fugl (rovdyr–byttedyr-dynamikk)
+        var foodPerBird = deaths.predator / Math.max(1, st.raptors);
+        var netRate = (foodPerBird - 4.8) * 0.085;
+        if (netRate > 0) {
+          netRate = Math.min(0.45, netRate) * Math.max(0, 1 - st.raptors / 28);
+        } else {
+          netRate = Math.max(-0.24, netRate);
+        }
+        st.raptors = Math.max(0, st.raptors * (1 + netRate));
+        if (st.raptors < 0.6) st.raptors = 0;
+      } else {
+        st.raptors *= 0.58;
+        if (st.raptors < 0.6) st.raptors = 0;
       }
     }
 
@@ -693,10 +710,12 @@
     if (opts.bottleneck) applyBottleneck(st, opts.bottleneckKeep != null ? opts.bottleneckKeep : 0.10);
     if (opts.injectDefense) injectDefenseVariation(st, opts.injectPct || 0.015);
     var nb = buildNeighbors(st.grid);
+    var raptors = opts.phase === 4 && !opts.noRaptors;
+    if (raptors) st.raptors = opts.startRaptors != null ? opts.startRaptors : 2;
+    else st.raptors = 0;
     var initStats = collectStats(st, 0, { hunger: 0, cold: 0, thirst: 0, predator: 0, oldAge: 0 });
     initStats.events = [];
     var history = [initStats];
-    var raptors = opts.phase === 4 && !opts.noRaptors;
     var mutRate = opts.phase === 3 ? (opts.mutationRate != null ? opts.mutationRate : 0.001) : (opts.mutationRate || 0);
     var allEvents = [];
     for (var y = 0; y < years; y++) {
@@ -708,6 +727,10 @@
       if (st.count === 0) {
         for (var rest = y + 1; rest < years; rest++) {
           st.year++;
+          if (st.raptors > 0) {
+            st.raptors *= 0.58;
+            if (st.raptors < 0.6) st.raptors = 0;
+          }
           var z = collectStats(st, 0, { hunger: 0, cold: 0, thirst: 0, predator: 0, oldAge: 0 });
           z.events = [];
           history.push(z);
