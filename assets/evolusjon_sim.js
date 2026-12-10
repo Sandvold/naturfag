@@ -624,6 +624,7 @@
     opts = opts || {};
     var years = opts.years || 100;
     var st = opts.startState ? cloneState(opts.startState) : makeState(grid, opts.seed || 42, opts);
+    if (opts.startState && opts.seed != null) st.rng = createRng(opts.seed);
     if (opts.injectDefense) injectDefenseVariation(st, opts.injectPct || 0.015);
     var nb = buildNeighbors(st.grid);
     var history = [collectStats(st, 0, { hunger: 0, cold: 0, thirst: 0, predator: 0, oldAge: 0 })];

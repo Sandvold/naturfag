@@ -226,7 +226,6 @@
         }
       }
     }
-    syncUrl();
   }
 
   function renderCanvas() {
@@ -344,7 +343,9 @@
     else { inspectTileAt(e); }
   });
   canvas.addEventListener('pointermove', function (e) { if (painting) paintAt(e); });
-  canvas.addEventListener('pointerup', function () { painting = false; });
+  canvas.addEventListener('pointerup', function () {
+    if (painting) { painting = false; syncUrl(); }
+  });
 
   function renderValidation() {
     var el = document.getElementById('val-pill');
@@ -471,9 +472,12 @@
       if (state.phase === 3 && state.yearIdx > 5 && cur.traitCounts[5] === 0 && hist[0].traitCounts[5] > 0) {
         blindNote = ' «Dårlig syn» er nå helt borte (0 %) fordi bærere fant mindre mat og fikk færre unger.';
       }
+      var reason = (state.phase === 3 && topT === 4)
+        ? ' (nøytral egenskap uten rovfugl — endres av tilfeldigheter).'
+        : ' fordi bærere overlevde og fikk flere unger.';
       log.textContent = 'År ' + (yearOff + state.yearIdx) + ': ' + cur.total + ' hamstere. ' +
         (topT >= 0 && topPct >= 10
-          ? Sim.TRAIT_LIST[topT].name + ' finnes nå hos ' + topPct + ' % i ' + area + ' fordi bærere overlevde og fikk flere unger.'
+          ? Sim.TRAIT_LIST[topT].name + ' finnes nå hos ' + topPct + ' % i ' + area + reason
           : 'Egenskapene er fortsatt sjeldne i ' + area + '.') + blindNote;
     }
   }
@@ -714,13 +718,13 @@
       document.getElementById('rand-island-btn').onclick = function () {
         state.grid = Sim.createRandomIsland(Math.floor(Math.random() * 1000000));
         state.res2 = state.res3 = state.res4 = state.res4a = state.activeRes = null;
-        redrawMapBg(); renderCanvas(); renderValidation();
+        redrawMapBg(); syncUrl(); renderCanvas(); renderValidation();
       };
       box.querySelectorAll('[data-preset]').forEach(function (b) {
         b.onclick = function () {
           state.grid = Sim.createRandomIsland(Math.floor(Math.random() * 1000000), b.dataset.preset);
           state.res2 = state.res3 = state.res4 = state.res4a = state.activeRes = null;
-          redrawMapBg(); renderCanvas(); renderValidation();
+          redrawMapBg(); syncUrl(); renderCanvas(); renderValidation();
         };
       });
       document.getElementById('go-p2').onclick = function () { switchPhase(2); };
@@ -748,10 +752,15 @@
       bindGuessButtons(box, 3);
       document.getElementById('pct-sl').oninput = function (e) {
         state.traitPct = parseFloat(e.target.value) / 100;
+        state.res3 = state.res4 = state.res4a = null;
         document.getElementById('pct-out').textContent = (state.traitPct * 100).toFixed(1).replace('.', ',') + ' %';
       };
       document.getElementById('run-btn').onclick = function () { runCurrentPhase(); };
-      document.getElementById('reseed-btn').onclick = function () { state.seed++; state.res2 = null; syncUrl(); renderControls(); runCurrentPhase(); };
+      document.getElementById('reseed-btn').onclick = function () {
+        state.seed++;
+        state.res2 = state.res3 = state.res4 = state.res4a = null;
+        syncUrl(); renderControls(); runCurrentPhase();
+      };
       document.getElementById('go-p4').onclick = function () { switchPhase(4); };
       renderGuessSummary();
     } else {

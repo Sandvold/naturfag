@@ -64,12 +64,22 @@ for (const p of PRESETS) {
     p4BEnd.push(e4B.total);
   }
 
+  const m2 = median(p2End), m3 = median(p3End), mHome = median(p3HomePct), mBlind = median(p3BlindPct);
+  const surv4A = p4AEnd.filter(x => x > 20).length;
+  const extNoVar = p4BEnd.filter(x => x === 0).length;
+
   console.log(`=== ${p.name.toUpperCase()} (${RUNS} kjøringer) ===`);
-  console.log(`  Fase 2 sluttbestand (median):        ${median(p2End)}`);
-  console.log(`  Fase 3 sluttbestand (median):        ${median(p3End)}  (vs Fase 2)`);
-  console.log(`  Fase 3 hjembiom-egenskap (median):   ${median(p3HomePct).toFixed(1)}%`);
-  console.log(`  Fase 3 dårlig syn (median):          ${median(p3BlindPct).toFixed(2)}%`);
+  console.log(`  Fase 2 sluttbestand (median):        ${m2}`);
+  console.log(`  Fase 3 sluttbestand (median):        ${m3}  (vs Fase 2)`);
+  console.log(`  Fase 3 hjembiom-egenskap (median):   ${mHome.toFixed(1)}%`);
+  console.log(`  Fase 3 dårlig syn (median):          ${mBlind.toFixed(2)}%`);
   console.log(`  Fase 3 komboer (median):             ${median(p3ComboPct).toFixed(1)}%`);
-  console.log(`  Fase 4A overlevelse / sluttbestand:  ${p4AEnd.filter(x => x > 20).length}/${RUNS} (median ${median(p4AEnd)}, forsvar ${median(p4ADefPct).toFixed(0)}%)`);
-  console.log(`  Fase 4B (uten forsvar) sluttbestand: ${median(p4BEnd)} (utryddet: ${p4BEnd.filter(x => x === 0).length}/${RUNS})\n`);
+  console.log(`  Fase 4A overlevelse / sluttbestand:  ${surv4A}/${RUNS} (median ${median(p4AEnd)}, forsvar ${median(p4ADefPct).toFixed(0)}%)`);
+  console.log(`  Fase 4 (uten variasjon fra F2):      median ${median(p4BEnd)} (utryddet: ${extNoVar}/${RUNS})\n`);
+
+  if (m3 < m2 * 1.3) { console.error(`FEIL ${p.name}: Fase 3 (${m3}) ikke >= 1.3x Fase 2 (${m2})`); process.exitCode = 1; }
+  if (mHome < 60) { console.error(`FEIL ${p.name}: Hjembiom-egenskap (${mHome.toFixed(1)}%) < 60%`); process.exitCode = 1; }
+  if (mBlind > 1) { console.error(`FEIL ${p.name}: Dårlig syn (${mBlind.toFixed(2)}%) > 1%`); process.exitCode = 1; }
+  if (extNoVar < RUNS * 0.8) { console.error(`FEIL ${p.name}: Uten variasjon utryddet kun ${extNoVar}/${RUNS}`); process.exitCode = 1; }
 }
+if (!process.exitCode) console.log('ALLE BALANSETERSKLER OK');

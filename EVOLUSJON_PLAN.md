@@ -36,6 +36,6 @@ Interaktiv simulering av variasjon, arv, bæreevne, seleksjonspress og naturlig 
    - **Variant B («Parallell verden / Hva hvis?»):** Hvis bestanden manglet forsvar og kollapser, kan eleven spole tilbake til år 100 og teste 1 % tilfeldig variasjon for å se hvorfor genetisk mangfold hindrer utryddelse.
 
 ## Teknisk arkitektur
-- **Simuleringsmotor ([assets/evolusjon_sim.js](file:///home/antigravity/Sandvold/naturfag/assets/evolusjon_sim.js)):** Klassisk IIFE med `module.exports`-vakt (fungerer både i nettleser og Node). `TypedArrays` (SoA), deterministisk `Mulberry32` PRNG, simulerer hele 100-årsperioden på få millisekunder og lagrer kompakte års-snapshots for øyeblikkelig avspilling og tidslinje-spoling.
-- **Balansetest ([scripts/evolusjon_balance.js](file:///home/antigravity/Sandvold/naturfag/scripts/evolusjon_balance.js)):** Automatisk Monte Carlo-test i Node (4 standardøyer × 30–50 seeds) som verifiserer invarianter og kurveformer for fase 2, 3, 4A og 4B.
-- **Demo ([evolusjon-demo/index.html](file:///home/antigravity/Sandvold/naturfag/evolusjon-demo/index.html)):** Tidlig spillbar prototype (`noindex, nofollow`) før full integrering på `/8-trinn/evolusjon/`.
+- **Simuleringsmotor ([assets/evolusjon_sim.js](assets/evolusjon_sim.js)):** Klassisk IIFE med `module.exports`-vakt (fungerer både i nettleser og Node). `TypedArrays` (SoA), deterministisk `Mulberry32` PRNG, simulerer hele 100-årsperioden på få millisekunder og lagrer kompakte års-snapshots for øyeblikkelig avspilling og tidslinje-spoling.
+- **Balansetest ([scripts/evolusjon_balance.js](scripts/evolusjon_balance.js)):** Automatisk Monte Carlo-test i Node (4 standardøyer × 30–50 seeds) som verifiserer invarianter og kurveformer for fase 2, 3, 4A og 4B.
+- **Demo ([evolusjon-demo/index.html](evolusjon-demo/index.html)):** Tidlig spillbar prototype (`noindex, nofollow`) før full integrering på `/8-trinn/evolusjon/`.
