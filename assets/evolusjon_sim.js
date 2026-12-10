@@ -630,7 +630,9 @@
         var mask = (rng() * 64) | 0;
         var childTr = (trA & mask) | (trB & (~mask & 63));
         if (mutationRate > 0) {
+          var allowedMask = opts.enabledTraits || 63;
           for (var bit = 0; bit < 6; bit++) {
+            if (!(allowedMask & (1 << bit))) continue;
             if (rng() < mutationRate) {
               var wasOn = !!(childTr & (1 << bit));
               childTr ^= (1 << bit);
@@ -719,7 +721,7 @@
     var mutRate = opts.phase === 3 ? (opts.mutationRate != null ? opts.mutationRate : 0.001) : (opts.mutationRate || 0);
     var allEvents = [];
     for (var y = 0; y < years; y++) {
-      var fr = stepYear(st, nb, { raptors: raptors, raptorYear: y, mutationRate: mutRate, artificialTrait: opts.artificialTrait || 0 });
+      var fr = stepYear(st, nb, { raptors: raptors, raptorYear: y, mutationRate: mutRate, artificialTrait: opts.artificialTrait || 0, enabledTraits: opts.enabledTraits || 0 });
       if (fr.events && fr.events.length) {
         for (var ei = 0; ei < fr.events.length; ei++) allEvents.push(fr.events[ei]);
       }
