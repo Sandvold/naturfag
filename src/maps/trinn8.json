@@ -9,39 +9,10 @@
     {
       "id": "kjemi",
       "name": "Grunnleggende kjemi",
-      "short": "Hva er alt laget av?",
+      "short": "Atomer, bindinger og reaksjoner: hva alt er laget av",
       "href": "/8-trinn/kjemi/",
       "soon": false,
-      "children": [
-        {
-          "name": "Atomer",
-          "href": "/8-trinn/kjemi/#atomer"
-        },
-        {
-          "name": "Periodesystemet",
-          "href": "/8-trinn/kjemi/#periodesystemet"
-        },
-        {
-          "name": "Oktettregelen",
-          "href": "/8-trinn/kjemi/#oktettregelen"
-        },
-        {
-          "name": "Tre bindinger",
-          "href": "/8-trinn/kjemi/#bindinger"
-        },
-        {
-          "name": "Faser og koking",
-          "href": "/8-trinn/kjemi/#faser"
-        },
-        {
-          "name": "Kjemiske reaksjoner",
-          "href": "/8-trinn/kjemi/#kjemiske-reaksjoner"
-        },
-        {
-          "name": "Massebevaring",
-          "href": "/8-trinn/kjemi/#massebevaring"
-        }
-      ]
+      "children": []
     },
     {
       "id": "platetektonikk",

@@ -986,7 +986,8 @@
     .tree-map .center { background: var(--tc); color: #0e1220; }
     .tree-map .center small { opacity: .85; }
     .tree-map .topic { border-width: 2.5px; }
-    .tree-map .topic.soon { border-style: dashed; opacity: .85; }
+    .tree-map .topic.soon { border-style: dashed; }
+    .tree-map .topic.soon b { opacity: .88; }
     .tree-map .leaf { border-radius: 999px; font-size: .84rem; font-weight: 700; padding: .38rem .6rem; background: #1d1a3d; }
     .tree-map a.tn:hover, .tree-map a.tn:focus-visible { background: var(--tc); color: #0e1220; outline: none; }
     .tree-map a.tn:hover small.snart, .tree-map a.tn:focus-visible small.snart { color: #0e1220; }

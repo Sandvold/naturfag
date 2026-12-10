@@ -59,10 +59,34 @@ def jsonld(cfg, page):
     return '  <script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>\n'
 
 
+def radial_map(m):
+    """Temaer rundt midten (uten undertema-tråder). Hele boksen er en lenke."""
+    import math
+    n = len(m['topics']); H = 520; cx, cy, rx, ry = 500, H / 2, 335, 190
+    start = -90 + (180 / n if n % 2 == 0 else 0)
+    px = lambda v: f'{v / 10:.2f}%'
+    py = lambda v: f'{v / H * 100:.2f}%'
+    paths, nodes, lis = [], [], []
+    nodes.append(f'<div class="tn center" style="left:{px(cx)};top:{py(cy)};width:{px(210)}"><b>{esc(m["center"]["name"])}</b><small>{esc(m["center"]["short"])}</small></div>')
+    for i, t in enumerate(m['topics']):
+        a = math.radians(start + i * 360 / n)
+        x, y = cx + rx * math.cos(a), cy + ry * math.sin(a)
+        paths.append(f'<path d="M{cx},{cy} L{x:.0f},{y:.0f}"/>')
+        soon = '<small class="snart">Kommer snart</small>' if t['soon'] else ''
+        cls = 'tn topic' + (' soon' if t['soon'] else '')
+        nodes.append(f'<a class="{cls}" href="{t["href"]}" style="left:{px(x)};top:{py(y)};width:{px(290)}"><b>{esc(t["name"])}</b><small>{esc(t["short"])}</small>{soon}</a>')
+        lis.append(f'<li><a class="t" href="{t["href"]}"><b>{esc(t["name"])}</b> <span>{esc(t["short"])}</span></a></li>')
+    svg = f'<svg viewBox="0 0 1000 {H}" preserveAspectRatio="none" aria-hidden="true">' + ''.join(paths) + '</svg>'
+    return (f'<div class="tree-map" style="--tc:{m["color"]};aspect-ratio:1000/{H}" role="group" aria-label="{esc(m["label"])}">{svg}' + ''.join(nodes) + '</div>\n'
+            f'      <ul class="tree-list" style="--tc:{m["color"]}" aria-label="{esc(m["label"])}">' + ''.join(lis) + '</ul>')
+
+
 def tree_map(name):
     """Tankekart (venstre mot høyre) fra src/maps/<name>.json. Barn-noder lenker rett til undersider/dyplenker."""
     m = json.loads(read('src', 'maps', name + '.json'))
     has_kids = any(t['children'] for t in m['topics'])
+    if not has_kids:
+        return radial_map(m)
     rowh = 64 if has_kids else 104
     rows = []  # y-sentre
     ty = []
