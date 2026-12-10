@@ -1,0 +1,1131 @@
+    <section class="kjemi-section" id="kjemi-hoved" aria-labelledby="kjemi-title">
+      <div class="kjemi-banner">
+        <div class="brand-row" style="justify-content: space-between;">
+          <span class="badge ok">8. trinn · Full interaktiv modul</span>
+          <a class="btn btn-soft btn-sm" href="/8-trinn/">Til 8. trinn</a>
+        </div>
+        <h1 class="page-h" id="kjemi-title">Grunnleggende <em>kjemi</em>: Alt er laget av atomer</h1>
+        <p class="lede">
+          Velg hvordan du vil lære i dag: klikk deg gjennom oversikten, bygg atomer, test bindinger, spill detektivspillet, lytt til podkast og sanger, eller gå rett på quiz og øvingsoppgaver!
+        </p>
+        <nav class="kjemi-jump-bar" aria-label="Hoppe til kjemi-aktivitet">
+          <a class="btn btn-primary btn-sm" href="#kjemi-tankekart">1. Kjemi-oversikt</a>
+          <a class="btn btn-secondary btn-sm" href="#atom-lab">2. Atombygger</a>
+          <a class="btn btn-sky btn-sm" href="#minispill-lab">3. Minispill</a>
+          <a class="btn btn-sky btn-sm" href="#lab3c">4. Kjemi-labben</a>
+          <a class="btn btn-soft btn-sm" href="#media-senter">5. Podkast, sanger &amp; tegneserier</a>
+          <a class="btn btn-soft btn-sm" href="#flashcards-lab">6. Øvekort</a>
+          <a class="btn btn-soft btn-sm" href="#quiz-lab">7. Kjemi-quiz</a>
+          <a class="btn btn-soft btn-sm" href="#ovingsoppgaver">8. Øvingsoppgaver</a>
+        </nav>
+      </div>
+
+      <!-- 1. Interaktivt Kjemi-tankekart (samme organiske stil som hovedkartet) -->
+      <article class="card" id="kjemi-tankekart">
+        <p class="kicker">Del 1 · Interaktivt kjemi-tankekart</p>
+        <h3>Utforsk kjemi rundt <em>seks</em> hovedgrener — trykk på en boble!</h3>
+
+        <div class="chem-split-layout">
+          <div>
+            <!-- Desktop Organic SVG Mind Map -->
+            <div class="chem-mindmap-canvas">
+              <svg class="mindmap-lines" viewBox="0 0 1000 430" preserveAspectRatio="none" aria-hidden="true">
+                <!-- Left 3 branches from center (500, 215) -->
+                <path d="M500,215 C395,180 310,110 215,84" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <path d="M500,215 C385,215 290,215 190,215" stroke="var(--secondary)" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <path d="M500,215 C395,250 310,320 215,346" stroke="var(--tertiary)" stroke-width="5" stroke-linecap="round" fill="none"/>
+
+                <!-- Right 3 branches from center (500, 215) -->
+                <path d="M500,215 C605,180 690,110 785,84" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <path d="M500,215 C615,215 710,215 810,215" stroke="var(--secondary)" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <path d="M500,215 C605,250 690,320 785,346" stroke="var(--tertiary)" stroke-width="5" stroke-linecap="round" fill="none"/>
+              </svg>
+
+              <!-- Center Node -->
+              <div class="mm-node chem-mm-center" style="left:50%; top:50%;">
+                <i data-lucide="flask-conical" aria-hidden="true"></i>
+                Kjemi 8. trinn
+              </div>
+
+              <!-- Left 3 Topic Nodes -->
+              <button type="button" class="mm-node chem-mm-node c-primary active" data-chem-key="atomer" style="left:21.5%; top:19.5%;" onclick="selectChemNode('atomer')">
+                <span>1. Atomer &amp; skall</span>
+              </button>
+              <button type="button" class="mm-node chem-mm-node c-secondary" data-chem-key="periodesystemet" style="left:19%; top:50%;" onclick="selectChemNode('periodesystemet')">
+                <span>2. Periodesystemet</span>
+              </button>
+              <button type="button" class="mm-node chem-mm-node c-tertiary" data-chem-key="bindinger" style="left:21.5%; top:80.5%;" onclick="selectChemNode('bindinger')">
+                <span>3. Tre bindinger</span>
+              </button>
+
+              <!-- Right 3 Topic Nodes -->
+              <button type="button" class="mm-node chem-mm-node c-primary" data-chem-key="faser" style="left:78.5%; top:19.5%;" onclick="selectChemNode('faser')">
+                <span>4. Faser &amp; koking</span>
+              </button>
+              <button type="button" class="mm-node chem-mm-node c-secondary" data-chem-key="reaksjoner" style="left:81%; top:50%;" onclick="selectChemNode('reaksjoner')">
+                <span>5. Reaksjoner</span>
+              </button>
+              <button type="button" class="mm-node chem-mm-node c-tertiary" data-chem-key="massebevaring" style="left:78.5%; top:80.5%;" onclick="selectChemNode('massebevaring')">
+                <span>6. Massebevaring</span>
+              </button>
+            </div>
+
+            <!-- Mobile Fallback -->
+            <div class="chem-mindmap-mobile" role="group" aria-label="Velg kjemi-tema">
+              <button type="button" class="chem-mobile-btn active" data-chem-key="atomer" onclick="selectChemNode('atomer')">1. Atomer &amp; skall</button>
+              <button type="button" class="chem-mobile-btn" data-chem-key="periodesystemet" onclick="selectChemNode('periodesystemet')">2. Periodesystemet</button>
+              <button type="button" class="chem-mobile-btn" data-chem-key="bindinger" onclick="selectChemNode('bindinger')">3. Tre bindinger</button>
+              <button type="button" class="chem-mobile-btn" data-chem-key="faser" onclick="selectChemNode('faser')">4. Faser &amp; koking</button>
+              <button type="button" class="chem-mobile-btn" data-chem-key="reaksjoner" onclick="selectChemNode('reaksjoner')">5. Reaksjoner</button>
+              <button type="button" class="chem-mobile-btn" data-chem-key="massebevaring" onclick="selectChemNode('massebevaring')">6. Massebevaring</button>
+            </div>
+          </div>
+
+          <div class="chem-detail-box" id="chem-node-detail" aria-live="polite"></div>
+        </div>
+      </article>
+
+      <!-- 2. Interaktiv Atom- og Skallmodell -->
+      <article class="card sky-shadow" id="atom-lab">
+        <p class="kicker">Del 2 · Bygg og utforsk grunnstoff 1–18</p>
+        <h3>Interaktiv atom- og skallmodell</h3>
+        <div class="atom-lab-layout" style="margin-top: var(--space-md);">
+          <div>
+            <div class="atom-stage">
+              <svg id="atom-svg" viewBox="0 0 340 340" width="320" height="320" role="img" aria-label="Skallmodell for valgt atom"></svg>
+            </div>
+            <div class="brand-row" style="justify-content: center; margin-top: var(--space-md);">
+              <button type="button" class="btn btn-soft btn-sm" onclick="stepElement(-1)">− 1 proton</button>
+              <strong id="atom-challenge-status" style="color: var(--primary);"></strong>
+              <button type="button" class="btn btn-primary btn-sm" onclick="stepElement(1)">+ 1 proton</button>
+            </div>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div>
+              <label class="field-label">Velg grunnstoff (1–18):</label>
+              <div class="element-chips" id="element-chips" role="group" aria-label="Velg grunnstoff fra 1 til 18"></div>
+            </div>
+            <div class="atom-readout-grid" id="atom-readout"></div>
+            <div class="chem-detail-box" id="atom-octet-box"></div>
+            <div style="background: var(--tangerine-soft); border-radius: var(--rounded); padding: var(--space-md);">
+              <p class="kicker">Mini-oppdrag i atomlaben</p>
+              <p id="atom-mission-text" style="margin: 0 0 var(--space-sm) 0; font-weight: 700;"></p>
+              <div class="brand-row">
+                <button type="button" class="btn btn-primary btn-sm" onclick="checkAtomMission()">Sjekk atomet mitt!</button>
+                <button type="button" class="btn btn-soft btn-sm" onclick="nextAtomMission()">Nytt oppdrag</button>
+              </div>
+              <div class="feedback-box" id="atom-mission-fb" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. NY! TO LEKNE MINISPILL -->
+      <section class="minigames-grid" id="minispill-lab" aria-label="Minispill i kjemi">
+        <!-- Minispill A: Bygg forbindelsen -->
+        <article class="card">
+          <p class="kicker">Del 3A · Binding-lab</p>
+          <h3>Se hvordan atomer binder seg sammen!</h3>
+          <p style="margin: 0.35rem 0 0.75rem 0; font-size: 0.94rem; color: var(--on-surface-variant);">
+            Velg et stoff og trykk på knappen for å se hva som skjer med elektronene.
+          </p>
+          <div class="kjemi-jump-bar" style="margin-bottom: var(--space-sm);">
+            <button type="button" class="btn btn-primary btn-sm" id="bond-btn-nacl" onclick="selectBondDemo('nacl')">Koksalt (NaCl)</button>
+            <button type="button" class="btn btn-soft btn-sm" id="bond-btn-h2o" onclick="selectBondDemo('h2o')">Vann (H₂O)</button>
+            <button type="button" class="btn btn-soft btn-sm" id="bond-btn-fe" onclick="selectBondDemo('fe')">Jern (Fe)</button>
+          </div>
+          <div class="bond-stage">
+            <svg id="bond-svg" viewBox="0 0 360 180" width="100%" style="max-width: 360px;" role="img" aria-label="Illustrasjon av kjemisk binding"></svg>
+          </div>
+          <div class="brand-row" style="margin-top: var(--space-sm); justify-content: space-between;">
+            <button type="button" class="btn btn-sky btn-sm" id="bond-react-btn" onclick="triggerBondAction()">Gjør bindingen!</button>
+            <span id="bond-type-badge" class="badge grape">Ionebinding</span>
+          </div>
+          <p id="bond-explain" style="margin: var(--space-sm) 0 0 0; font-size: 0.94rem;"></p>
+        </article>
+
+        <!-- Minispill B: Kjemisk detektiv -->
+        <article class="card grape-shadow">
+          <p class="kicker">Del 3B · Detektivspill</p>
+          <h3>Kjemisk reaksjon eller bare fysisk endring?</h3>
+          <div class="brand-row" style="justify-content: space-between; margin: var(--space-xs) 0 var(--space-sm) 0;">
+            <span class="badge sky" id="det-round">Sak 1 / 6</span>
+            <span class="badge ok" id="det-hearts" aria-live="polite">Liv: ♥♥♥</span>
+          </div>
+          <div class="detective-card">
+            <strong id="det-prompt" style="font-size: 1.15rem;">Laster sak…</strong>
+            <div class="brand-row">
+              <button type="button" class="btn btn-primary btn-sm" id="det-btn-kr" onclick="guessDetective('kr')">Kjemisk reaksjon (nytt stoff!)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="det-btn-fys" onclick="guessDetective('fys')">Fysisk endring (samme stoff)</button>
+            </div>
+            <div class="feedback-box" id="det-fb" aria-live="polite"></div>
+            <div class="brand-row">
+              <button type="button" class="btn btn-soft btn-sm" id="det-next-btn" onclick="nextDetective()">Neste sak</button>
+              <button type="button" class="btn btn-soft btn-sm" onclick="restartDetective()">Start på nytt</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Del 4. Kjemi-labben (eget modul, isolert i shadow DOM) -->
+      <section id="lab3c" aria-label="Del 4 Kjemi-labben"><div id="lab3c-host"></div></section>
+
+      <!-- 4. Podkast, Sanger og Tegneserier -->
+      <article class="card grape-shadow" id="media-senter">
+        <p class="kicker">Del 5 · Lær med ørene og øynene</p>
+        <h3>Podkast, kjemi-sanger og tegneserier</h3>
+        <p>Perfekt hvis du lærer best ved å lytte eller se bilder! Alle lydfiler og tegneserier kan også åpnes direkte i ny fane hvis du er på mobil.</p>
+
+        <div class="media-grid" style="margin-top: var(--space-md);">
+          <!-- Podkast -->
+          <div class="task-card">
+            <span class="badge">Podkast</span>
+            <h4>Slik fungerer atomer og kjemiske reaksjoner</h4>
+            <audio controls preload="metadata" onerror="handleAudioError('err-podkast')" src="/kjemi/Slik_fungerer_atomer_og_kjemiske_reaksjoner.m4a">
+              Nettleseren din støtter ikke lydavspiller.
+            </audio>
+            <p id="err-podkast" class="audio-status" style="display:none; color: var(--error);">
+              Klarte ikke å laste lydfilen inne på siden. Prøv lenken under!
+            </p>
+            <div>
+              <a class="btn btn-soft btn-sm" target="_blank" rel="noopener" href="/kjemi/Slik_fungerer_atomer_og_kjemiske_reaksjoner.m4a">Åpne podkast i ny fane</a>
+            </div>
+          </div>
+
+          <!-- Sang 1 -->
+          <div class="task-card">
+            <span class="badge grape">Kjemi-sang 1</span>
+            <h4>«Drømmen om åtte» (Oktettregelen)</h4>
+            <p style="margin: 0; font-size: 0.94rem; color: var(--on-surface-variant);">
+              Hvorfor nesten alle atomer drømmer om 8 elektroner i ytterskallet — akkurat som edelgassene!
+            </p>
+            <audio controls preload="metadata" onerror="handleAudioError('err-sang1')" src="/kjemi/Droemmen_om_atte.mp3">
+              Nettleseren din støtter ikke lydavspiller.
+            </audio>
+            <p id="err-sang1" class="audio-status" style="display:none; color: var(--error);">Klarte ikke å laste sangen direkte. Bruk lenken under.</p>
+            <div class="brand-row">
+              <a class="btn btn-soft btn-sm" target="_blank" rel="noopener" href="/kjemi/Droemmen_om_atte.mp3">Åpne MP3</a>
+            </div>
+          </div>
+
+          <!-- Sang 2 -->
+          <div class="task-card">
+            <span class="badge sky">Kjemi-sang 2</span>
+            <h4>«Partnerbytte» (Kjemiske reaksjoner)</h4>
+            <p style="margin: 0; font-size: 0.94rem; color: var(--on-surface-variant);">
+              Ingen atomer blir borte — de bare slipper taket og finner nye partnere for å lage helt nye stoffer.
+            </p>
+            <audio controls preload="metadata" onerror="handleAudioError('err-sang2')" src="/kjemi/Partnerbytte.mp3">
+              Nettleseren din støtter ikke lydavspiller.
+            </audio>
+            <p id="err-sang2" class="audio-status" style="display:none; color: var(--error);">Klarte ikke å laste sangen direkte. Bruk lenken under.</p>
+            <div class="brand-row">
+              <a class="btn btn-soft btn-sm" target="_blank" rel="noopener" href="/kjemi/Partnerbytte.mp3">Åpne MP3</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tegneserier (mobilvennlig + direkte PDF-knapp) -->
+        <div class="media-grid" style="margin-top: var(--space-lg);">
+          <div class="task-card">
+            <div class="brand-row" style="justify-content: space-between;">
+              <span class="badge">Tegneserie 1</span>
+              <a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="/kjemi/Jakten_paa_atte_elektroner.pdf">Åpne hele tegneserien (PDF)</a>
+            </div>
+            <h4>Jakten på åtte elektroner</h4>
+            <p style="margin:0; font-size: 0.9rem; color: var(--on-surface-variant);">
+              Tips på mobil: Trykk på «Åpne hele tegneserien (PDF)» over for fullskjerm!
+            </p>
+            <iframe class="pdf-frame" loading="lazy" title="Tegneserien Jakten på åtte elektroner" src="/kjemi/Jakten_paa_atte_elektroner.pdf"></iframe>
+          </div>
+
+          <div class="task-card">
+            <div class="brand-row" style="justify-content: space-between;">
+              <span class="badge grape">Tegneserie 2</span>
+              <a class="btn btn-secondary btn-sm" target="_blank" rel="noopener" href="/kjemi/Salt_vann_og_sultne_atomer.pdf">Åpne hele tegneserien (PDF)</a>
+            </div>
+            <h4>Salt, vann og sultne atomer</h4>
+            <p style="margin:0; font-size: 0.9rem; color: var(--on-surface-variant);">
+              Tips på mobil: Trykk på «Åpne hele tegneserien (PDF)» over for fullskjerm!
+            </p>
+            <iframe class="pdf-frame" loading="lazy" title="Tegneserien Salt, vann og sultne atomer" src="/kjemi/Salt_vann_og_sultne_atomer.pdf"></iframe>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. Flashcards / Øvekort -->
+      <article class="card" id="flashcards-lab">
+        <p class="kicker">Del 6 · Pugge på 2 minutter</p>
+        <h3>Interaktive øvekort (klikk på kortet for å snu)</h3>
+        <div class="flashcard-wrap" style="margin-top: var(--space-md);">
+          <div class="brand-row" style="justify-content: space-between;">
+            <span class="badge sky" id="fc-counter">Kort 1 / 14</span>
+            <span class="badge ok" id="fc-mastered">0 mestret</span>
+          </div>
+          <button type="button" class="flashcard" id="flashcard-btn" onclick="flipFlashcard()">
+            <div>
+              <p class="kicker" id="fc-side-label">Begrep — klikk for å se forklaring</p>
+              <span id="fc-content" style="display:block; font-size: 1.45rem; font-weight: 800;">Atom</span>
+            </div>
+          </button>
+          <div class="brand-row">
+            <button type="button" class="btn btn-soft" onclick="prevFlashcard()">Forrige kort</button>
+            <button type="button" class="btn btn-primary" onclick="markFlashcardMastered()">Kan denne! (+5 XP)</button>
+            <button type="button" class="btn btn-secondary" onclick="nextFlashcard()">Neste kort</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. Interaktiv Kjemi-Quiz -->
+      <article class="card sky-shadow" id="quiz-lab">
+        <p class="kicker">Del 7 · Test deg selv i spillmodus</p>
+        <h3>Kjemi-quiz: Samle XP og streak!</h3>
+        <div class="brand-row" style="justify-content: space-between; margin-top: var(--space-sm);">
+          <span class="badge" id="quiz-progress">Spørsmål 1 / 10</span>
+          <span class="badge grape" id="quiz-streak">Streak: 0</span>
+        </div>
+        <div style="margin-top: var(--space-md);">
+          <h3 id="quiz-question">Laster spørsmål…</h3>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="feedback-box" id="quiz-feedback" aria-live="polite"></div>
+          <div class="brand-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="nextQuizQuestion()">Neste spørsmål</button>
+            <button type="button" class="btn btn-soft" onclick="restartQuiz()">Start quizen på nytt</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7. Begge settene med øvingsoppgaver -->
+      <section id="ovingsoppgaver" style="display: grid; gap: var(--space-lg);">
+        <div class="card">
+          <p class="kicker">Del 8 · Alle oppgavearkene digitalt med umiddelbar sjekk</p>
+          <h3>Øvingsoppgaver kjemi 8. trinn</h3>
+          <p style="margin: var(--space-xs) 0 var(--space-md) 0;">Bytt mellom de to oppgavesettene under. Fremdriften din lagres automatisk i nettleseren!</p>
+          <div class="segmented" role="tablist" aria-label="Velg oppgavesett">
+            <button type="button" role="tab" aria-selected="true" class="seg-btn active" id="tab-set1" onclick="switchExerciseSet(1)">Sett 1: Grunnoppgaver (11 oppg.)</button>
+            <button type="button" role="tab" aria-selected="false" class="seg-btn" id="tab-set2" onclick="switchExerciseSet(2)">Sett 2: Flere oppgaver (8 oppg.)</button>
+          </div>
+        </div>
+
+        <!-- SETT 1 -->
+        <div class="set-panel active" id="panel-set1">
+          <div class="task-card">
+            <h4>1. Atomet — fyll inn ladning og plassering</h4>
+            <div class="table-wrap">
+              <table class="chem-table">
+                <thead><tr><th>Partikkel</th><th>Ladning (+, − eller 0)</th><th>Hvor i atomet?</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Proton</strong></td>
+                    <td><select id="s1-q1-p-ch" aria-label="Proton ladning"><option value="">Velg…</option><option value="+">+</option><option value="-">−</option><option value="0">0</option></select></td>
+                    <td><select id="s1-q1-p-loc" aria-label="Proton plassering"><option value="">Velg…</option><option value="kjerne">I kjernen</option><option value="skall">I skallene rundt</option></select></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Nøytron</strong></td>
+                    <td><select id="s1-q1-n-ch" aria-label="Nøytron ladning"><option value="">Velg…</option><option value="+">+</option><option value="-">−</option><option value="0">0</option></select></td>
+                    <td><select id="s1-q1-n-loc" aria-label="Nøytron plassering"><option value="">Velg…</option><option value="kjerne">I kjernen</option><option value="skall">I skallene rundt</option></select></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Elektron</strong></td>
+                    <td><select id="s1-q1-e-ch" aria-label="Elektron ladning"><option value="">Velg…</option><option value="+">+</option><option value="-">−</option><option value="0">0</option></select></td>
+                    <td><select id="s1-q1-e-loc" aria-label="Elektron plassering"><option value="">Velg…</option><option value="kjerne">I kjernen</option><option value="skall">I skallene rundt</option></select></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div><button type="button" class="btn btn-primary btn-sm" onclick="checkSet1Q1()">Sjekk oppgave 1</button></div>
+            <div class="feedback-box" id="fb-s1-q1" aria-live="polite"></div>
+          </div>
+
+          <div class="task-card">
+            <h4>2. Bruk periodesystemet (tips: bruk atombyggeren over!)</h4>
+            <div class="table-wrap">
+              <table class="chem-table">
+                <thead><tr><th>Grunnstoff</th><th>Symbol</th><th>Atomnr.</th><th>Elektroner</th><th>Skall</th><th>Ytterst</th></tr></thead>
+                <tbody>
+                  <tr><td>Litium</td><td><input type="text" id="s1-q2-li-sym" style="width:70px" aria-label="Litium symbol"></td><td><input type="number" id="s1-q2-li-an" class="num-coeff" aria-label="Litium atomnummer"></td><td><input type="number" id="s1-q2-li-el" class="num-coeff" aria-label="Litium elektroner"></td><td><input type="number" id="s1-q2-li-sk" class="num-coeff" aria-label="Litium skall"></td><td><input type="number" id="s1-q2-li-yt" class="num-coeff" aria-label="Litium ytterskall"></td></tr>
+                  <tr><td>Oksygen</td><td><input type="text" id="s1-q2-o-sym" style="width:70px" aria-label="Oksygen symbol"></td><td><input type="number" id="s1-q2-o-an" class="num-coeff" aria-label="Oksygen atomnummer"></td><td><input type="number" id="s1-q2-o-el" class="num-coeff" aria-label="Oksygen elektroner"></td><td><input type="number" id="s1-q2-o-sk" class="num-coeff" aria-label="Oksygen skall"></td><td><input type="number" id="s1-q2-o-yt" class="num-coeff" aria-label="Oksygen ytterskall"></td></tr>
+                  <tr><td>Magnesium</td><td><input type="text" id="s1-q2-mg-sym" style="width:70px" aria-label="Magnesium symbol"></td><td><input type="number" id="s1-q2-mg-an" class="num-coeff" aria-label="Magnesium atomnummer"></td><td><input type="number" id="s1-q2-mg-el" class="num-coeff" aria-label="Magnesium elektroner"></td><td><input type="number" id="s1-q2-mg-sk" class="num-coeff" aria-label="Magnesium skall"></td><td><input type="number" id="s1-q2-mg-yt" class="num-coeff" aria-label="Magnesium ytterskall"></td></tr>
+                  <tr><td>Klor</td><td><input type="text" id="s1-q2-cl-sym" style="width:70px" aria-label="Klor symbol"></td><td><input type="number" id="s1-q2-cl-an" class="num-coeff" aria-label="Klor atomnummer"></td><td><input type="number" id="s1-q2-cl-el" class="num-coeff" aria-label="Klor elektroner"></td><td><input type="number" id="s1-q2-cl-sk" class="num-coeff" aria-label="Klor skall"></td><td><input type="number" id="s1-q2-cl-yt" class="num-coeff" aria-label="Klor ytterskall"></td></tr>
+                  <tr><td>Argon</td><td><input type="text" id="s1-q2-ar-sym" style="width:70px" aria-label="Argon symbol"></td><td><input type="number" id="s1-q2-ar-an" class="num-coeff" aria-label="Argon atomnummer"></td><td><input type="number" id="s1-q2-ar-el" class="num-coeff" aria-label="Argon elektroner"></td><td><input type="number" id="s1-q2-ar-sk" class="num-coeff" aria-label="Argon skall"></td><td><input type="number" id="s1-q2-ar-yt" class="num-coeff" aria-label="Argon ytterskall"></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div><button type="button" class="btn btn-primary btn-sm" onclick="checkSet1Q2()">Sjekk periodesystem-tabellen</button></div>
+            <div class="feedback-box" id="fb-s1-q2" aria-live="polite"></div>
+          </div>
+
+          <div class="task-card">
+            <h4>3. Bygg skallmodellen av magnesium (Mg, atomnummer 12)</h4>
+            <div class="brand-row" style="align-items: end;">
+              <div><label class="field-label" for="s1-q3-prot">Protoner (+)</label><input type="number" id="s1-q3-prot" class="num-coeff"></div>
+              <div><label class="field-label" for="s1-q3-s1">Skall 1</label><input type="number" id="s1-q3-s1" class="num-coeff"></div>
+              <div><label class="field-label" for="s1-q3-s2">Skall 2</label><input type="number" id="s1-q3-s2" class="num-coeff"></div>
+              <div><label class="field-label" for="s1-q3-s3">Skall 3 (ytterst)</label><input type="number" id="s1-q3-s3" class="num-coeff"></div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="checkSet1Q3()">Sjekk Mg-modell</button>
+            </div>
+            <svg id="mg-preview-svg" viewBox="0 0 220 220" width="180" height="180" role="img" aria-label="Forhåndsvisning av din magnesium-modell"></svg>
+            <div class="feedback-box" id="fb-s1-q3" aria-live="polite"></div>
+          </div>
+
+          <div class="task-card">
+            <h4>4. Regn ut antall nøytroner (Atommasse − protoner)</h4>
+            <div class="brand-row" style="align-items: end;">
+              <div><label class="field-label" for="s1-q4-na">Natrium (masse 23, atomnr 11)</label><input type="number" id="s1-q4-na" class="num-coeff"></div>
+              <div><label class="field-label" for="s1-q4-al">Aluminium (masse 27, atomnr 13)</label><input type="number" id="s1-q4-al" class="num-coeff"></div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="checkSet1Q4()">Sjekk nøytroner</button>
+            </div>
+            <div class="feedback-box" id="fb-s1-q4" aria-live="polite"></div>
+          </div>
+
+          <div class="task-card">
+            <h4>5. Edelgasser: Hvorfor reagerer ikke argon med andre stoffer?</h4>
+            <select id="s1-q5-argon" aria-label="Hvorfor reagerer ikke argon">
+              <option value="">Velg beste forklaring…</option>
+              <option value="tung">Fordi argon er tyngre enn luft</option>
+              <option value="fullt">Fordi argon allerede har fullt ytterskall (8 elektroner ytterst) og er fornøyd</option>
+              <option value="null">Fordi argon ikke har noen protoner i kjernen</option>
+            </select>
+            <div><button type="button" class="btn btn-primary btn-sm" onclick="checkSet1Q5()">Sjekk svar</button></div>
+            <div class="feedback-box" id="fb-s1-q5" aria-live="polite"></div>
+          </div>
+
+          <div class="task-card">
+            <h4>6. Hvilken binding?</h4>
+            <div class="table-wrap">
+              <table class="chem-table">
+                <thead><tr><th>Stoff</th><th>Type binding</th></tr></thead>
+                <tbody>
+                  <tr><td>Vann, H₂O</td><td><select id="s1-q6-h2o" aria-label="Vann binding"><option value="">Velg…</option><option value="ep">Elektronparbinding</option><option value="io">Ionebinding</option><option value="me">Metallbinding</option></select></td></tr>
+                  <tr><td>Koksalt, NaCl</td><td><select id="s1-q6-nacl" aria-label="Koksalt binding"><option value="">Velg…</option><option value="ep">Elektronparbinding</option><option value="io">Ionebinding</option><option value="me">Metallbinding</option></select></td></tr>
+                  <tr><td>Kobber, Cu</td><td><select id="s1-q6-cu" aria-label="Kobber binding"><option value="">Velg…</option><option value="ep">Elektronparbinding</option><option value="io">Ionebinding</option><option value="me">Metallbinding</option></select></td></tr>
+                  <tr><td>Oksygengass, O₂</td><td><select id="s1-q6-o2" aria-label="Oksygen binding"><option value="">Velg…</option><option value="ep">Elektronparbinding</option><option value="io">Ionebinding</option><option value="me">Metallbinding</option></select></td></tr>
+                  <tr><td>Kaliumklorid, KCl</td><td><select id="s1-q6-kcl" aria-label="Kaliumklorid binding"><option value="">Velg…</option><option value="ep">Elektronparbinding</option><option value="io">Ionebinding</option><option value="me">Metallbinding</option></select></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <label class="field-label" for="s1-q6-diff">Forklar med egne ord forskjellen på elektronparbinding og ionebinding:</label>
+            <textarea id="s1-q6-diff" placeholder="Tips: Nevn både hvem som deler elektroner, og hvem som gir/tar elektroner og blir ioner…"></textarea>
+            <div><button type="button" class="btn btn-primary btn-sm" onclick="checkSet1Q6()">Sjekk oppgave 6</button></div>
+            <div class="feedback-box" id="fb-s1-q6" aria-live="polite"></div>
+          </div>
+
+          <div class="task-card">
+            <h4>7. Faseoverganger</h4>
+            <div class="table-wrap">
+              <table class="chem-table">
+                <thead><tr><th>Hva skjer?</th><th>Navn på faseovergangen</th></tr></thead>
+                <tbody>
+                  <tr><td>Is blir til vann</td><td><select id="s1-q7-1" aria-label="Is til vann"><option value="">Velg…</option><option value="smelting">Smelting</option><option value="koking">Fordamping / koking</option><option value="kondensering">Kondensering</option><option value="frysing">Frysing</option></select></td></tr>
+                  <tr><td>Vann blir til vanndamp i kjelen</td><td><select id="s1-q7-2" aria-label="Vann til damp"><option value="">Velg…</option><option value="smelting">Smelting</option><option value="koking">Fordamping / koking</option><option value="kondensering">Kondensering</option><option value="frysing">Frysing</option></select></td></tr>
+                  <tr><td>Speilet på badet blir dugget etter dusjen</td><td><select id="s1-q7-3" aria-label="Dugg på speil"><option value="">Velg…</option><option value="smelting">Smelting</option><option value="koking">Fordamping / koking</option><option value="kondensering">Kondensering</option><option value="frysing">Frysing</option></select></td></tr>
+                  <tr><td>Vann blir til is i fryseren</td><td><select id="s1-q7-4" aria-label="Vann til is"><option value="">Velg…</option><option value="smelting">Smelting</option><option value="koking">Fordamping / koking</option><option value="kondensering">Kondensering</option><option value="frysing">Frysing</option></select></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div><button type="button" class="btn btn-primary btn-sm" onclick="checkSet1Q7()">Sjekk faseoverganger</button></div>
+            <div class="feedback-box" id="fb-s1-q7" aria-live="polite"></div>
+          </div>
+
+          <div class="task-card">
+            <h4>8. Vi koker vann</h4>
+            <div>
+              <label class="field-label" for="s1-q8-a">1. Hvor ble det av varmen da temperaturen sluttet å stige ved 100 °C?</label>
+              <select id="s1-q8-a">
+                <option value="">Velg…</option>
+                <option value="forsvant">Varmen forsvant ut i intet</option>
+                <option value="damp">Varmen ble brukt til å rive vannmolekylene løs fra hverandre og lage vanndamp</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="s1-q8-b">2. Glasset veide mindre etter koking. Hvor ble det av vannet?</label>
+              <select id="s1-q8-b">
+                <option value="">Velg…</option>
+                <option value="ode">Vannmolekylene ble ødelagt</option>
+                <option value="luft">Vannet fordampet til vanndamp (gass) og slapp ut i lufta</option>
+              </select>
+            </div>
+            <div><button type="button" class="btn btn-primary btn-sm" onclick="checkSet1Q8()">Sjekk oppgave 8</button></div>
+            <div class="feedback-box" id="fb-s1-q8" aria-live="polite"></div>
+          </div>
+
+          <div class="task-card">
+            <h4>9. Kjemisk reaksjon eller ikke?</h4>
+            <div class="table-wrap">
+              <table class="chem-table">
+                <thead><tr><th>Hva skjer?</th><th>Type</th><th>Kjennetegn (hvis reaksjon)</th></tr></thead>
+                <tbody>
+                  <tr><td>En brustablett bruser i vann</td><td><select id="s1-q9-1" aria-label="Brustablett"><option value="">Velg…</option><option value="kr">Kjemisk reaksjon</option><option value="ikke">Ikke reaksjon</option></select></td><td><input type="text" id="s1-q9-k1" placeholder="f.eks. bobler/gass" aria-label="Kjennetegn brustablett"></td></tr>
+                  <tr><td>Smør smelter i stekepanna</td><td><select id="s1-q9-2" aria-label="Smør smelter"><option value="">Velg…</option><option value="kr">Kjemisk reaksjon</option><option value="ikke">Ikke reaksjon</option></select></td><td>Ingen nytt stoff</td></tr>
+                  <tr><td>En fyrstikk blir tent</td><td><select id="s1-q9-3" aria-label="Fyrstikk"><option value="">Velg…</option><option value="kr">Kjemisk reaksjon</option><option value="ikke">Ikke reaksjon</option></select></td><td><input type="text" id="s1-q9-k3" placeholder="f.eks. lys, varme, lukt" aria-label="Kjennetegn fyrstikk"></td></tr>
+                  <tr><td>Sukker løses i te</td><td><select id="s1-q9-4" aria-label="Sukker i te"><option value="">Velg…</option><option value="kr">Kjemisk reaksjon</option><option value="ikke">Ikke reaksjon</option></select></td><td>Sukkeret er der fortsatt</td></tr>
+                  <tr><td>Et egg blir stekt</td><td><select id="s1-q9-5" aria-label="Stekt egg"><option value="">Velg…</option><option value="kr">Kjemisk reaksjon</option><option value="ikke">Ikke reaksjon</option></select></td><td><input type="text" id="s1-q9-k5" placeholder="f.eks. farge, fast stoff" aria-label="Kjennetegn stekt egg"></td></tr>
+                  <tr><td>Vann koker</td><td><select id="s1-q9-6" aria-label="Vann koker"><option value="">Velg…</option><option value="kr">Kjemisk reaksjon</option><option value="ikke">Ikke reaksjon</option></select></td><td>Fortsatt H₂O</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <label class="field-label" for="s1-q9-bobler">«Det kom bobler, så det var en kjemisk reaksjon.» Har eleven alltid rett?</label>
+            <select id="s1-q9-bobler">
+              <option value="">Velg svar…</option>
+              <option value="ja">Ja, bobler betyr alltid kjemisk reaksjon</option>
+              <option value="nei">Nei — kokende vann har også bobler (vanndamp), men det er bare en faseovergang uten nytt stoff</option>
+            </select>
+            <div><button type="button" class="btn btn-primary btn-sm" onclick="checkSet1Q9()">Sjekk oppgave 9</button></div>
+            <div class="feedback-box" id="fb-s1-q9" aria-live="polite"></div>
+          </div>
+
+          <div class="task-card">
+            <h4>10. Balanser reaksjonslikningene (skriv 1, 2, 3 … i boksene)</h4>
+            <p style="margin:0; font-size:0.9rem; color: var(--on-surface-variant);">Tips: Det skal være like mange atomer av hver type på venstre og høyre side av pila!</p>
+            <div style="display: grid; gap: var(--space-sm);">
+              <div>a) <input type="number" id="s1-b1-a" class="num-coeff" min="1" placeholder="?" aria-label="10a H2"> H₂ + <input type="number" id="s1-b1-b" class="num-coeff" min="1" placeholder="?" aria-label="10a Cl2"> Cl₂ → <input type="number" id="s1-b1-c" class="num-coeff" min="1" placeholder="?" aria-label="10a HCl"> HCl</div>
+              <div>b) <input type="number" id="s1-b2-a" class="num-coeff" min="1" placeholder="?" aria-label="10b H2"> H₂ + <input type="number" id="s1-b2-b" class="num-coeff" min="1" placeholder="?" aria-label="10b O2"> O₂ → <input type="number" id="s1-b2-c" class="num-coeff" min="1" placeholder="?" aria-label="10b H2O"> H₂O</div>
+              <div>c) <input type="number" id="s1-b3-a" class="num-coeff" min="1" placeholder="?" aria-label="10c Na"> Na + <input type="number" id="s1-b3-b" class="num-coeff" min="1" placeholder="?" aria-label="10c Cl2"> Cl₂ → <input type="number" id="s1-b3-c" class="num-coeff" min="1" placeholder="?" aria-label="10c NaCl"> NaCl</div>
+              <div>d) <input type="number" id="s1-b4-a" class="num-coeff" min="1" placeholder="?" aria-label="10d N2"> N₂ + <input type="number" id="s1-b4-b" class="num-coeff" min="1" placeholder="?" aria-label="10d H2"> H₂ → <input type="number" id="s1-b4-c" class="num-coeff" min="1" placeholder="?" aria-label="10d NH3"> NH₃</div>
+              <div>e) Utfordring: <input type="number" id="s1-b5-a" class="num-coeff" min="1" placeholder="?" aria-label="10e Mg"> Mg + <input type="number" id="s1-b5-b" class="num-coeff" min="1" placeholder="?" aria-label="10e O2"> O₂ → <input type="number" id="s1-b5-c" class="num-coeff" min="1" placeholder="?" aria-label="10e MgO"> MgO</div>
+            </div>
+            <div><button type="button" class="btn btn-primary btn-sm" onclick="checkSet1Q10()">Sjekk balansering</button></div>
+            <div class="feedback-box" id="fb-s1-q10" aria-live="polite"></div>
+          </div>
+
+          <div class="task-card">
+            <h4>11. Massebevaring</h4>
+            <p style="margin: 0;">Vi blander to stoffer i en tett, lukket pose (120 g før reaksjonen). Det dannes gass og posen blåser seg opp. Hvor mye veier den etterpå?</p>
+            <div class="brand-row" style="align-items: end;">
+              <div><label class="field-label" for="s1-q11-g">Vekt etterpå (gram)</label><input type="number" id="s1-q11-g" class="num-coeff"></div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="checkSet1Q11()">Sjekk massebevaring</button>
+            </div>
+            <div class="feedback-box" id="fb-s1-q11" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- SETT 2 -->
+        <div class="set-panel" id="panel-set2">
+          <div class="task-card">
+            <h4>1. Sant eller usant?</h4>
+            <div class="table-wrap">
+              <table class="chem-table">
+                <thead><tr><th>Påstand</th><th>Sant / Usant</th><th>Rett opp hvis usant</th></tr></thead>
+                <tbody>
+                  <tr><td>1. Protoner har negativ ladning.</td><td><select id="s2-q1-1" aria-label="Påstand 1"><option value="">Velg…</option><option value="sant">Sant</option><option value="usant">Usant</option></select></td><td><input type="text" id="s2-q1-r1" placeholder="Riktig ladning…" aria-label="Rett påstand 1"></td></tr>
+                  <tr><td>2. Atomnummeret forteller hvor mange protoner atomet har.</td><td><select id="s2-q1-2" aria-label="Påstand 2"><option value="">Velg…</option><option value="sant">Sant</option><option value="usant">Usant</option></select></td><td>—</td></tr>
+                  <tr><td>3. Grunnstoffene i samme gruppe har like mange skall.</td><td><select id="s2-q1-3" aria-label="Påstand 3"><option value="">Velg…</option><option value="sant">Sant</option><option value="usant">Usant</option></select></td><td><input type="text" id="s2-q1-r3" placeholder="Hva har de likt?" aria-label="Rett påstand 3"></td></tr>
+                  <tr><td>4. Når smør smelter, blir det dannet et nytt stoff.</td><td><select id="s2-q1-4" aria-label="Påstand 4"><option value="">Velg…</option><option value="sant">Sant</option><option value="usant">Usant</option></select></td><td><input type="text" id="s2-q1-r4" placeholder="Hva slags endring?" aria-label="Rett påstand 4"></td></tr>
+                  <tr><td>5. Et molekyl består av to eller flere atomer som henger sammen.</td><td><select id="s2-q1-5" aria-label="Påstand 5"><option value="">Velg…</option><option value="sant">Sant</option><option value="usant">Usant</option></select></td><td>—</td></tr>
+                  <tr><td>6. I en kjemisk reaksjon blir atomene til andre atomer.</td><td><select id="s2-q1-6" aria-label="Påstand 6"><option value="">Velg…</option><option value="sant">Sant</option><option value="usant">Usant</option></select></td><td><input type="text" id="s2-q1-r6" placeholder="Hva gjør atomene?" aria-label="Rett påstand 6"></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div><button type="button" class="btn btn-primary btn-sm" onclick="checkSet2Q1()">Sjekk Sant/Usant</button></div>
+            <div class="feedback-box" id="fb-s2-q1" aria-live="polite"></div>
+          </div>
+
+          <div class="task-card">
+            <h4>2. Fyll inn ordene</h4>
+            <p style="margin: 0; font-size: 0.94rem; color: var(--on-surface-variant);">Ord: <strong>kjernen · elektroner · åtte · periodesystemet · ytterskallet · rader · grupper</strong></p>
+            <p style="line-height: 2.3;">
+              Grunnstoffene står ordnet i <select id="s2-q2-1" aria-label="Ord 1"><option value="">…</option><option value="periodesystemet">periodesystemet</option><option value="rader">rader</option><option value="grupper">grupper</option><option value="kjernen">kjernen</option><option value="ytterskallet">ytterskallet</option><option value="åtte">åtte</option><option value="elektroner">elektroner</option></select>.
+              Linjene som går sidelengs, kalles <select id="s2-q2-2" aria-label="Ord 2"><option value="">…</option><option value="periodesystemet">periodesystemet</option><option value="rader">rader</option><option value="grupper">grupper</option><option value="kjernen">kjernen</option><option value="ytterskallet">ytterskallet</option><option value="åtte">åtte</option><option value="elektroner">elektroner</option></select>,
+              og de som går opp og ned, kalles <select id="s2-q2-3" aria-label="Ord 3"><option value="">…</option><option value="periodesystemet">periodesystemet</option><option value="rader">rader</option><option value="grupper">grupper</option><option value="kjernen">kjernen</option><option value="ytterskallet">ytterskallet</option><option value="åtte">åtte</option><option value="elektroner">elektroner</option></select>.
+              Protonene og nøytronene sitter i <select id="s2-q2-4" aria-label="Ord 4"><option value="">…</option><option value="periodesystemet">periodesystemet</option><option value="rader">rader</option><option value="grupper">grupper</option><option value="kjernen">kjernen</option><option value="ytterskallet">ytterskallet</option><option value="åtte">åtte</option><option value="elektroner">elektroner</option></select>.
+              <select id="s2-q2-5" aria-label="Ord 5"><option value="">…</option><option value="periodesystemet">periodesystemet</option><option value="rader">rader</option><option value="grupper">grupper</option><option value="kjernen">kjernen</option><option value="ytterskallet">ytterskallet</option><option value="åtte">åtte</option><option value="elektroner">elektroner</option></select> som sitter lengst ute, er i <select id="s2-q2-6" aria-label="Ord 6"><option value="">…</option><option value="periodesystemet">periodesystemet</option><option value="rader">rader</option><option value="grupper">grupper</option><option value="kjernen">kjernen</option><option value="ytterskallet">ytterskallet</option><option value="åtte">åtte</option><option value="elektroner">elektroner</option></select>.
+              Edelgassene har <select id="s2-q2-7" aria-label="Ord 7"><option value="">…</option><option value="periodesystemet">periodesystemet</option><option value="rader">rader</option><option value="grupper">grupper</option><option value="kjernen">kjernen</option><option value="ytterskallet">ytterskallet</option><option value="åtte">åtte</option><option value="elektroner">elektroner</option></select> elektroner der og reagerer derfor ikke.
+            </p>
+            <div><button type="button" class="btn btn-primary btn-sm" onclick="checkSet2Q2()">Sjekk fyll-inn-tekst</button></div>
+            <div class="feedback-box" id="fb-s2-q2" aria-live="polite"></div>
+          </div>
+
+          <div class="task-card">
+            <h4>3. Hvem er jeg? (Skriv navn og kjemisk symbol)</h4>
+            <div style="display: grid; gap: var(--space-sm);">
+              <div>1. Jeg har atomnummer 11 og ett elektron i ytterskallet: <input type="text" id="s2-q3-1n" placeholder="Navn" style="width:120px" aria-label="Gåte 1 navn"> <input type="text" id="s2-q3-1s" placeholder="Symbol" style="width:80px" aria-label="Gåte 1 symbol"></div>
+              <div>2. Jeg har 2 skall og 6 elektroner i ytterskallet. Vi trenger meg for å puste: <input type="text" id="s2-q3-2n" placeholder="Navn" style="width:120px" aria-label="Gåte 2 navn"> <input type="text" id="s2-q3-2s" placeholder="Symbol" style="width:80px" aria-label="Gåte 2 symbol"></div>
+              <div>3. Jeg er en edelgass med 2 elektroner, og jeg er lettere enn luft: <input type="text" id="s2-q3-3n" placeholder="Navn" style="width:120px" aria-label="Gåte 3 navn"> <input type="text" id="s2-q3-3s" placeholder="Symbol" style="width:80px" aria-label="Gåte 3 symbol"></div>
+              <div>4. Jeg har 3 skall og 7 elektroner i ytterskallet: <input type="text" id="s2-q3-4n" placeholder="Navn" style="width:120px" aria-label="Gåte 4 navn"> <input type="text" id="s2-q3-4s" placeholder="Symbol" style="width:80px" aria-label="Gåte 4 symbol"></div>
+            </div>
+            <div><button type="button" class="btn btn-primary btn-sm" onclick="checkSet2Q3()">Sjekk gåter</button></div>
+            <div class="feedback-box" id="fb-s2-q3" aria-live="polite"></div>
+          </div>
+
+          <div class="task-card">
+            <h4>4. Kjemisk reaksjon eller fysisk endring?</h4>
+            <div class="table-wrap">
+              <table class="chem-table">
+                <thead><tr><th>Hva skjer?</th><th>Reaksjon / Fysisk</th><th>Kjennetegn (hvis reaksjon)</th></tr></thead>
+                <tbody>
+                  <tr><td>Et eple blir brunt etter at det er kuttet</td><td><select id="s2-q4-1" aria-label="Eple"><option value="">Velg…</option><option value="reaksjon">Reaksjon</option><option value="fysisk">Fysisk endring</option></select></td><td><input type="text" id="s2-q4-k1" placeholder="f.eks. farge endres" aria-label="Kjennetegn eple"></td></tr>
+                  <tr><td>Salt løses i vann</td><td><select id="s2-q4-2" aria-label="Salt i vann"><option value="">Velg…</option><option value="reaksjon">Reaksjon</option><option value="fysisk">Fysisk endring</option></select></td><td>—</td></tr>
+                  <tr><td>Brød blir ristet</td><td><select id="s2-q4-3" aria-label="Ristet brød"><option value="">Velg…</option><option value="reaksjon">Reaksjon</option><option value="fysisk">Fysisk endring</option></select></td><td><input type="text" id="s2-q4-k3" placeholder="f.eks. farge, lukt" aria-label="Kjennetegn ristet brød"></td></tr>
+                  <tr><td>Vann fryser til is</td><td><select id="s2-q4-4" aria-label="Vann fryser"><option value="">Velg…</option><option value="reaksjon">Reaksjon</option><option value="fysisk">Fysisk endring</option></select></td><td>—</td></tr>
+                  <tr><td>Melk blir sur</td><td><select id="s2-q4-5" aria-label="Sur melk"><option value="">Velg…</option><option value="reaksjon">Reaksjon</option><option value="fysisk">Fysisk endring</option></select></td><td><input type="text" id="s2-q4-k5" placeholder="f.eks. lukt, klumper" aria-label="Kjennetegn sur melk"></td></tr>
+                  <tr><td>Et glass blir knust</td><td><select id="s2-q4-6" aria-label="Knust glass"><option value="">Velg…</option><option value="reaksjon">Reaksjon</option><option value="fysisk">Fysisk endring</option></select></td><td>—</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div><button type="button" class="btn btn-primary btn-sm" onclick="checkSet2Q4()">Sjekk oppgave 4</button></div>
+            <div class="feedback-box" id="fb-s2-q4" aria-live="polite"></div>
+          </div>
+
+          <div class="task-card">
+            <h4>5. Kokekurven — vi varmer is og måler temperaturen</h4>
+            <svg viewBox="0 0 460 220" width="100%" style="max-width: 520px; background: var(--surface-container); border-radius: var(--rounded);" role="img" aria-label="Kokekurve fra minus 10 til over 100 grader med punktene A til E">
+              <line x1="55" y1="20" x2="55" y2="185" stroke="var(--on-surface)" stroke-width="2.5"/>
+              <line x1="55" y1="185" x2="435" y2="185" stroke="var(--on-surface)" stroke-width="2.5"/>
+              <line x1="55" y1="55" x2="425" y2="55" stroke="var(--outline-variant)" stroke-dasharray="5 5"/>
+              <line x1="55" y1="145" x2="425" y2="145" stroke="var(--outline-variant)" stroke-dasharray="5 5"/>
+              <text x="14" y="60" fill="var(--on-surface)" font-size="12" font-weight="700">100°C</text>
+              <text x="26" y="150" fill="var(--on-surface)" font-size="12" font-weight="700">0°C</text>
+              <text x="14" y="175" fill="var(--on-surface)" font-size="12" font-weight="700">−10°C</text>
+              <text x="210" y="208" fill="var(--on-surface-variant)" font-size="12" font-weight="700">Tid (varme tilføres)</text>
+              <polyline points="60,170 105,145 185,145 275,55 360,55 415,28" fill="none" stroke="var(--data-1)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="72" y="166" fill="var(--primary)" font-size="13" font-weight="900">A</text>
+              <text x="142" y="137" fill="var(--secondary)" font-size="13" font-weight="900">B</text>
+              <text x="225" y="112" fill="var(--primary)" font-size="13" font-weight="900">C</text>
+              <text x="315" y="47" fill="var(--secondary)" font-size="13" font-weight="900">D</text>
+              <text x="392" y="48" fill="var(--primary)" font-size="13" font-weight="900">E</text>
+            </svg>
+            <div style="display: grid; gap: var(--space-sm);">
+              <div>a) Hva skjer med temperaturen i B og D? <select id="s2-q5-a" aria-label="Temperatur i B og D"><option value="">Velg…</option><option value="stille">Den står stille / holder seg konstant (på 0 °C og 100 °C)</option><option value="stiger">Den stiger ekstra fort</option></select></div>
+              <div>b) Fase i A, C og E:
+                A: <select id="s2-q5-b1" aria-label="Fase A"><option value="">…</option><option value="fast">Fast</option><option value="flytende">Flytende</option><option value="gass">Gass</option></select>
+                C: <select id="s2-q5-b2" aria-label="Fase C"><option value="">…</option><option value="fast">Fast</option><option value="flytende">Flytende</option><option value="gass">Gass</option></select>
+                E: <select id="s2-q5-b3" aria-label="Fase E"><option value="">…</option><option value="fast">Fast</option><option value="flytende">Flytende</option><option value="gass">Gass</option></select>
+              </div>
+              <div>c) Faseovergangen i B og D:
+                B: <select id="s2-q5-c1" aria-label="Overgang B"><option value="">…</option><option value="smelting">Smelting</option><option value="koking">Koking / fordamping</option></select>
+                D: <select id="s2-q5-c2" aria-label="Overgang D"><option value="">…</option><option value="smelting">Smelting</option><option value="koking">Koking / fordamping</option></select>
+              </div>
+              <div>d) Smeltepunkt og kokepunkt til vann: <input type="number" id="s2-q5-d1" class="num-coeff" aria-label="Smeltepunkt"> °C og <input type="number" id="s2-q5-d2" class="num-coeff" aria-label="Kokepunkt"> °C</div>
+            </div>
+            <div><button type="button" class="btn btn-primary btn-sm" onclick="checkSet2Q5()">Sjekk kokekurven</button></div>
+            <div class="feedback-box" id="fb-s2-q5" aria-live="polite"></div>
+          </div>
+
+          <div class="task-card">
+            <h4>6. Hvor mange atomer?</h4>
+            <div class="table-wrap">
+              <table class="chem-table">
+                <thead><tr><th>Formel</th><th>Antall H-atomer</th><th>Antall O-atomer</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>H₂O</strong></td><td><input type="number" id="s2-q6-1h" class="num-coeff" aria-label="H2O H"></td><td><input type="number" id="s2-q6-1o" class="num-coeff" aria-label="H2O O"></td></tr>
+                  <tr><td><strong>2 H₂O</strong></td><td><input type="number" id="s2-q6-2h" class="num-coeff" aria-label="2 H2O H"></td><td><input type="number" id="s2-q6-2o" class="num-coeff" aria-label="2 H2O O"></td></tr>
+                  <tr><td><strong>3 O₂</strong></td><td><input type="number" id="s2-q6-3h" class="num-coeff" aria-label="3 O2 H"></td><td><input type="number" id="s2-q6-3o" class="num-coeff" aria-label="3 O2 O"></td></tr>
+                  <tr><td><strong>2 H₂ + O₂</strong></td><td><input type="number" id="s2-q6-4h" class="num-coeff" aria-label="2 H2 + O2 H"></td><td><input type="number" id="s2-q6-4o" class="num-coeff" aria-label="2 H2 + O2 O"></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div><button type="button" class="btn btn-primary btn-sm" onclick="checkSet2Q6()">Sjekk antall atomer</button></div>
+            <div class="feedback-box" id="fb-s2-q6" aria-live="polite"></div>
+          </div>
+
+          <div class="task-card">
+            <h4>7. Balanser reaksjonslikningene (skriv 1, 2, 3 … i boksene)</h4>
+            <div style="display: grid; gap: var(--space-sm);">
+              <div>a) <input type="number" id="s2-b1-a" class="num-coeff" min="1" placeholder="?" aria-label="2a Ca"> Ca + <input type="number" id="s2-b1-b" class="num-coeff" min="1" placeholder="?" aria-label="2a O2"> O₂ → <input type="number" id="s2-b1-c" class="num-coeff" min="1" placeholder="?" aria-label="2a CaO"> CaO</div>
+              <div>b) <input type="number" id="s2-b2-a" class="num-coeff" min="1" placeholder="?" aria-label="2b K"> K + <input type="number" id="s2-b2-b" class="num-coeff" min="1" placeholder="?" aria-label="2b Cl2"> Cl₂ → <input type="number" id="s2-b2-c" class="num-coeff" min="1" placeholder="?" aria-label="2b KCl"> KCl</div>
+              <div>c) <input type="number" id="s2-b3-a" class="num-coeff" min="1" placeholder="?" aria-label="2c H2O2"> H₂O₂ → <input type="number" id="s2-b3-b" class="num-coeff" min="1" placeholder="?" aria-label="2c H2O"> H₂O + <input type="number" id="s2-b3-c" class="num-coeff" min="1" placeholder="?" aria-label="2c O2"> O₂</div>
+              <div>d) Utfordring: <input type="number" id="s2-b4-a" class="num-coeff" min="1" placeholder="?" aria-label="2d Al"> Al + <input type="number" id="s2-b4-b" class="num-coeff" min="1" placeholder="?" aria-label="2d O2"> O₂ → <input type="number" id="s2-b4-c" class="num-coeff" min="1" placeholder="?" aria-label="2d Al2O3"> Al₂O₃</div>
+            </div>
+            <div><button type="button" class="btn btn-primary btn-sm" onclick="checkSet2Q7()">Sjekk balansering</button></div>
+            <div class="feedback-box" id="fb-s2-q7" aria-live="polite"></div>
+          </div>
+
+          <div class="task-card">
+            <h4>8. Tegn og forklar</h4>
+            <div style="display: grid; gap: var(--space-md);">
+              <div>
+                <strong>1. Vannmolekyl (H₂O):</strong> Se kulemodellen med 1 rødt oksygenatom og 2 hvite hydrogenatomer:
+                <div class="brand-row" style="margin-top: var(--space-xs);">
+                  <button type="button" class="btn btn-soft btn-sm" onclick="toggleH2OView()">Vis / skjul kulemodell av H₂O</button>
+                </div>
+                <svg id="h2o-model-svg" viewBox="0 0 220 120" width="220" height="120" style="display:none; margin-top: var(--space-sm); background: var(--surface-container); border-radius: var(--rounded);" role="img" aria-label="Kulemodell av et vannmolekyl med ett oksygenatom og to hydrogenatomer">
+                  <line x1="110" y1="45" x2="62" y2="85" stroke="var(--on-surface)" stroke-width="5"/>
+                  <line x1="110" y1="45" x2="158" y2="85" stroke="var(--on-surface)" stroke-width="5"/>
+                  <circle cx="110" cy="45" r="24" fill="var(--data-1)" stroke="var(--on-surface)" stroke-width="2.5"/>
+                  <text x="110" y="50" text-anchor="middle" fill="var(--on-primary)" font-weight="900">O</text>
+                  <circle cx="62" cy="85" r="16" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2.5"/>
+                  <text x="62" y="90" text-anchor="middle" fill="var(--on-surface)" font-weight="900">H</text>
+                  <circle cx="158" cy="85" r="16" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2.5"/>
+                  <text x="158" y="90" text-anchor="middle" fill="var(--on-surface)" font-weight="900">H</text>
+                </svg>
+              </div>
+              <div>
+                <label class="field-label" for="s2-q8-mg">2. 24 g magnesium + 16 g oksygen i lukket beholder. Hvor mye veier magnesiumoksidet (g)?</label>
+                <input type="number" id="s2-q8-mg" class="num-coeff">
+              </div>
+              <div>
+                <label class="field-label" for="s2-q8-wool">3. Stålull blir tyngre når den brenner. Hvorfor?</label>
+                <select id="s2-q8-wool">
+                  <option value="">Velg beste forklaring…</option>
+                  <option value="oksygen">Jernet i stålulla binder seg til oksygenatomer fra lufta, så totalmassen til det faste stoffet øker</option>
+                  <option value="varme">Varmen fra flammene har vekt</option>
+                </select>
+              </div>
+            </div>
+            <div><button type="button" class="btn btn-primary btn-sm" onclick="checkSet2Q8()">Sjekk oppgave 8</button></div>
+            <div class="feedback-box" id="fb-s2-q8" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- Emneliste: ren HTML-tekst for søkemotorer og uten JavaScript. Ankrene brukes som dyplenker, se assets/kjemi.js -->
+    <section class="topic-index" aria-labelledby="emner-title">
+      <div>
+        <p class="kicker">Oversikt</p>
+        <h2 id="emner-title">Emner i <em>kjemi-modulen</em></h2>
+      </div>
+      <article id="atomer">
+        <h3>Atomer</h3>
+        <p>Alt er laget av atomer. Et atom har en kjerne med protoner og nøytroner, og elektroner i skall rundt kjernen.</p>
+        <a class="btn btn-soft btn-sm" href="#lab3c" data-lab="atomer">Åpne i Kjemi-labben</a>
+      </article>
+      <article id="periodesystemet">
+        <h3>Periodesystemet</h3>
+        <p>Grunnstoffene står i en tabell. Raden viser antall skall, og kolonnen viser antall elektroner ytterst.</p>
+        <a class="btn btn-soft btn-sm" href="#lab3c" data-lab="periode">Åpne i Kjemi-labben</a>
+      </article>
+      <article id="oktettregelen">
+        <h3>Oktettregelen</h3>
+        <p>Atomer vil ha fullt ytterskall: åtte elektroner ytterst (to for hydrogen og helium). Derfor deler, gir eller tar de elektroner.</p>
+        <a class="btn btn-soft btn-sm" href="#lab3c" data-lab="oktett">Åpne i Kjemi-labben</a>
+      </article>
+      <article id="bindinger">
+        <h3>Tre typer bindinger</h3>
+        <p>Ikke-metaller deler elektroner (molekylbinding). Metall og ikke-metall gir og tar (ionebinding). Metaller deler en felles elektronsky (metallbinding).</p>
+        <a class="btn btn-soft btn-sm" href="#lab3c" data-lab="bindinger">Åpne i Kjemi-labben</a>
+      </article>
+      <article id="faser">
+        <h3>Faser og koking</h3>
+        <p>Vann kan være fast stoff, væske eller gass. Det smelter ved 0 °C og koker ved 100 °C, men er fortsatt H₂O.</p>
+        <a class="btn btn-soft btn-sm" href="#lab3c" data-lab="faser">Åpne i Kjemi-labben</a>
+      </article>
+      <article id="kjemiske-reaksjoner">
+        <h3>Kjemiske reaksjoner</h3>
+        <p>I en kjemisk reaksjon blir det nye stoffer. Tegn på reaksjon er endret farge, gass, lukt, varme, kulde eller lys.</p>
+        <a class="btn btn-soft btn-sm" href="#lab3c" data-lab="reaksjon">Åpne i Kjemi-labben</a>
+      </article>
+      <article id="massebevaring">
+        <h3>Massebevaring</h3>
+        <p>Ingen atomer blir borte eller laget i en reaksjon. Derfor må en reaksjonslikning balanseres.</p>
+        <a class="btn btn-soft btn-sm" href="#lab3c" data-lab="masse">Åpne i Kjemi-labben</a>
+      </article>
+    </section>
+
+
+  <!-- Del 4: Kjemi-labben -->
+<template id="lab3c-tpl">
+<style>
+:host { display: block;
+  --surface: var(--surface-container-low, #fff); --soft: var(--surface-container, #ebf3f1); --soft2: var(--surface-container-high, #dfece9);
+  --ink: var(--on-surface, #13262b); --ink2: var(--on-surface-variant, #425a61); --line: var(--outline-variant, #c8dcd8);
+  --a: #c2207f; --a-soft: #fde4f1; --b: #7c52aa; --b-soft: #efe6fa; --c: #00779f; --c-soft: #e0f5fc;
+  --ok: #157336; --ok-soft: #dcfce7; --bad: #b91c1c; --bad-soft: #fee2e2; --gold: #e59a00; --on: #fff;
+  --font: var(--font-body, 'DM Sans', system-ui, sans-serif);
+  font-family: var(--font); color: var(--ink); line-height: 1.55; }
+* { box-sizing: border-box; }
+.wrap { max-width: 1120px; margin: 0 auto; font-family: var(--font); color: var(--ink); display: grid; gap: 1.1rem; }
+.wrap * { min-width: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+:focus-visible { outline: 3px solid #ffd23f; outline-offset: 3px; }
+.kicker { font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); }
+.top { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; }
+h3.main { font-size: clamp(1.7rem, 1.2rem + 2vw, 2.6rem); font-weight: 900; letter-spacing: -.03em; line-height: 1.05; }
+.score { display: flex; gap: .5rem; flex-wrap: wrap; }
+.pill { background: var(--soft2); border-radius: 99px; padding: .35rem .9rem; font-weight: 800; font-size: .9rem; display: inline-flex; gap: .4rem; align-items: center; }
+
+/* ---- Lab-kart ---- */
+.lab { position: relative; border-radius: 2rem; overflow: hidden; background: radial-gradient(120% 110% at 50% -10%, #2c2554 0%, #1a1737 55%, #121028 100%); box-shadow: 0 10px 30px rgb(30 20 80 / .22); padding: .5rem; }
+.lab svg { display: block; width: 100%; height: auto; }
+.mlist { display: none; padding: 1rem; gap: 1.1rem; color: #fff; }
+.node { cursor: pointer; }
+.node .f { animation: none; }
+.node:nth-of-type(2n) .f { animation-duration: 7.5s; animation-delay: -2s; }
+.node:nth-of-type(3n) .f { animation-duration: 5.5s; animation-delay: -4s; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.node .body { transition: transform .2s cubic-bezier(.34,1.56,.64,1); transform-box: fill-box; transform-origin: center; }
+.node:hover .body, .node:focus-visible .body { transform: scale(1.04); }
+.node text { font-family: var(--font); font-weight: 800; fill: #fff; pointer-events: none; }
+.flow { animation: flow 1.6s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -24; } }
+.mgroup { display: grid; gap: .6rem; }
+.mhub { border-radius: 1.2rem; padding: .7rem 1rem; font-weight: 900; color: #fff; }
+.mleaves { display: flex; flex-wrap: wrap; gap: .5rem; }
+.mleaf { font: inherit; font-weight: 800; color: #fff; background: rgb(255 255 255 / .08); border: 2px solid var(--col); border-radius: 99px; padding: .55rem 1rem; min-height: 46px; cursor: pointer; display: inline-flex; gap: .45rem; align-items: center; }
+.mleaf[aria-pressed="true"] { background: var(--col); color: #12082b; }
+.mleaf .ck { color: #7dffb0; }
+
+/* ---- Stasjon ---- */
+.st { background: var(--surface); border-radius: 2rem; box-shadow: 0 8px 30px rgb(124 82 170 / .18); overflow: hidden; border-top: 10px solid var(--col, var(--a)); scroll-margin-top: .75rem; }
+.st:focus { outline: none; }
+.sth { padding: 1.3rem 1.5rem .8rem; display: grid; gap: .5rem; }
+.tag { justify-self: start; border-radius: 99px; padding: .2rem .8rem; font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; background: var(--soft-col, var(--a-soft)); color: var(--ink); }
+.sth h4 { font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.1rem); font-weight: 900; letter-spacing: -.02em; line-height: 1.1; }
+.tabs { display: flex; gap: .5rem; flex-wrap: wrap; padding: .4rem 1.5rem 1rem; }
+.tab { font: inherit; font-weight: 800; border: 2px solid var(--line); background: var(--soft); color: var(--ink); border-radius: 99px; padding: .5rem 1.1rem .5rem .8rem; min-height: 48px; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem; transition: transform .15s cubic-bezier(.34,1.56,.64,1); }
+.tab svg { width: 22px; height: 22px; flex: none; }
+.tab:hover { transform: translateY(-2px); }
+.tab[aria-selected="true"] { background: var(--col, var(--a)); border-color: var(--col, var(--a)); color: var(--on); }
+.tab .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-left: .1rem; display: none; }
+.tab.done .dot { display: inline-block; }
+.stage { padding: .2rem 1.5rem 1.6rem; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.4rem; align-items: start; }
+.vis { background: var(--soft); border-radius: 1.4rem; padding: 1rem; display: grid; place-items: center; gap: .5rem; }
+.vis svg { width: 100%; height: auto; max-height: 260px; }
+.cap { font-size: .85rem; font-weight: 600; color: var(--ink2); text-align: center; }
+.lead { font-size: 1.15rem; font-weight: 600; max-width: 46ch; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: .9rem 0; list-style: none; }
+.chips li { background: var(--soft); border: 2px solid var(--line); border-radius: 99px; padding: .25rem .8rem; font-weight: 700; font-size: .92rem; }
+.think { background: var(--soft); border-radius: 1.2rem; padding: .9rem 1.1rem; display: grid; gap: .2rem; }
+.think p { font-weight: 700; }
+.btn { font: inherit; font-weight: 800; border: 0; border-radius: 99px; padding: .6rem 1.2rem; min-height: 46px; cursor: pointer; color: var(--on); background: var(--col, var(--a)); display: inline-flex; gap: .45rem; align-items: center; justify-content: center; text-decoration: none; }
+.btn.soft { background: var(--soft2); color: var(--ink); }
+.btn:disabled { opacity: .45; cursor: default; }
+.row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.msg { border-radius: 1rem; padding: .7rem 1rem; font-weight: 700; margin-top: .8rem; }
+.msg.ok { background: var(--ok-soft); color: var(--ok); } .msg.no { background: var(--bad-soft); color: var(--bad); } .msg.info { background: var(--soft); color: var(--ink); }
+.note { color: var(--ink2); font-size: .88rem; }
+
+
+/* Les */
+.comic { display: grid; gap: .7rem; }
+.strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: .8rem; border-radius: 1.2rem; scrollbar-width: thin; }
+.strip img { flex: 0 0 100%; width: 100%; height: auto; scroll-snap-align: center; border-radius: 1.2rem; border: 2px solid var(--line); display: block; }
+
+/* Spill / test */
+.card { background: var(--soft); border-radius: 1.4rem; padding: 1.2rem; display: grid; gap: .9rem; }
+.q { font-size: 1.35rem; font-weight: 800; line-height: 1.25; text-wrap: balance; }
+.opts { display: grid; gap: .5rem; }
+.opt { font: inherit; font-weight: 700; text-align: left; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: 1rem; padding: .7rem 1rem; min-height: 50px; cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--col, var(--a)); }
+.opt.ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); } .opt.no { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.opts.fixed { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.bar { height: 8px; background: var(--soft2); border-radius: 99px; overflow: hidden; } .bar i { display: block; height: 100%; background: var(--col, var(--a)); width: 0; transition: width .25s; }
+.stars { font-size: 2rem; letter-spacing: .2rem; color: var(--gold); }
+input[type=range] { width: 100%; accent-color: var(--col, var(--a)); height: 36px; }
+.stat { background: var(--surface); border-radius: 1rem; padding: .5rem .8rem; }
+.stat b { display: block; font-size: 1.2rem; font-weight: 900; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: .5rem; }
+.tiles { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+.tile { font: inherit; font-weight: 900; border: 2px solid var(--line); background: var(--surface); color: var(--ink); border-radius: .7rem; aspect-ratio: 1; min-height: 40px; cursor: pointer; font-size: clamp(.8rem, 2.4vw, 1.05rem); padding: 0; }
+.tile.empty { visibility: hidden; } .tile.ok { background: var(--ok); border-color: var(--ok); color: #fff; } .tile.shake { animation: shake .35s; border-color: var(--bad); }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.formula { display: flex; flex-wrap: wrap; gap: .5rem .8rem; align-items: center; font-weight: 800; font-size: 1.2rem; }
+.sp { display: inline-flex; align-items: center; gap: .3rem; background: var(--surface); border-radius: 1rem; padding: .3rem .5rem; }
+.sp button { font: inherit; font-weight: 900; width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--soft2); color: var(--ink); cursor: pointer; font-size: 1.1rem; }
+.sp b { min-width: 1.3rem; text-align: center; font-size: 1.3rem; color: var(--col, var(--a)); }
+.cnt { display: grid; grid-template-columns: auto 1fr 1fr; gap: .3rem .7rem; align-items: center; font-weight: 700; }
+.cnt .b { height: 14px; border-radius: 7px; background: var(--a); transition: width .25s, background .25s; }
+.cnt .b.eq { background: var(--ok); }
+canvas { width: 100%; max-width: 520px; height: auto; border-radius: 1.2rem; background: var(--surface); border: 2px solid var(--line); display: block; }
+
+@media (max-width: 860px) {
+  .lab > svg { display: none; } .mlist { display: grid; }
+  .two { grid-template-columns: 1fr; }
+  .sth, .tabs, .stage { padding-left: 1rem; padding-right: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+</style>
+<div class="wrap">
+  <header class="top">
+    <div style="display:grid;gap:.4rem"><p class="kicker">Del 4 · Kjemi-labben</p><h3 class="main">Velg et tema og en måte å lære på</h3></div>
+    <div class="score" aria-live="polite"><span class="pill" id="s1">0 av 7 temaer</span><span class="pill" id="s2">0 aktiviteter</span></div>
+  </header>
+
+  <section class="lab" aria-label="Tankekart for grunnleggende kjemi">
+    <svg id="map" viewBox="0 0 1000 580" role="group" aria-label="Kart med sju temaer"></svg>
+    <div class="mlist" id="mlist"></div>
+  </section>
+
+  <article class="st" id="st" tabindex="-1" aria-labelledby="st-title">
+    <div class="sth"><span class="tag" id="st-tag"></span><h4 id="st-title"></h4></div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Velg hvordan du vil lære"></div>
+    <div class="stage" id="stage" role="tabpanel" aria-live="polite"></div>
+  </article>
+</div>
+</template>
+<script>
+(function () {
+ var host = document.getElementById("lab3c-host"), tpl = document.getElementById("lab3c-tpl");
+ if (!host || !tpl || !host.attachShadow) return;
+ var root = host.attachShadow({ mode: "open" }); root.appendChild(tpl.content.cloneNode(true));
+ try {
+
+var COMIC = { jakten: [1,2,3,4,5].map(function (i) { return "/kjemi/tegneserie/jakten" + i + ".webp"; }), salt: [1,2,3,4,5].map(function (i) { return "/kjemi/tegneserie/salt" + i + ".webp"; }) };
+var PDF = "/kjemi/";
+var COL = { a: "#ec8fbd", b: "#b3a0ea", c: "#7cc6e8" };
+var $ = function (id) { return root.getElementById(id); };
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+function shuffle(arr) { var a = arr.slice(), i, j, t; for (i = a.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+/* ---------- Ikoner ---------- */
+var ICON = {
+  se: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  les: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg>',
+  spill: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/><circle cx="18.5" cy="13.5" r=".6" fill="currentColor"/></svg>',
+  test: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>'
+};
+var MODE_LABEL = { se: "Se", les: "Les", spill: "Spill", test: "Test deg" };
+var GROUPS = { a: "Hva er alt laget av?", b: "Hvordan henger atomene sammen?", c: "Hva kan skje med stoffer?" };
+
+/* ---------- Små tegninger (Se) ---------- */
+function ring(cx, cy, r) { return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="var(--ink2)" stroke-width="1.6" opacity=".5"/>'; }
+function dots(cx, cy, r, n, rad, fill, start) { var s = "", a0 = start == null ? -Math.PI / 2 : start; for (var i = 0; i < n; i++) { var a = a0 + 2 * Math.PI * i / n; s += '<circle cx="' + (cx + r * Math.cos(a)).toFixed(1) + '" cy="' + (cy + r * Math.sin(a)).toFixed(1) + '" r="' + rad + '" fill="' + fill + '"/>'; } return s; }
+function txt(x, y, t, sz, w, fill, anchor) { return '<text x="' + x + '" y="' + y + '" font-size="' + (sz || 12) + '" font-weight="' + (w || 700) + '" fill="' + (fill || 'var(--ink)') + '" text-anchor="' + (anchor || 'middle') + '" font-family="DM Sans, system-ui, sans-serif">' + t + '</text>'; }
+function svg(vb, inner, label) { return '<svg viewBox="' + vb + '" role="img" aria-label="' + label + '">' + inner + '</svg>'; }
+function spin(cx, cy, dur, inner) { return '<g style="transform-box:view-box;transform-origin:' + cx + 'px ' + cy + 'px;animation:spin ' + dur + 's linear infinite">' + inner + '</g>'; }
+var VIS = {
+  atomer: function () { return svg("0 0 240 160", '<style>@keyframes spin{to{transform:rotate(360deg)}}</style>' + ring(120, 80, 30) + ring(120, 80, 50) + ring(120, 80, 70) + spin(120, 80, 6, dots(120, 80, 30, 2, 5, 'var(--c)')) + spin(120, 80, 11, dots(120, 80, 50, 8, 5, 'var(--c)')) + spin(120, 80, 17, dots(120, 80, 70, 1, 5.5, 'var(--a)')) + '<circle cx="120" cy="80" r="17" fill="var(--b)"/>' + txt(120, 85, "+11", 13, 900, '#fff') + txt(205, 20, "Natrium", 12, 800) + txt(205, 35, "2, 8, 1", 12, 700, 'var(--ink2)'), "Skallmodell av natrium med elektroner i bane"); },
+  periode: function () { var rows = [["H", "", "", "", "", "", "", "He"], ["Li", "Be", "B", "C", "N", "O", "F", "Ne"], ["Na", "Mg", "Al", "Si", "P", "S", "Cl", "Ar"]], s = ""; for (var r = 0; r < 3; r++) for (var c = 0; c < 8; c++) { var t = rows[r][c]; if (!t) continue; var hi = c === 0, x = 8 + c * 28, y = 22 + r * 28; s += '<rect x="' + x + '" y="' + y + '" width="25" height="25" rx="6" fill="' + (hi ? 'var(--a)' : 'var(--surface)') + '" stroke="' + (hi ? 'var(--a)' : 'var(--line)') + '" stroke-width="2"/>' + txt(x + 12.5, y + 17, t, 11, 800, hi ? '#fff' : 'var(--ink)'); } return svg("0 0 240 140", s + txt(120, 12, "kolonner: like mange ytterst", 10, 700, 'var(--ink2)') + '<path d="M8 117 H116" stroke="var(--b)" stroke-width="2"/>' + txt(8, 132, "rader: antall skall ↓", 10, 700, 'var(--b)', 'start'), "Utsnitt av periodesystemet"); },
+  oktett: function () { function slot(cx, i, f) { var a = -Math.PI / 2 + 2 * Math.PI * i / 8, x = (cx + 42 * Math.cos(a)).toFixed(1), y = (58 + 42 * Math.sin(a)).toFixed(1); return f ? '<circle cx="' + x + '" cy="' + y + '" r="3.6" fill="var(--a)"/>' : '<circle cx="' + x + '" cy="' + y + '" r="3.8" fill="none" stroke="var(--a)" stroke-width="1.6" stroke-dasharray="2 2"/>'; } var ne = ring(60, 58, 14) + ring(60, 58, 28) + dots(60, 58, 14, 2, 3.2, 'var(--c)') + dots(60, 58, 28, 8, 3.4, 'var(--a)'); var cl = ring(180, 58, 14) + ring(180, 58, 28) + ring(180, 58, 42) + dots(180, 58, 14, 2, 3.2, 'var(--c)') + dots(180, 58, 28, 8, 3.2, 'var(--c)'); for (var k = 0; k < 8; k++) cl += slot(180, k, k < 7); return svg("0 0 240 125", ne + cl + txt(60, 114, "Ne: fullt (8) ✓", 12, 800, 'var(--ok)') + txt(180, 114, "Cl: mangler 1", 12, 800, 'var(--a)'), "Neon har fullt ytterskall, klor mangler ett elektron"); },
+  bindinger: function () { var dele = '<circle cx="34" cy="48" r="20" fill="var(--c-soft)" stroke="var(--c)" stroke-width="2"/><circle cx="62" cy="48" r="20" fill="var(--c-soft)" stroke="var(--c)" stroke-width="2"/><circle cx="48" cy="42" r="3.3" fill="var(--a)"/><circle cx="48" cy="54" r="3.3" fill="var(--a)"/>' + txt(48, 90, "Dele", 13, 800) + txt(48, 106, "H₂O, O₂", 11, 600, 'var(--ink2)'); var ion = '<circle cx="120" cy="48" r="20" fill="var(--a-soft)" stroke="var(--a)" stroke-width="2"/><circle cx="162" cy="48" r="20" fill="var(--c-soft)" stroke="var(--c)" stroke-width="2"/>' + txt(120, 53, "Na⁺", 12, 900) + txt(162, 53, "Cl⁻", 12, 900) + '<path d="M130 24 Q141 12 152 24" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M149 20 L152 24 L147 26" fill="none" stroke="var(--ink)" stroke-width="2"/>' + txt(141, 90, "Gi og ta", 13, 800) + txt(141, 106, "NaCl", 11, 600, 'var(--ink2)'); var m = ""; [[205, 34], [225, 34], [205, 54], [225, 54], [215, 44]].forEach(function (p) { m += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="8" fill="var(--b-soft)" stroke="var(--b)" stroke-width="2"/>'; }); m += spin(215, 44, 4, dots(215, 44, 14, 3, 2.6, 'var(--a)', 0.4)) + txt(215, 90, "Sky", 13, 800) + txt(215, 106, "Cu, Fe", 11, 600, 'var(--ink2)'); return svg("0 0 240 115", '<style>@keyframes spin{to{transform:rotate(360deg)}}</style>' + dele + ion + m, "Tre bindinger"); },
+  faser: function () { function box(x, pts) { var s = '<rect x="' + x + '" y="30" width="62" height="62" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>'; pts.forEach(function (p) { s += '<circle cx="' + (x + p[0]) + '" cy="' + (30 + p[1]) + '" r="5" fill="var(--c)"/>'; }); return s; } var fast = [], i, j; for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) fast.push([14 + i * 17, 14 + j * 17]); var vae = [[10, 50], [27, 53], [46, 50], [18, 36], [37, 37], [53, 40], [28, 20], [47, 21]], gass = [[12, 14], [46, 10], [30, 34], [52, 52], [14, 50], [38, 56]]; return svg("0 0 240 135", box(6, fast) + box(89, vae) + box(172, gass) + txt(37, 110, "Fast", 12, 800) + txt(120, 110, "Flytende", 12, 800) + txt(203, 110, "Gass", 12, 800) + txt(78, 22, "0 °C", 11, 800, 'var(--a)') + '<path d="M70 61 H86" stroke="var(--a)" stroke-width="2.5"/>' + txt(161, 22, "100 °C", 11, 800, 'var(--a)') + '<path d="M153 61 H169" stroke="var(--a)" stroke-width="2.5"/>' + txt(120, 128, "smelting →  ·  koking →", 10, 700, 'var(--ink2)'), "Tre faser"); },
+  reaksjon: function () { function h2(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="' + (x + 11) + '" cy="' + y + '" r="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>'; } function o2(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="9" fill="var(--a)"/><circle cx="' + (x + 16) + '" cy="' + y + '" r="9" fill="var(--a)"/>'; } function w(x, y) { return '<circle cx="' + (x - 8) + '" cy="' + (y + 9) + '" r="5.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="' + (x + 8) + '" cy="' + (y + 9) + '" r="5.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="' + x + '" cy="' + y + '" r="9" fill="var(--a)"/>'; } return svg("0 0 240 120", h2(14, 36) + h2(14, 62) + txt(46, 52, "+", 16, 800) + o2(60, 50) + '<path d="M100 50 H130" stroke="var(--ink)" stroke-width="3"/><path d="M124 43 L132 50 L124 57" fill="none" stroke="var(--ink)" stroke-width="3"/>' + w(158, 36) + w(198, 36) + txt(37, 90, "2 H₂", 12, 800) + txt(70, 90, "O₂", 12, 800) + txt(178, 90, "2 H₂O", 12, 800) + txt(120, 112, "Nye stoffer: gass, farge, lukt, varme, lys", 10, 700, 'var(--ink2)'), "Hydrogen og oksygen blir til vann"); },
+  masse: function () { var pan = function (cx) { return '<path d="M' + (cx - 38) + ' 58 H' + (cx + 38) + ' L' + (cx + 28) + ' 84 H' + (cx - 28) + ' Z" fill="var(--c-soft)" stroke="var(--c)" stroke-width="2.5"/>'; }; return svg("0 0 240 130", '<path d="M120 30 V108 M95 108 H145" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/><path d="M45 34 H195" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="30" r="5" fill="var(--a)"/><path d="M45 34 V58 M195 34 V58" stroke="var(--ink)" stroke-width="2"/>' + pan(45) + pan(195) + txt(45, 76, "2 H₂ + O₂", 11, 800) + txt(195, 76, "2 H₂O", 11, 800) + txt(45, 100, "4 H · 2 O", 12, 800, 'var(--a)') + txt(195, 100, "4 H · 2 O", 12, 800, 'var(--a)') + txt(120, 124, "Like mye før og etter", 11, 700, 'var(--ink2)'), "Vekt med lik masse"); }
+};
+
+/* ---------- Innhold ---------- */
+function Q(q, opts, a, why) { return { q: q, opts: opts, a: a, why: why }; }
+var TOPICS = [
+  { id: "atomer", g: "a", name: "Atomer", vis: "atomer", cap: "Natrium: elektronene suser rundt kjernen", game: "atom", short: "Alt er laget av atomer. Et atom har en kjerne og elektroner i skall rundt.", chips: ["Proton +", "Nøytron 0", "Elektron −", "Skall 2 · 8 · 8"], think: "Atomet har både + og −. Hvorfor er det likevel nøytralt?",
+    quiz: [Q("Et nøytralt atom har 9 protoner. Hvor mange elektroner har det?", ["9", "0", "18"], 0, "Like mange + og −, ellers hadde atomet vært ladd."), Q("Hvilken del av atomet veier nesten ingenting?", ["Protonet", "Elektronet", "Nøytronet"], 1, "Protoner og nøytroner er tunge. Elektronene er svært lette."), Q("Fluor har 9 elektroner. Hvordan fordeles de i skallene?", ["9", "2 og 7", "8 og 1"], 1, "Første skall tar 2, resten (7) havner i andre skall."), Q("Hva består atomkjernen av?", ["Bare protoner", "Protoner og elektroner", "Protoner og nøytroner"], 2, "Elektronene suser utenfor kjernen."), Q("Hva er ladningen til hele atomet når det har like mange protoner og elektroner?", ["Positiv", "Negativ", "Null (nøytral)"], 2, "+ og − utligner hverandre."), Q("Natrium har atommasse 23 og atomnummer 11. Hvor mange nøytroner?", ["12", "11", "34"], 0, "Nøytroner = atommasse − atomnummer = 12.")] },
+  { id: "periode", g: "a", name: "Periodesystemet", vis: "periode", cap: "Første kolonne har 1 elektron ytterst", game: "periode", short: "Grunnstoffene står i en tabell. Raden viser antall skall. Kolonnen viser antall elektroner ytterst.", chips: ["Atomnummer", "Rad = skall", "Kolonne = ytterskall", "Edelgasser"], think: "Hvorfor ligner natrium og litium på hverandre?",
+    quiz: [Q("Magnesium står i rad 3 og har 2 elektroner ytterst. Hvor mange skall har det?", ["2", "3", "5"], 1, "Raden forteller antall skall."), Q("Hvilket grunnstoff ligner mest på klor (Cl)?", ["Fluor (F)", "Natrium (Na)", "Neon (Ne)"], 0, "Fluor står rett over klor, så begge har 7 elektroner ytterst."), Q("Oksygen har atomnummer 8. Hva forteller det?", ["8 skall", "8 protoner", "8 elektroner ytterst"], 1, "Atomnummer = antall protoner."), Q("Helium, neon og argon står helt til høyre. Hva kalles gruppen?", ["Edelgassene", "Metallene", "Saltene"], 0, "De har fullt ytterskall og reagerer nesten aldri."), Q("Hva forteller kolonnen et grunnstoff står i?", ["Antall elektroner ytterst", "Antall nøytroner", "Hvor tungt det er"], 0, "Samme kolonne gir samme oppførsel."), Q("Karbon har 6 elektroner. Hvilken rad står det i?", ["Rad 1", "Rad 2", "Rad 3"], 1, "2 i første skall og 4 i andre, så to skall.")] },
+  { id: "oktett", g: "b", name: "Oktettregelen", vis: "oktett", cap: "Neon er fornøyd. Klor vil ha ett elektron til.", game: "oktett", comic: "jakten", short: "Atomer vil ha fullt ytterskall: 8 elektroner ytterst (2 for H og He). Derfor deler, gir eller tar de elektroner.", chips: ["Fullt ytterskall", "Edelgass", "Dele", "Gi og ta"], think: "Hvorfor reagerer ikke neon, men klor gjør det?",
+    quiz: [Q("Oksygen har 6 elektroner ytterst. Hvor mange mangler det for å få åtte?", ["2", "6", "8"], 0, "8 − 6 = 2."), Q("Hvorfor er hydrogen fornøyd med bare 2 elektroner?", ["Det har bare ett skall, og det tar 2", "Det er en edelgass", "Det har ingen protoner"], 0, "Første skall er fullt med 2 elektroner."), Q("Magnesium har 2 elektroner ytterst. Hva er enklest for atomet?", ["Å ta imot 6 elektroner", "Å gi fra seg 2 elektroner", "Å gi fra seg 8 elektroner"], 1, "Da blir skallet under fullt."), Q("Natrium gir fra seg ett elektron. Hva blir natrium da?", ["Et positivt ion, Na⁺", "Et negativt ion", "Et nytt grunnstoff"], 0, "Det har ett elektron mindre enn protoner, så det blir +."), Q("Hva kalles stoffene som allerede har fullt ytterskall?", ["Edelgasser", "Metaller", "Ioner"], 0, "De er fornøyde og reagerer nesten aldri."), Q("Fluor har 7 elektroner ytterst. Hva gjør det helst?", ["Gir fra seg 7", "Tar imot 1", "Gjør ingenting"], 1, "Ett elektron til gir åtte.")] },
+  { id: "bindinger", g: "b", name: "Tre bindinger", vis: "bindinger", cap: "Dele, gi og ta, eller en sky av elektroner", game: "binding", comic: "salt", short: "Ikke-metaller deler elektroner. Metall og ikke-metall gir og tar. Metaller deler en felles elektronsky.", chips: ["Elektronparbinding", "Ionebinding", "Metallbinding", "Molekyl"], think: "Hvilken binding har salt (NaCl), og hvorfor?",
+    quiz: [Q("Hva kalles et atom som har mistet eller fått elektroner?", ["Molekyl", "Ion", "Isotop"], 1, "Ionene er ladde atomer."), Q("Hvorfor leder metaller strøm så godt?", ["Elektronene kan bevege seg fritt", "De har ingen elektroner", "De er tunge"], 0, "Elektronskyen frakter strømmen."), Q("Hvilket stoff har IKKE ionebinding?", ["NaCl", "MgO", "H₂O"], 2, "Vann er ikke-metaller som deler elektroner."), Q("Hva er et molekyl?", ["Et ion med ladning", "Atomer som henger sammen ved å dele elektroner", "En liten kjerne"], 1, "For eksempel H₂O og CO₂."), Q("Hvorfor kan metaller hamres uten å knuses?", ["Metallbindingen holder atomene sammen selv om de forskyves", "De har ingen bindinger", "De er bare luft"], 0, "Elektronskyen holder sammen uansett."), Q("Hva trekker Na⁺ og Cl⁻ mot hverandre?", ["Pluss og minus tiltrekker hverandre", "De deler elektroner", "Tyngdekraften"], 0, "Motsatte ladninger tiltrekker.")] },
+  { id: "faser", g: "c", name: "Faser og koking", vis: "faser", cap: "Samme stoff, ulik fase. Det er en fysisk endring.", game: "faser", short: "Vann er fast, flytende eller gass. Det smelter ved 0 °C og koker ved 100 °C. Det er fortsatt H₂O.", chips: ["Smelting", "Fordamping", "Kondensering", "Frysing"], think: "Temperaturen står stille mens vannet koker. Hvor blir varmen av?",
+    quiz: [Q("En kald brusflaske får vanndråper utenpå. Hva har skjedd?", ["Vanndamp fra lufta har kondensert", "Brusen har lekket", "Glasset har smeltet"], 0, "Gass blir til væske når den møter noe kaldt."), Q("Hva skjer med partiklene når du varmer opp vann?", ["De beveger seg raskere", "De blir borte", "De blir til andre atomer"], 0, "Mer varme gir mer bevegelse."), Q("I hvilken fase sitter partiklene fast og vibrerer?", ["Gass", "Fast stoff", "Flytende"], 1, "Derfor beholder fast stoff formen sin."), Q("Er smelting av is en kjemisk reaksjon?", ["Ja", "Nei, det er en fysisk endring", "Bare hvis den smelter fort"], 1, "Det er fortsatt H₂O."), Q("Hva kalles det når vann går fra væske til gass?", ["Fordamping", "Frysing", "Smelting"], 0, "Væske blir til gass."), Q("Hva skjer med temperaturen mens isen smelter?", ["Den står stille på 0 °C", "Den stiger raskt", "Den synker"], 0, "Varmen brukes til å løsne partiklene.")] },
+  { id: "reaksjon", g: "c", name: "Kjemiske reaksjoner", vis: "reaksjon", cap: "Atomene bytter partner. Det blir nye stoffer.", game: "reaksjon", short: "I en reaksjon blir det nye stoffer. Se etter endret farge, gass, lukt, varme eller kulde og lys.", chips: ["Nytt stoff", "Gass/bobler", "Farge", "Lukt", "Varme/kulde", "Lys"], think: "Det kommer bobler når vann koker. Er det en kjemisk reaksjon?",
+    quiz: [Q("En jernspiker blir rusten. Hva har skjedd?", ["Jern har reagert med oksygen og laget nytt stoff", "Jernet har smeltet", "Jernet har blitt til gass"], 0, "Rust er et nytt stoff."), Q("Hva skjer med atomene i en kjemisk reaksjon?", ["De forsvinner", "De bytter partner", "De blir til nye grunnstoffer"], 1, "Atomene er de samme, men de henger sammen på nye måter."), Q("Du rører sukker ut i te, og sukkeret forsvinner. Hvorfor er ikke det en reaksjon?", ["Sukkeret er der fortsatt, bare løst opp", "Fordi det går for fort", "Fordi teen er varm"], 0, "Du kan smake sukkeret. Det er ikke laget et nytt stoff."), Q("Hva er IKKE et tegn på kjemisk reaksjon?", ["Det kommer ny lukt", "Det dannes gass", "Stoffet skifter bare form"], 2, "Ny form er ikke nytt stoff."), Q("Hva er et nytt stoff?", ["Et stoff med andre egenskaper enn de du startet med", "Samme stoff i en annen fase", "Det samme stoffet i mindre biter"], 0, "Det er kjernen i en kjemisk reaksjon."), Q("Du tenner bål. Hva viser at det er en reaksjon?", ["Lys og varme, og aske blir igjen", "Veden blir lettere å bære", "Veden får en ny fasong"], 0, "Nye stoffer blir laget.")] },
+  { id: "masse", g: "c", name: "Massebevaring", vis: "masse", cap: "Samme antall atomer på begge sider", game: "masse", short: "Ingen atomer blir borte eller laget. Derfor må en reaksjonslikning balanseres.", chips: ["Balansere", "Store tall foran", "Lukket pose", "Masse før = etter"], think: "Stålull veier mer etter at den har brent. Hvor kommer massen fra?",
+    quiz: [Q("12 g karbon reagerer med 32 g oksygen og lager karbondioksid. Hvor mye veier det?", ["20 g", "44 g", "384 g"], 1, "12 + 32 = 44 g."), Q("Hva viser tallet foran i 3 H₂?", ["Tre H₂-molekyler", "Tre atomer i hvert molekyl", "Tre ganger så tungt"], 0, "Tallet foran gjelder hele formelen."), Q("2 H₂ + O₂ → 2 H₂O. Hvor mange H-atomer er det på hver side?", ["2", "4", "6"], 1, "2 × 2 = 4 på begge sider."), Q("Stålull veier mer etter at den har brent. Hvorfor?", ["Den har tatt opp oksygen fra lufta", "Atomer har blitt skapt", "Varmen veier noe"], 0, "Jern + oksygen gir jernoksid, så oksygenets masse kommer med."), Q("Hva skjer med antall atomer i en lukket reaksjon?", ["De forblir like mange", "De blir færre", "De blir flere"], 0, "Ingen atomer forsvinner eller lages."), Q("Hva må du ikke endre når du balanserer en likning?", ["De små tallene i formlene", "Tallene foran formlene", "Ingenting"], 0, "Å endre små tall endrer stoffet.")] }
+];
+function topic(id) { return TOPICS.filter(function (t) { return t.id === id; })[0]; }
+function modesOf(t) { var m = ["se"]; if (t.comic) m.push("les"); m.push("spill", "test"); return m; }
+
+/* ---------- Tilstand ---------- */
+var KEY = "kjemi-lab-v1", seen = {};
+try { seen = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { seen = {}; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(seen)); } catch (e) {} }
+var cur = TOPICS[0], curMode = "se", cleanup = null;
+function markDone(m) { seen[cur.id] = seen[cur.id] || {}; if (!seen[cur.id][m]) { seen[cur.id][m] = 1; save(); score(); paintMap(); var t = $("tab-" + m); if (t) t.classList.add("done"); } }
+function xp(key) { try { window.awardTask && window.awardTask("lab3c_" + key + "_" + cur.id, 10); } catch (e) {} }
+window.lab3cReset = function () { seen = {}; try { localStorage.removeItem(KEY); } catch (e) {} score(); paintMap(); setMode(curMode, false); };
+function score() {
+  var tn = 0, an = 0; TOPICS.forEach(function (t) { var n = Object.keys(seen[t.id] || {}).length; if (n) tn++; an += n; });
+  $("s1").textContent = tn + " av 7 temaer"; $("s2").textContent = an + (an === 1 ? " aktivitet" : " aktiviteter");
+}
+function doneAll(t) { return modesOf(t).every(function (m) { return seen[t.id] && seen[t.id][m]; }); }
+
+/* ---------- Kartet ---------- */
+var LAY = { atomer: [95, 205, 150], periode: [300, 205, 200], oktett: [690, 205, 190], bindinger: [890, 205, 170], faser: [190, 500, 210], reaksjon: [500, 500, 240], masse: [810, 500, 200] };
+var HUB = { a: [190, 95, 290], b: [810, 95, 330], c: [500, 375, 330] };
+function glyph(cx, cy) { return '<g transform="translate(' + cx + ',' + cy + ')" fill="none" stroke="#fff" stroke-width="2.6"><ellipse rx="16" ry="6.5"/><ellipse rx="16" ry="6.5" transform="rotate(60)"/><ellipse rx="16" ry="6.5" transform="rotate(120)"/><circle r="3" fill="#fff" stroke="none"/></g>'; }
+function drawMap() {
+  var s = '<defs><filter id="glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="cg"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#c9b2ff" stop-opacity=".85"/></radialGradient></defs>';
+  var seed = 7, i; for (i = 0; i < 28; i++) { seed = (seed * 9301 + 49297) % 233280; var x = seed / 233280 * 1000; seed = (seed * 9301 + 49297) % 233280; var y = seed / 233280 * 580; s += '<circle cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="' + (i % 5 === 0 ? 1.6 : 0.9) + '" fill="#fff" opacity="' + (i % 3 ? .2 : .4) + '"/>'; }
+  var cu = function (d, c) { return '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="2.5" stroke-linecap="round" opacity=".75"/>'; };
+  s += cu("M500,215 C430,215 400,95 335,95", COL.a) + cu("M500,215 C570,215 600,95 645,95", COL.b) + cu("M500,215 L500,345", COL.c);
+  TOPICS.forEach(function (t) { var l = LAY[t.id], h = HUB[t.g]; var y1 = h[1] + 30, y2 = l[1] - 25; s += cu("M" + h[0] + "," + y1 + " C" + h[0] + "," + ((y1 + y2) / 2) + " " + l[0] + "," + ((y1 + y2) / 2) + " " + l[0] + "," + y2, COL[t.g]); });
+  s += '<g class="node" tabindex="-1"><circle cx="500" cy="215" r="54" fill="url(#cg)"/>' + glyph(500, 196) + '<text x="500" y="241" text-anchor="middle" font-size="19" style="fill:#2a1458;font-weight:900">Kjemi</text></g>';
+  ["a", "b", "c"].forEach(function (g) { var h = HUB[g]; s += '<g class="node"><g class="f"><rect class="body" x="' + (h[0] - h[2] / 2) + '" y="' + (h[1] - 30) + '" width="' + h[2] + '" height="60" rx="30" fill="' + COL[g] + '"/><text x="' + h[0] + '" y="' + (h[1] + 6) + '" text-anchor="middle" font-size="17" style="fill:#14082e">' + GROUPS[g] + '</text></g></g>'; });
+  TOPICS.forEach(function (t) { var l = LAY[t.id], c = COL[t.g];
+    s += '<g class="node" id="n-' + t.id + '" role="button" tabindex="0" aria-label="' + t.name + '" aria-pressed="false" data-id="' + t.id + '"><g class="f"><rect class="body" x="' + (l[0] - l[2] / 2) + '" y="' + (l[1] - 25) + '" width="' + l[2] + '" height="50" rx="25" fill="#1a0f3a" stroke="' + c + '" stroke-width="3"/><text x="' + l[0] + '" y="' + (l[1] + 5.5) + '" text-anchor="middle" font-size="16">' + t.name + '</text><g class="badge" id="b-' + t.id + '" opacity="0"><circle cx="' + (l[0] + l[2] / 2 - 6) + '" cy="' + (l[1] - 22) + '" r="11" fill="#2ee59d"/><text x="' + (l[0] + l[2] / 2 - 6) + '" y="' + (l[1] - 17) + '" text-anchor="middle" font-size="13" style="fill:#07301f">✓</text></g></g></g>'; });
+  $("map").innerHTML = s;
+  Array.prototype.forEach.call($("map").querySelectorAll("[data-id]"), function (n) { n.addEventListener("click", function () { select(n.dataset.id, true); }); n.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(n.dataset.id, true); } }); });
+  var m = ""; ["a", "b", "c"].forEach(function (g) { m += '<div class="mgroup" style="--col:' + COL[g] + '"><div class="mhub" style="background:' + COL[g] + ';color:#14082e">' + GROUPS[g] + '</div><div class="mleaves">'; TOPICS.filter(function (t) { return t.g === g; }).forEach(function (t) { m += '<button type="button" class="mleaf" id="m-' + t.id + '" data-id="' + t.id + '" aria-pressed="false">' + t.name + '<span class="ck" id="mk-' + t.id + '"></span></button>'; }); m += '</div></div>'; });
+  $("mlist").innerHTML = m;
+  Array.prototype.forEach.call($("mlist").querySelectorAll("[data-id]"), function (b) { b.addEventListener("click", function () { select(b.dataset.id, true); }); });
+}
+function paintMap() {
+  TOPICS.forEach(function (t) { var on = t.id === cur.id, n = Object.keys(seen[t.id] || {}).length;
+    var node = $("n-" + t.id); node.setAttribute("aria-pressed", String(on)); var r = node.querySelector("rect"); r.setAttribute("fill", on ? COL[t.g] : "#1a0f3a"); node.querySelector("text").style.fill = on ? "#14082e" : "#fff";
+    $("b-" + t.id).setAttribute("opacity", n ? 1 : 0); $("b-" + t.id).querySelector("circle").setAttribute("fill", doneAll(t) ? "#ffd23f" : "#2ee59d");
+    var mb = $("m-" + t.id); mb.setAttribute("aria-pressed", String(on)); $("mk-" + t.id).textContent = n ? (doneAll(t) ? "★" : "✓") : ""; });
+}
+
+/* ---------- Stasjon ---------- */
+function select(id, user) {
+  cur = topic(id); var st = $("st"), col = COL[cur.g], soft = { a: "var(--a-soft)", b: "var(--b-soft)", c: "var(--c-soft)" }[cur.g], v = { a: "var(--a)", b: "var(--b)", c: "var(--c)" }[cur.g];
+  st.style.setProperty("--col", v); st.style.setProperty("--soft-col", soft);
+  $("st-tag").textContent = GROUPS[cur.g]; $("st-title").textContent = cur.name;
+  setMode("se", user); paintMap();
+  if (user && window.matchMedia("(max-width: 860px)").matches) { st.scrollIntoView({ behavior: "smooth", block: "start" }); st.focus({ preventScroll: true }); }
+}
+function drawTabs() {
+  var ms = modesOf(cur);
+  $("tabs").innerHTML = ms.map(function (m) { return '<button type="button" role="tab" class="tab' + (seen[cur.id] && seen[cur.id][m] ? " done" : "") + '" id="tab-' + m + '" data-m="' + m + '" aria-selected="' + (m === curMode) + '" tabindex="' + (m === curMode ? 0 : -1) + '">' + ICON[m] + MODE_LABEL[m] + '<span class="dot" aria-hidden="true"></span></button>'; }).join("");
+  Array.prototype.forEach.call($("tabs").querySelectorAll(".tab"), function (b, i) {
+    b.addEventListener("click", function () { setMode(b.dataset.m, true); });
+    b.addEventListener("keydown", function (e) { var k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!k) return; e.preventDefault(); var n = (i + k + ms.length) % ms.length; setMode(ms[n], true); $("tab-" + ms[n]).focus(); });
+  });
+}
+function setMode(m, user) {
+  if (cleanup) { cleanup(); cleanup = null; }
+  curMode = m; var st = $("stage"); st.setAttribute("aria-labelledby", "tab-" + m);
+  if (user && (m === "se" || m === "les")) { seen[cur.id] = seen[cur.id] || {}; seen[cur.id][m] = 1; save(); score(); paintMap(); }
+  drawTabs(); st.innerHTML = ""; var r = MODE[m](st); if (typeof r === "function") cleanup = r;
+}
+
+var MODE = {
+  se: function (el) {
+    el.innerHTML = '<div class="two"><div class="vis">' + VIS[cur.vis]() + '<p class="cap">' + esc(cur.cap) + '</p></div><div><p class="lead">' + esc(cur.short) + '</p><ul class="chips">' + cur.chips.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + '</ul><div class="think"><span class="kicker">Tenk selv</span><p>' + esc(cur.think) + '</p></div></div></div>';
+  },
+  les: function (el) {
+    var pages = COMIC[cur.comic], title = cur.comic === "jakten" ? "Jakten på åtte elektroner" : "Salt, vann og sultne atomer";
+    el.innerHTML = '<div class="comic"><div class="row" style="justify-content:space-between"><h3 style="font-weight:900">Tegneserie: ' + title + '</h3><span class="pill" id="cp">1 / ' + pages.length + '</span></div><div class="strip" id="strip" tabindex="0" aria-label="Tegneserie, sveip eller bruk piltastene">' + pages.map(function (p, i) { return '<img src="' + p + '" alt="Side ' + (i + 1) + ' av tegneserien ' + title + '">'; }).join("") + '</div><div class="row"><button class="btn soft" type="button" id="cprev">← Forrige</button><button class="btn" type="button" id="cnext">Neste →</button><a class="btn soft" target="_blank" rel="noopener" href="' + PDF + (cur.comic === "jakten" ? "Jakten_paa_atte_elektroner.pdf" : "Salt_vann_og_sultne_atomer.pdf") + '">Åpne som PDF</a></div></div>';
+    var strip = $("strip"), n = pages.length;
+    function idx() { return Math.round(strip.scrollLeft / strip.clientWidth); }
+    function go(i) { i = Math.max(0, Math.min(n - 1, i)); strip.scrollTo({ left: i * strip.clientWidth, behavior: "smooth" }); }
+    strip.addEventListener("scroll", function () { $("cp").textContent = (idx() + 1) + " / " + n; });
+    $("cprev").onclick = function () { go(idx() - 1); }; $("cnext").onclick = function () { go(idx() + 1); };
+    strip.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { e.preventDefault(); go(idx() + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(idx() - 1); } });
+  },
+  spill: function (el) { return GAME[cur.game](el); },
+  test: function (el) {
+    var h = (seen.__q = seen.__q || {}), used = h[cur.id] || [], pool = [], k;
+    cur.quiz.forEach(function (x, i) { if (used.indexOf(i) < 0) pool.push(i); });
+    var pick = shuffle(pool).slice(0, 3);
+    if (pick.length < 3) { var rest = shuffle(used.filter(function (i) { return pick.indexOf(i) < 0; })); pick = pick.concat(rest.slice(0, 3 - pick.length)); }
+    h[cur.id] = (pool.length >= 3 ? used : []).concat(pick); save();
+    return deck(el, pick.map(function (i) { var x = cur.quiz[i]; return { t: x.q, opts: x.opts, a: x.a, why: x.why }; }), { shuffleOpts: true, title: "Test deg selv", award: "test", once: true });
+  }
+};
+
+/* ---------- Kortspill (brukes i spill og test) ---------- */
+function deck(el, cards, o) {
+  var order = shuffle(cards), i = 0, pts = 0, answered = false;
+  function show() {
+    if (i >= order.length) { var f = pts / order.length, stars = f >= .99 ? 3 : f >= .6 ? 2 : f > 0 ? 1 : 0;
+      el.innerHTML = '<div class="card" style="text-align:center"><div class="stars" aria-label="' + stars + ' av 3 stjerner">' + "★".repeat(stars) + '<span style="opacity:.25">' + "★".repeat(3 - stars) + '</span></div><p class="q">' + pts + ' av ' + order.length + ' riktige</p><p class="note">' + (stars === 3 ? "Perfekt! Du kan dette." : "Prøv igjen og slå rekorden din.") + '</p><div class="row" style="justify-content:center"><button class="btn" type="button" id="again">' + (o.once ? "Nye spørsmål" : "Spill på nytt") + '</button></div></div>';
+      markDone(curMode); if (o.award && pts === order.length) xp(o.award);
+      $("again").onclick = function () { if (o.once) { setMode(curMode, false); return; } order = shuffle(cards); i = 0; pts = 0; show(); }; return; }
+    var c = order[i], idxs = c.opts.map(function (_, k) { return k; }); if (o.shuffleOpts) idxs = shuffle(idxs); answered = false;
+    el.innerHTML = '<div class="card"><div class="row" style="justify-content:space-between"><span class="kicker">' + (o.title || "") + ' · ' + (i + 1) + ' av ' + order.length + '</span><span class="pill">' + pts + ' poeng</span></div><div class="bar" aria-hidden="true"><i style="width:' + (i / order.length * 100) + '%"></i></div><p class="q">' + c.t + '</p><div class="opts' + (o.shuffleOpts ? "" : " fixed") + '">' + idxs.map(function (k) { return '<button type="button" class="opt" data-k="' + k + '">' + c.opts[k] + '</button>'; }).join("") + '</div><div id="fb"></div></div>';
+    Array.prototype.forEach.call(el.querySelectorAll(".opt"), function (b) {
+      b.onclick = function () { if (answered) return; answered = true; var k = +b.dataset.k, ok = k === c.a; if (ok) pts++; b.classList.add(ok ? "ok" : "no");
+        Array.prototype.forEach.call(el.querySelectorAll(".opt"), function (x) { if (+x.dataset.k === c.a) x.classList.add("ok"); x.disabled = true; });
+        $("fb").innerHTML = '<div class="msg ' + (ok ? "ok" : "no") + '">' + (ok ? "Riktig! " : "Ikke helt. ") + c.why + '</div><div class="row" style="margin-top:.7rem"><button class="btn" type="button" id="nx">' + (i + 1 >= order.length ? "Se resultat" : "Neste →") + '</button></div>'; $("nx").onclick = function () { i++; show(); }; $("nx").focus(); };
+    });
+  }
+  show(); return null;
+}
+
+/* ---------- Minispill ---------- */
+var EL = [["H", "Hydrogen", 1, 1], ["He", "Helium", 4, 1], ["Li", "Litium", 7, 2], ["Be", "Beryllium", 9, 2], ["B", "Bor", 11, 2], ["C", "Karbon", 12, 2], ["N", "Nitrogen", 14, 2], ["O", "Oksygen", 16, 2], ["F", "Fluor", 19, 2], ["Ne", "Neon", 20, 2], ["Na", "Natrium", 23, 3], ["Mg", "Magnesium", 24, 3], ["Al", "Aluminium", 27, 3], ["Si", "Silisium", 28, 3], ["P", "Fosfor", 31, 3], ["S", "Svovel", 32, 3], ["Cl", "Klor", 35, 3], ["Ar", "Argon", 40, 3]];
+function shells(z) { var a = [Math.min(2, z)], r = z - 2; if (r > 0) a.push(Math.min(8, r)); if (r > 8) a.push(r - 8); return a; }
+var GAME = {};
+
+GAME.atom = function (el) {
+  var N = [["He", "Helium", 2, 4], ["Li", "Litium", 3, 7], ["C", "Karbon", 6, 12], ["N", "Nitrogen", 7, 14], ["O", "Oksygen", 8, 16], ["F", "Fluor", 9, 19], ["Ne", "Neon", 10, 20], ["Na", "Natrium", 11, 23], ["Mg", "Magnesium", 12, 24], ["Al", "Aluminium", 13, 27], ["Si", "Silisium", 14, 28], ["S", "Svovel", 16, 32], ["Cl", "Klor", 17, 35]];
+  var rounds = shuffle(N).slice(0, 5), i = 0, pts = 0, tries = 0, v = { p: 1, n: 0, e: 1 };
+  function nucleus() { var c = rounds[i], s = shells(v.e), d = '<style>@keyframes spin{to{transform:rotate(360deg)}}</style>'; for (var k = 0; k < s.length; k++) d += ring(120, 100, 40 + k * 22) + spin(120, 100, 7 + k * 5, dots(120, 100, 40 + k * 22, s[k], 5, k === s.length - 1 ? "var(--a)" : "var(--c)"));
+    d += '<circle cx="120" cy="100" r="26" fill="var(--b)"/>' + txt(120, 98, v.p + " p", 12, 900, "#fff") + txt(120, 112, v.n + " n", 12, 900, "#fff"); return svg("0 0 240 200", d, "Atom med " + v.p + " protoner, " + v.n + " nøytroner og " + v.e + " elektroner"); }
+  function step(key, label) { return '<div class="stat"><span class="note">' + label + '</span><div class="sp" style="margin-top:.2rem"><button type="button" data-k="' + key + '" data-d="-1" aria-label="Færre ' + label.toLowerCase() + '">−</button><b>' + v[key] + '</b><button type="button" data-k="' + key + '" data-d="1" aria-label="Flere ' + label.toLowerCase() + '">+</button></div></div>'; }
+  function draw() {
+    if (i >= rounds.length) { el.innerHTML = '<div class="card" style="text-align:center"><p class="q">' + pts + ' av ' + rounds.length + ' rett på første forsøk</p><div class="row" style="justify-content:center"><button class="btn" id="ar" type="button">Spill på nytt</button></div></div>'; markDone("spill"); if (pts === rounds.length) xp("spill"); $("ar").onclick = function () { rounds = shuffle(N).slice(0, 5); i = 0; pts = 0; v = { p: 1, n: 0, e: 1 }; draw(); }; return; }
+    var c = rounds[i];
+    el.innerHTML = '<div class="two"><div class="vis" id="av">' + nucleus() + '<p class="cap">Tegningen viser det du har stilt inn</p></div><div class="card"><p class="kicker">Tell partiklene · ' + (i + 1) + ' av ' + rounds.length + '</p><p class="q">' + c[1] + ' (' + c[0] + '): atomnummer ' + c[2] + ', atommasse ' + c[3] + '</p><div class="stats">' + step("p", "Protoner") + step("n", "Nøytroner") + step("e", "Elektroner") + '</div><div class="row"><button class="btn" id="ach" type="button">Sjekk</button></div><div id="afb" aria-live="polite"></div></div></div>';
+    Array.prototype.forEach.call(el.querySelectorAll(".sp button"), function (b) { b.onclick = function () { var k = b.dataset.k; v[k] = Math.max(0, Math.min(30, v[k] + +b.dataset.d)); draw(); var again = el.querySelector('.sp button[data-k="' + k + '"][data-d="' + b.dataset.d + '"]'); if (again) again.focus(); }; });
+    $("ach").onclick = function () { var okp = v.p === c[2], oke = v.e === c[2], okn = v.n === c[3] - c[2];
+      if (okp && oke && okn) { if (!tries) pts++; $("afb").innerHTML = '<div class="msg ok">Riktig! ' + c[2] + ' protoner, ' + (c[3] - c[2]) + ' nøytroner og ' + c[2] + ' elektroner.</div><div class="row" style="margin-top:.7rem"><button class="btn" id="anx" type="button">' + (i + 1 >= rounds.length ? "Se resultat" : "Neste atom →") + '</button></div>'; $("anx").onclick = function () { i++; tries = 0; v = { p: 1, n: 0, e: 1 }; draw(); }; $("anx").focus(); }
+      else { tries++; $("afb").innerHTML = '<div class="msg no">' + (!okp ? "Protoner: se på atomnummeret." : !oke ? "Et nøytralt atom har like mange elektroner som protoner." : "Nøytroner = atommasse − atomnummer.") + '</div>'; } };
+  }
+  draw(); return null;
+};
+
+GAME.periode = function (el) {
+  var rows = [["H", "", "", "", "", "", "", "He"], ["Li", "Be", "B", "C", "N", "O", "F", "Ne"], ["Na", "Mg", "Al", "Si", "P", "S", "Cl", "Ar"]];
+  var clues = shuffle([["Jeg har 2 skall og 6 elektroner ytterst.", "O"], ["Jeg er en edelgass i rad 2.", "Ne"], ["Jeg har atomnummer 17.", "Cl"], ["Jeg har 3 skall og 1 elektron ytterst.", "Na"], ["Jeg står i rad 3 og har 2 elektroner ytterst.", "Mg"], ["Jeg har 6 protoner. Alt liv trenger meg.", "C"], ["Jeg er den lette edelgassen i rad 1 med 2 elektroner.", "He"]]);
+  var i = 0, pts = 0, tries = 0;
+  var grid = rows.map(function (r) { return r.map(function (s) { return s ? '<button type="button" class="tile" data-s="' + s + '">' + s + '</button>' : '<span class="tile empty"></span>'; }).join(""); }).join("");
+  el.innerHTML = '<div class="card"><div class="row" style="justify-content:space-between"><span class="kicker">Gåtejakt · rad = skall, kolonne = ytterst</span><span class="pill" id="pp">0 poeng</span></div><p class="q" id="pq"></p><div class="tiles" id="pt">' + grid + '</div><div id="pfb" aria-live="polite"></div></div>';
+  function next() { if (i >= clues.length) { markDone("spill"); if (pts === clues.length) xp("spill"); $("pq").textContent = "Ferdig! " + pts + " av " + clues.length + " rett på første forsøk."; $("pfb").innerHTML = '<div class="row"><button class="btn" id="pa" type="button">Spill på nytt</button></div>'; $("pa").onclick = function () { clues = shuffle(clues); i = 0; pts = 0; Array.prototype.forEach.call(el.querySelectorAll(".tile"), function (t) { t.classList.remove("ok"); }); $("pp").textContent = "0 poeng"; next(); }; return; } tries = 0; $("pq").textContent = clues[i][0]; $("pfb").innerHTML = ""; }
+  Array.prototype.forEach.call(el.querySelectorAll("button.tile"), function (b) { b.onclick = function () { if (i >= clues.length || b.classList.contains("ok")) return; if (b.dataset.s === clues[i][1]) { b.classList.add("ok"); if (!tries) pts++; $("pp").textContent = pts + " poeng"; i++; setTimeout(next, 450); } else { tries++; b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); $("pfb").innerHTML = '<div class="msg no">' + (tries > 1 ? "Tips: telle skall = rad, elektroner ytterst = kolonne." : "Prøv igjen.") + '</div>'; } }; });
+  next(); return null;
+};
+
+GAME.oktett = function (el) {
+  var HAPPY = [], SAD = [], z;
+  for (z = 1; z <= 18; z++) { var sh = shells(z), o = sh[sh.length - 1]; ((sh.length === 1 ? o === 2 : o === 8) ? HAPPY : SAD).push(z); }
+  var round = 0, pts = 0, tries = 0, set = [], sel = {}, ROUNDS = 3;
+  function mk() { var nh = 2 + Math.floor(Math.random() * 2); set = shuffle(shuffle(HAPPY).slice(0, nh).concat(shuffle(SAD).slice(0, 6 - nh))); sel = {}; tries = 0; }
+  function card(zz) { var s = shells(zz), d = ""; for (var k = 0; k < s.length; k++) { d += ring(50, 50, 16 + k * 13) + dots(50, 50, 16 + k * 13, s[k], 3.3, k === s.length - 1 ? "var(--a)" : "var(--c)"); } return svg("0 0 100 100", d + '<circle cx="50" cy="50" r="9" fill="var(--b)"/>' + txt(50, 54, "+" + zz, 9, 900, "#fff"), "Atom med " + zz + " elektroner"); }
+  function draw() {
+    if (round >= ROUNDS) { el.innerHTML = '<div class="card" style="text-align:center"><p class="q">' + pts + ' av ' + ROUNDS + ' runder rett på første forsøk</p><div class="row" style="justify-content:center"><button class="btn" id="or" type="button">Spill på nytt</button></div></div>'; markDone("spill"); if (pts === ROUNDS) xp("spill"); $("or").onclick = function () { round = 0; pts = 0; mk(); draw(); }; return; }
+    el.innerHTML = '<div class="card"><span class="kicker">Hvilke atomer er fornøyde? · runde ' + (round + 1) + ' av ' + ROUNDS + '</span><p class="q">Trykk på alle atomene som har fullt ytterskall.</p><div class="tiles" style="grid-template-columns:repeat(3,1fr);gap:10px" id="og">' + set.map(function (zz) { var n = EL[zz - 1]; return '<button type="button" class="tile" style="aspect-ratio:auto;padding:.4rem;display:grid;gap:.1rem;justify-items:center" data-z="' + zz + '" aria-pressed="' + !!sel[zz] + '" aria-label="' + n[1] + ' (' + n[0] + ')">' + card(zz) + '<span>' + n[0] + '</span></button>'; }).join("") + '</div><div class="row"><button class="btn" id="ock" type="button">Sjekk</button></div><div id="ofb" aria-live="polite"></div></div>';
+    Array.prototype.forEach.call(el.querySelectorAll("#og .tile"), function (b) { if (sel[b.dataset.z]) { b.style.borderColor = "var(--a)"; b.style.background = "var(--a-soft)"; } b.onclick = function () { sel[b.dataset.z] = !sel[b.dataset.z]; draw(); var again = el.querySelector('#og .tile[data-z="' + b.dataset.z + '"]'); if (again) again.focus(); }; });
+    $("ock").onclick = function () { var wrong = set.filter(function (zz) { return !!sel[zz] !== (HAPPY.indexOf(zz) >= 0); });
+      if (!wrong.length) { if (!tries) pts++; $("ofb").innerHTML = '<div class="msg ok">Riktig! Fullt ytterskall er 8 elektroner (2 for H og He).</div><div class="row" style="margin-top:.7rem"><button class="btn" id="onx" type="button">' + (round + 1 >= ROUNDS ? "Se resultat" : "Neste runde →") + '</button></div>'; $("onx").onclick = function () { round++; mk(); draw(); }; $("onx").focus(); }
+      else { tries++; $("ofb").innerHTML = '<div class="msg no">' + wrong.length + (wrong.length === 1 ? " atom er feil." : " atomer er feil.") + ' Tell elektronene i det ytterste skallet. Det skal være 8, eller 2 hvis atomet bare har ett skall.</div>'; } };
+  }
+  mk(); draw(); return null;
+};
+
+GAME.binding = function (el) {
+  var T = ["Elektronparbinding", "Ionebinding", "Metallbinding"], M = [["Vann, H₂O", 0, "To ikke-metaller deler elektroner."], ["Koksalt, NaCl", 1, "Metall (Na) + ikke-metall (Cl): gi og ta."], ["Kobber, Cu", 2, "Et metall. Elektronene beveger seg fritt."], ["Oksygengass, O₂", 0, "To ikke-metaller deler elektroner."], ["Kaliumklorid, KCl", 1, "Metall (K) + ikke-metall (Cl): ionebinding."], ["Jern, Fe", 2, "Et metall, altså metallbinding."], ["Karbondioksid, CO₂", 0, "Bare ikke-metaller. De deler elektroner."], ["Magnesiumoksid, MgO", 1, "Metall + ikke-metall: gi og ta."]];
+  return deck(el, M.map(function (m) { return { t: "Hvilken binding har <b>" + m[0] + "</b>?", opts: T, a: m[1], why: m[2] }; }), { title: "Sorter stoffene", award: "spill" });
+};
+GAME.reaksjon = function (el) {
+  var O = ["Gass (bobler)", "Fargeendring", "Ny lukt", "Lys eller varme", "Nytt fast stoff"];
+  var S = [["En brustablett freser i et glass vann.", 0, "Det dannes gass, og den ser vi som bobler."], ["En banan blir brun og mørk.", 1, "Fargen endrer seg fordi det dannes nye stoffer."], ["Melk står for lenge og blir sur.", 2, "Du kjenner ny lukt. Det er nye stoffer."], ["En nyttårsrakett lyser opp himmelen.", 3, "Lys og varme kommer når stoffene reagerer."], ["En varmepose blir varm når du åpner den.", 3, "Reaksjonen avgir varme."], ["Du blåser ut i kalkvann, og vannet blir melkehvitt.", 4, "Det dannes et nytt fast stoff som svever i vannet."]];
+  return deck(el, S.map(function (s) { return { t: s[0] + " Hva er det tydeligste kjennetegnet på reaksjon?", opts: O, a: s[1], why: s[2] }; }), { title: "Finn kjennetegnet", award: "spill" });
+};
+
+GAME.faser = function (el) {
+  var froze = false, boiled = false, N = 30, W = 400, H = 280, T = 20, ps = [], raf = 0, reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches, k, c, r;
+  for (k = 0; k < N; k++) { c = k % 6; r = Math.floor(k / 6); ps.push({ hx: 100 + c * 40, hy: 150 + r * 34, x: 100 + c * 40, y: 150 + r * 34, vx: Math.random() * 2 - 1, vy: Math.random() * 2 - 1 }); }
+  el.innerHTML = '<div class="two"><canvas id="cv" width="' + W + '" height="' + H + '" aria-label="Partikler som endrer fase"></canvas><div class="card"><p class="kicker">Varm opp vannet</p><label for="ts" class="note">Temperatur</label><input id="ts" type="range" min="-20" max="120" value="20"><div class="stats"><div class="stat"><span class="note">Temperatur</span><b id="tv">20 °C</b></div><div class="stat"><span class="note">Fase</span><b id="tf">Flytende</b></div></div><div class="msg info" id="tm" aria-live="polite"></div></div></div>';
+  var cv = $("cv"), g = cv.getContext("2d"), css = getComputedStyle(host);
+  function phase() { return T < -0.5 ? "fast" : T > 100.5 ? "gass" : "vaeske"; }
+  function label() { if (T < -0.5) froze = true; if (T > 100.5) boiled = true; if (froze && boiled) { markDone("spill"); xp("spill"); } var p = phase(); $("tv").textContent = T + " °C"; $("tf").textContent = p === "fast" ? "Fast (is)" : p === "vaeske" ? "Flytende" : "Gass";
+    $("tm").textContent = Math.abs(T) <= 1 ? "Rundt 0 °C: is smelter. Temperaturen står stille mens varmen løsner partiklene." : Math.abs(T - 100) <= 1 ? "Rundt 100 °C: vannet koker. Varmen brukes til å rive partiklene løs." : p === "fast" ? "Partiklene sitter fast på plass og vibrerer." : p === "vaeske" ? "Partiklene glir forbi hverandre, men holder seg samlet." : "Partiklene flyr fritt og fyller hele rommet."; }
+  function frame() { var p = phase(), sp = p === "gass" ? 2.6 : p === "vaeske" ? 0.7 + Math.max(0, T) / 100 * 0.9 : 0, top = p === "gass" ? 12 : 120;
+    g.clearRect(0, 0, W, H); g.fillStyle = css.getPropertyValue("--surface").trim() || "#fff"; g.fillRect(0, 0, W, H);
+    if (p === "vaeske") { g.fillStyle = "rgba(60,200,255,.16)"; g.fillRect(0, 110, W, H - 110); }
+    if (p === "fast") { g.fillStyle = "rgba(167,123,255,.12)"; g.fillRect(70, 130, 270, 160); }
+    ps.forEach(function (q) { if (p === "fast") { q.x += (q.hx - q.x) * .12 + (Math.random() - .5) * 1.4; q.y += (q.hy - q.y) * .12 + (Math.random() - .5) * 1.4; }
+      else { var m = Math.hypot(q.vx, q.vy) || 1; q.vx += (Math.random() - .5) * .5; q.vy += (Math.random() - .5) * .5; m = Math.hypot(q.vx, q.vy) || 1; q.vx = q.vx / m * sp; q.vy = q.vy / m * sp; q.x += q.vx; q.y += q.vy; if (p === "vaeske") q.vy += .03;
+        if (q.x < 10) { q.x = 10; q.vx = Math.abs(q.vx); } if (q.x > W - 10) { q.x = W - 10; q.vx = -Math.abs(q.vx); } if (q.y < top) { q.y = top; q.vy = Math.abs(q.vy); } if (q.y > H - 10) { q.y = H - 10; q.vy = -Math.abs(q.vy); } }
+      g.beginPath(); g.arc(q.x, q.y, 8, 0, 6.2832); g.fillStyle = p === "gass" ? "#ff4fa8" : p === "fast" ? "#7a5cff" : "#1fa8e0"; g.fill(); });
+    if (!reduce) raf = requestAnimationFrame(frame); }
+  $("ts").oninput = function () { T = +this.value; label(); if (reduce) frame(); };
+  label(); frame(); return function () { cancelAnimationFrame(raf); };
+};
+
+GAME.masse = function (el) {
+  var R = [
+    { L: [["H₂", { H: 2 }], ["O₂", { O: 2 }]], Rr: [["H₂O", { H: 2, O: 1 }]], sol: [2, 1, 2] },
+    { L: [["N₂", { N: 2 }], ["H₂", { H: 2 }]], Rr: [["NH₃", { N: 1, H: 3 }]], sol: [1, 3, 2] },
+    { L: [["Ca", { Ca: 1 }], ["O₂", { O: 2 }]], Rr: [["CaO", { Ca: 1, O: 1 }]], sol: [2, 1, 2] },
+    { L: [["Al", { Al: 1 }], ["O₂", { O: 2 }]], Rr: [["Al₂O₃", { Al: 2, O: 3 }]], sol: [4, 3, 2] }
+  ], lv = 0, co;
+  function species() { var r = R[lv]; return r.L.concat(r.Rr); }
+  function side(list, off) { var t = {}; list.forEach(function (s, i) { for (var e in s[1]) t[e] = (t[e] || 0) + s[1][e] * co[off + i]; }); return t; }
+  function draw() { var r = R[lv], sp = species(), nl = r.L.length, L = side(r.L, 0), Rt = side(r.Rr, nl), els = Object.keys(Object.assign({}, L, Rt)), ok = els.every(function (e) { return (L[e] || 0) === (Rt[e] || 0); }), minimal = co.join() === r.sol.join(), sumL = 0, sumR = 0, mx = 1;
+    els.forEach(function (e) { sumL += L[e] || 0; sumR += Rt[e] || 0; mx = Math.max(mx, L[e] || 0, Rt[e] || 0); });
+    var ang = Math.max(-14, Math.min(14, (sumL - sumR) * 2));
+    var f = ""; sp.forEach(function (s, i) { f += (i === nl ? '<span aria-hidden="true">→</span>' : i > 0 ? '<span aria-hidden="true">+</span>' : "") + '<span class="sp"><button type="button" data-i="' + i + '" data-d="-1" aria-label="Færre ' + s[0] + '">−</button><b>' + co[i] + '</b><button type="button" data-i="' + i + '" data-d="1" aria-label="Flere ' + s[0] + '">+</button></span><span>' + s[0] + '</span>'; });
+    var cnt = ""; els.forEach(function (e) { var a = L[e] || 0, b = Rt[e] || 0; cnt += '<b>' + e + '</b><div><span class="note">venstre ' + a + '</span><div class="b' + (a === b ? " eq" : "") + '" style="width:' + (a / mx * 100) + '%"></div></div><div><span class="note">høyre ' + b + '</span><div class="b' + (a === b ? " eq" : "") + '" style="width:' + (b / mx * 100) + '%"></div></div>'; });
+    var pan = function (x) { return '<g transform="translate(' + x + ',0) rotate(' + ang + ' 0 0)"><path d="M-44 14 H44 L32 40 H-32 Z" fill="var(--c-soft)" stroke="var(--c)" stroke-width="3"/></g>'; };
+    var beam = '<g transform="translate(200,56) rotate(' + (-ang) + ')"><path d="M-130 0 H130" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><path d="M-130 0 V14 M130 0 V14" stroke="var(--ink)" stroke-width="3"/><g transform="translate(-130,0)"><g transform="rotate(' + ang + ')"><path d="M-44 14 H44 L32 40 H-32 Z" fill="var(--c-soft)" stroke="var(--c)" stroke-width="3"/>' + txt(0, 33, sumL + " atomer", 13, 900, "var(--ink)") + '</g></g><g transform="translate(130,0)"><g transform="rotate(' + ang + ')"><path d="M-44 14 H44 L32 40 H-32 Z" fill="var(--c-soft)" stroke="var(--c)" stroke-width="3"/>' + txt(0, 33, sumR + " atomer", 13, 900, "var(--ink)") + '</g></g></g>';
+    var s = svg("0 0 400 170", '<path d="M200 56 V150 M165 150 H235" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>' + beam + '<circle cx="200" cy="56" r="7" fill="var(--a)"/>', "Vekt: venstre " + sumL + " atomer, høyre " + sumR);
+    if (ok && minimal && lv === R.length - 1) { markDone("spill"); xp("spill"); }
+    el.innerHTML = '<div class="card"><div class="row" style="justify-content:space-between"><span class="kicker">Balansevekta · nivå ' + (lv + 1) + ' av ' + R.length + (lv === 3 ? " (utfordring)" : "") + '</span><span class="pill">Få vekta i balanse</span></div><div class="vis" style="background:var(--surface)">' + s + '</div><div class="formula">' + f + '</div><div class="cnt">' + cnt + '</div><div id="mfb" aria-live="polite">' + (ok && minimal ? '<div class="msg ok">Balansert! Like mange atomer på begge sider, og ingen forsvant. ' + (lv < R.length - 1 ? '</div><div class="row" style="margin-top:.7rem"><button class="btn" id="mn" type="button">Neste nivå →</button></div>' : 'Du klarte alle nivåene.</div>') : ok ? '<div class="msg info">Vekta er i balanse, men du kan bruke mindre tall. Prøv å dele alle tallene på 2.</div>' : '<div class="msg info">Du kan bare endre tallene foran. De små tallene i formlene må ikke endres.</div>') + '</div></div>';
+    Array.prototype.forEach.call(el.querySelectorAll(".sp button"), function (b) { b.onclick = function () { var i = +b.dataset.i; co[i] = Math.max(1, Math.min(9, co[i] + +b.dataset.d)); draw(); var again = el.querySelector('.sp button[data-i="' + i + '"][data-d="' + b.dataset.d + '"]'); if (again) again.focus(); }; });
+    if ($("mn")) $("mn").onclick = function () { lv++; co = species().map(function () { return 1; }); draw(); };
+  }
+  co = species().map(function () { return 1; }); draw(); return null;
+};
+
+/* ---------- Start ---------- */
+drawMap(); score(); select("atomer", false);
+/* Dyplenke fra emne-lista: window.lab3cOpen("oktett") */
+window.lab3cOpen = function (id) { if (!topic(id)) return false; select(id, false); return true; };
+ } catch (err) { console.error("Kjemi-labben:", err); }
+})();
+</script>
+</html>

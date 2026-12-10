@@ -1,0 +1,105 @@
+{
+  "site": "https://naturfag.sandvold.as",
+  "name": "Naturfag-laben",
+  "pages": [
+    {
+      "path": "/",
+      "body": "home",
+      "title": "Naturfag-laben 8.–10. trinn — Utforsk verden, livet og energien",
+      "og_title": "Naturfag-laben 8.–10. trinn",
+      "description": "Interaktiv naturfag for ungdomsskolen: tankekart over 8., 9. og 10. trinn, med kjemi-lab, spill, tegneserier, quiz og øvingsoppgaver. Gratis og uten innlogging.",
+      "nav": "Hovedside",
+      "priority": "1.0",
+      "changefreq": "weekly",
+      "legacy": true
+    },
+    {
+      "path": "/8-trinn/",
+      "body": "trinn8",
+      "title": "Naturfag 8. trinn — temaer og kompetansemål | Naturfag-laben",
+      "og_title": "Naturfag 8. trinn — temaer og kompetansemål",
+      "description": "Oversikt over naturfag på 8. trinn: grunnleggende kjemi, platetektonikk, celler og evolusjon, med kompetansemål fra læreplanen.",
+      "nav": "8. trinn",
+      "crumbs": [["8. trinn", null]],
+      "priority": "0.8",
+      "changefreq": "weekly"
+    },
+    {
+      "path": "/8-trinn/kjemi/",
+      "body": "kjemi",
+      "scripts": ["kjemi"],
+      "title": "Kjemi 8. trinn — atomer, bindinger og reaksjoner | Naturfag-laben",
+      "og_title": "Grunnleggende kjemi 8. trinn — atomer, bindinger og reaksjoner",
+      "description": "Lær kjemi på 8. trinn: bygg atomer, forstå periodesystemet, oktettregelen og bindinger. Interaktivt tankekart, spill, tegneserier, quiz og øvingsoppgaver. Gratis.",
+      "nav": "Grunnleggende kjemi",
+      "crumbs": [["8. trinn", "/8-trinn/"], ["Grunnleggende kjemi", null]],
+      "priority": "0.9",
+      "changefreq": "weekly",
+      "schema": {
+        "@type": "LearningResource",
+        "name": "Grunnleggende kjemi 8. trinn",
+        "inLanguage": "nb",
+        "educationalLevel": "Ungdomsskole, 8. trinn",
+        "learningResourceType": ["interaktiv oppgave", "quiz", "spill", "tegneserie", "tankekart"],
+        "teaches": ["atomer", "periodesystemet", "oktettregelen", "kjemiske bindinger", "faser", "kjemiske reaksjoner", "massebevaring"],
+        "isAccessibleForFree": true
+      }
+    },
+    {
+      "path": "/9-trinn/",
+      "body": "trinn9",
+      "title": "Naturfag 9. trinn — temaer og kompetansemål | Naturfag-laben",
+      "og_title": "Naturfag 9. trinn — temaer og kompetansemål",
+      "description": "Oversikt over naturfag på 9. trinn: økosystemet, immunforsvaret, nerve- og hormonsystemet, seksualitet og mer om celler, med kompetansemål.",
+      "nav": "9. trinn",
+      "crumbs": [["9. trinn", null]],
+      "priority": "0.7",
+      "changefreq": "monthly"
+    },
+    {
+      "path": "/10-trinn/",
+      "body": "trinn10",
+      "title": "Naturfag 10. trinn — temaer og kompetansemål | Naturfag-laben",
+      "og_title": "Naturfag 10. trinn — temaer og kompetansemål",
+      "description": "Oversikt over naturfag på 10. trinn: organisk kjemi og energi, fysikk (bevegelses- og stillingsenergi), bærekraft, klima og karbonkretsløpet.",
+      "nav": "10. trinn",
+      "crumbs": [["10. trinn", null]],
+      "priority": "0.7",
+      "changefreq": "monthly"
+    },
+    {
+      "path": "/404.html",
+      "body": "notfound",
+      "title": "Siden finnes ikke | Naturfag-laben",
+      "og_title": "Siden finnes ikke",
+      "description": "Siden du lette etter finnes ikke. Gå til hovedsiden for naturfag på ungdomsskolen.",
+      "noindex": true,
+      "sitemap": false
+    }
+  ],
+  "legacy_hashes": {
+    "kjemi-hoved": "/8-trinn/kjemi/",
+    "kjemi-tankekart": "/8-trinn/kjemi/#kjemi-tankekart",
+    "atom-lab": "/8-trinn/kjemi/#atom-lab",
+    "minispill-lab": "/8-trinn/kjemi/#minispill-lab",
+    "lab3c": "/8-trinn/kjemi/#lab3c",
+    "media-senter": "/8-trinn/kjemi/#media-senter",
+    "flashcards-lab": "/8-trinn/kjemi/#flashcards-lab",
+    "quiz-lab": "/8-trinn/kjemi/#quiz-lab",
+    "ovingsoppgaver": "/8-trinn/kjemi/#ovingsoppgaver",
+    "trinn-8": "/8-trinn/",
+    "trinn-9": "/9-trinn/",
+    "trinn-10": "/10-trinn/",
+    "tema-platetektonikk": "/8-trinn/#tema-platetektonikk",
+    "tema-celler": "/8-trinn/#tema-celler",
+    "tema-evolusjon": "/8-trinn/#tema-evolusjon",
+    "tema-okosystem": "/9-trinn/#tema-okosystem",
+    "tema-immun": "/9-trinn/#tema-immun",
+    "tema-nerve": "/9-trinn/#tema-nerve",
+    "tema-seksualitet": "/9-trinn/#tema-seksualitet",
+    "tema-mer-celler": "/9-trinn/#tema-mer-celler",
+    "tema-organisk": "/10-trinn/#tema-organisk",
+    "tema-fysikk": "/10-trinn/#tema-fysikk",
+    "tema-baerekraft": "/10-trinn/#tema-baerekraft"
+  }
+}
