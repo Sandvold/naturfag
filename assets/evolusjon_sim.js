@@ -289,7 +289,7 @@
   // Base-mat per rute per år (hvor mye energi hele ruta gir)
   var BASE_FOOD = [0, 8.2, 3.6, 5.0, 4.4, 6.8];
   // Predasjons-eksponering per biom i Fase 4
-  var PRED_BASE = [0, 1.0, 0.22, 0.48, 0.92, 0.55];
+  var PRED_BASE = [0, 1.0, 0.13, 0.45, 0.90, 0.55];
 
   var MAX_POP = 4500;
 
@@ -335,6 +335,7 @@
       var cursor = 0;
       for (var t = 0; t < TRAIT_LIST.length; t++) {
         var bit = TRAIT_LIST[t].bit;
+        if (bit === TRAIT.CAMO) continue; // Pelsfarge-variasjon (kamuflasje) spres uavhengig under
         if (opts.enabledTraits && !(opts.enabledTraits & bit)) continue;
         for (var c = 0; c < perTrait && cursor < st.count; c++) {
           var bm = activeBiomes[c % activeBiomes.length];
@@ -342,6 +343,14 @@
           st.tile[cursor] = pool[(rng() * pool.length) | 0];
           st.traits[cursor] = bit;
           cursor++;
+        }
+      }
+      // Naturlig pelsfarge-variasjon (kamuflasje) finnes uavhengig hos en liten andel (~4 % ved 1 % standard)
+      if (!opts.enabledTraits || (opts.enabledTraits & TRAIT.CAMO)) {
+        var camoCount = Math.max(perTrait, Math.round(perTrait * 4));
+        for (var cc = 0; cc < camoCount && cc < st.count; cc++) {
+          var pick = (rng() * st.count) | 0;
+          st.traits[pick] |= TRAIT.CAMO;
         }
       }
     }
@@ -629,7 +638,7 @@
     var nb = buildNeighbors(st.grid);
     var history = [collectStats(st, 0, { hunger: 0, cold: 0, thirst: 0, predator: 0, oldAge: 0 })];
     var raptors = opts.phase === 4;
-    var mutRate = opts.phase === 3 ? (opts.mutationRate != null ? opts.mutationRate : 0.0004) : 0;
+    var mutRate = opts.phase === 3 ? (opts.mutationRate != null ? opts.mutationRate : 0.001) : 0;
     for (var y = 0; y < years; y++) {
       history.push(stepYear(st, nb, { raptors: raptors, raptorYear: y, mutationRate: mutRate }));
       if (st.count === 0) {
