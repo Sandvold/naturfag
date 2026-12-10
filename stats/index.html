@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Statistikk · Naturfag-laben</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --neon: #38f5d0; --neon2: #ff4fd8; --bg: #0b0a1a; --ink: #e9e6ff; --dim: #9a96c4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: radial-gradient(120% 90% at 50% 0%, #1d1a44 0%, var(--bg) 60%); color: var(--ink); font-family: 'DM Sans', system-ui, sans-serif; display: grid; place-items: center; padding: 24px max(16px, env(safe-area-inset-left)); }
+  main { width: min(760px, 100%); display: grid; gap: 28px; text-align: center; }
+  h1 { margin: 0; font-size: clamp(1.2rem, 1rem + 1vw, 1.6rem); font-weight: 700; color: var(--dim); letter-spacing: .04em; }
+  .board { border: 2px solid var(--neon); border-radius: 28px; padding: clamp(24px, 6vw, 48px) 16px; box-shadow: 0 0 18px rgb(56 245 208 / .55), inset 0 0 22px rgb(56 245 208 / .18); background: rgb(8 7 24 / .7); }
+  .label { font-size: .85rem; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); }
+  .num { font-weight: 900; font-variant-numeric: tabular-nums; font-size: clamp(3.4rem, 2rem + 9vw, 7rem); line-height: 1.1; color: #fff; text-shadow: 0 0 6px var(--neon), 0 0 18px var(--neon), 0 0 42px var(--neon); animation: flicker 6s infinite; }
+  .sub { margin-top: 18px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .chip { border: 1.5px solid var(--neon2); border-radius: 99px; padding: 6px 16px; font-weight: 700; color: #fff; text-shadow: 0 0 8px var(--neon2); box-shadow: 0 0 10px rgb(255 79 216 / .35); }
+  .row { display: grid; gap: 12px; justify-items: center; }
+  button, a.btn { font: inherit; font-weight: 700; cursor: pointer; border-radius: 99px; padding: 12px 24px; min-height: 48px; border: 2px solid var(--neon); background: transparent; color: var(--neon); text-decoration: none; display: inline-flex; align-items: center; }
+  button[aria-pressed="true"] { background: var(--neon); color: #07131a; }
+  button:focus-visible, a:focus-visible { outline: 3px solid #ffd23f; outline-offset: 3px; }
+  .note { color: var(--dim); font-size: .92rem; max-width: 52ch; margin: 0 auto; }
+  @keyframes flicker { 0%, 92%, 100% { opacity: 1; } 93% { opacity: .82; } 94% { opacity: 1; } 96% { opacity: .9; } }
+  @media (prefers-reduced-motion: reduce) { .num { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Naturfag-laben · statistikk</h1>
+  <section class="board" aria-live="polite">
+    <div class="label">Sidevisninger totalt</div>
+    <div class="num" id="total">···</div>
+    <div class="sub"><span class="chip" id="today">i dag: ···</span></div>
+  </section>
+  <section class="row">
+    <button type="button" id="skip" aria-pressed="false">Ikke tell mine besøk</button>
+    <p class="note" id="skipnote"></p>
+    <a class="btn" href="https://sandvold.goatcounter.com" rel="noopener">Åpne full statistikk</a>
+  </section>
+  <p class="note">Telleren bruker GoatCounter. Den lagrer ingen informasjonskapsler og ingen personopplysninger. Denne siden telles ikke selv og er ikke søkbar.</p>
+</main>
+<script>
+(function () {
+  var base = "https://sandvold.goatcounter.com/counter/";
+  var tot = document.getElementById("total"), today = document.getElementById("today");
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u2009"); }
+  function countUp(el, to) { var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; if (reduce || to < 2) { el.textContent = fmt(to); return; } var t0 = null; function step(t) { if (t0 === null) t0 = t; var p = Math.min(1, (t - t0) / 1200); el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(step); } requestAnimationFrame(step); }
+  function get(url, cb, fail) { fetch(url).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { cb(parseInt(String(j.count).replace(/\D/g, ""), 10) || 0); }).catch(fail); }
+  var d = new Date(), iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  get(base + "TOTAL.json", function (n) { countUp(tot, n); }, function () { tot.textContent = "–"; document.querySelector(".label").textContent = "Telleren er ikke slått på i GoatCounter ennå"; });
+  get(base + "TOTAL.json?start=" + iso + "&end=" + iso, function (n) { today.textContent = "i dag: " + fmt(n); }, function () { today.hidden = true; });
+  var btn = document.getElementById("skip"), note = document.getElementById("skipnote");
+  function paint() { var on = false; try { on = localStorage.getItem("skipgc") === "t"; } catch (e) {} btn.setAttribute("aria-pressed", String(on)); btn.textContent = on ? "Dine besøk telles ikke (trykk for å telle igjen)" : "Ikke tell mine besøk"; note.textContent = on ? "Denne nettleseren er utelukket fra statistikken." : "Gjelder bare denne nettleseren på denne enheten."; }
+  btn.addEventListener("click", function () { try { if (localStorage.getItem("skipgc") === "t") localStorage.removeItem("skipgc"); else localStorage.setItem("skipgc", "t"); } catch (e) { note.textContent = "Nettleseren tillater ikke lagring her."; return; } paint(); });
+  paint();
+})();
+</script>
+</body>
+</html>
