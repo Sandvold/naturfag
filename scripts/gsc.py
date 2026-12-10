@@ -42,9 +42,10 @@ except Exception as e:
     tilgjengelige = []
     print("Kunne ikke liste eiendommer:", str(e)[:200])
 print("Service-kontoen har tilgang til:", tilgjengelige or "ingen eiendommer")
-for t in tilgjengelige:
-    if "sandvold" in t and t not in SITES:
-        SITES.insert(0, t)
+SITES = [t for t in tilgjengelige if "naturfag.sandvold.as" in t] + [x for x in SITES if x in tilgjengelige]
+if not SITES:
+    print("Service-kontoen mangler tilgang til naturfag.sandvold.as i Search Console")
+    sys.exit(1)
 
 last_err = None
 for site in SITES:
