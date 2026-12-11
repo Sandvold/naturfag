@@ -81,6 +81,9 @@
       "sitemap": false
     }
   ],
+  "external_nav": [
+    { "label": "Matte", "href": "https://matte.sandvold.as" }
+  ],
   "legacy_hashes": {
     "kjemi-hoved": "/8-trinn/kjemi/",
     "kjemi-tankekart": "/8-trinn/kjemi/#kjemi-tankekart",
