@@ -125,6 +125,131 @@ def tree_map(name):
             f'      <ul class="tree-list" style="--tc:{m["color"]}" aria-label="{esc(m["label"])}">' + ''.join(lis) + '</ul>')
 
 
+def _slug_tag(s):
+    import re as _re
+    s = s.lower().strip()
+    s = s.replace('æ', 'ae').replace('ø', 'o').replace('å', 'a')
+    return _re.sub(r'[^a-z0-9-]+', '-', s).strip('-')
+
+
+def _clean_text(s):
+    import re as _re
+    return _re.sub(r'\s+', ' ', html.unescape(_re.sub(r'<[^>]+>', ' ', s))).strip()
+
+
+def build_search_index(cfg):
+    """Bygger kompakt søkeindeks (tittel, lenke, kategori, beskrivelse, #tagger) fra hele nettstedet."""
+    import re as _re
+    items = []
+    seen = set()
+
+    def add(title, url, cat, desc='', tags=()):
+        title = _clean_text(title)
+        desc = _clean_text(desc)[:150]
+        if not title or not url:
+            return
+        key = (url, title.lower())
+        if key in seen:
+            return
+        seen.add(key)
+        tag_set = []
+        def push_tag(raw):
+            t = _clean_text(raw).lstrip('#').lower()
+            if t and len(t) >= 2 and t not in tag_set:
+                tag_set.append(t)
+            sl = _slug_tag(t)
+            if sl and len(sl) >= 2 and sl != t and sl not in tag_set:
+                tag_set.append(sl)
+        # Hent #id fra url som automatisk tag
+        if '#' in url:
+            h = url.split('#', 1)[1]
+            push_tag(h)
+            if h.startswith('tema-'):
+                push_tag(h[5:])
+        for tg in tags:
+            push_tag(tg)
+        items.append({'t': title, 'u': url, 'k': cat, 'd': desc, 'tags': tag_set[:10]})
+
+    # 1. Sider fra src/pages.json
+    for page in cfg['pages']:
+        if page.get('noindex'):
+            continue
+        p = page['path']
+        cat = page.get('nav') or page.get('topnav') or 'Naturfag'
+        tags = []
+        if p.startswith('/8-trinn'): tags.append('8-trinn')
+        elif p.startswith('/9-trinn'): tags.append('9-trinn')
+        elif p.startswith('/10-trinn'): tags.append('10-trinn')
+        if page.get('schema', {}).get('teaches'):
+            tags.extend(page['schema']['teaches'])
+        if page.get('schema', {}).get('learningResourceType'):
+            tags.extend(page['schema']['learningResourceType'])
+        add(page.get('og_title') or page['title'], p, cat, page.get('description', ''), tags)
+
+        # 2. Seksjoner og <details> med id i kildefilen
+        body = read('src', 'pages', page['body'] + '.html')
+        skip_ids = {'top', 'kjemi-hoved', 'trinn-8', 'trinn-9', 'trinn-10', 'lab3c-host'}
+        # <details id="..."><summary>...</summary>...</details>
+        for m in _re.finditer(r'<details[^>]*\bid="([^"]+)"[^>]*>(.*?)</details>', body, _re.S):
+            sid, inner = m.group(1), m.group(2)
+            if sid in skip_ids:
+                continue
+            sm = _re.search(r'<summary[^>]*>(.*?)</summary>', inner, _re.S)
+            stitle = _clean_text(sm.group(1)) if sm else sid
+            rest = _clean_text(_re.sub(r'<summary[^>]*>.*?</summary>', '', inner, count=1, flags=_re.S))
+            extra_tags = list(tags[:2])
+            if 'begrep' in sid: extra_tags.extend(['begreper', 'ordliste', 'definisjoner'])
+            if 'teoribok' in sid: extra_tags.extend(['teori', 'bok', 'lese', 'pdf'])
+            add(stitle, p + '#' + sid, cat, rest, extra_tags)
+
+        # <article/section id="..."> med første h2/h3
+        for m in _re.finditer(r'<(?:article|section)([^>]*\bid="([^"]+)"[^>]*)>(.*?)(?=</(?:article|section)>)', body, _re.S):
+            attrs, sid, inner = m.group(1), m.group(2), m.group(3)
+            if sid in skip_ids or sid.startswith('tema-'):
+                continue
+            hm = _re.search(r'<h[23][^>]*>(.*?)</h[23]>', inner, _re.S)
+            if not hm:
+                am = _re.search(r'aria-label="([^"]+)"', attrs)
+                stitle = am.group(1) if am else ''
+            else:
+                stitle = _clean_text(hm.group(1))
+            if not stitle:
+                continue
+            pm = _re.search(r'<p[^>]*>(.*?)</p>', inner, _re.S)
+            sdesc = _clean_text(pm.group(1)) if pm else ''
+            dt_m = _re.search(r'data-tags="([^"]+)"', attrs)
+            extra = [x.strip() for x in dt_m.group(1).split(',')] if dt_m else []
+            extra.extend(tags[:2])
+            if 'quiz' in sid: extra.extend(['quiz', 'sporsmal', 'test'])
+            if 'spill' in sid or 'lab' in sid: extra.extend(['spill', 'interaktiv'])
+            if 'media' in sid: extra.extend(['podkast', 'sang', 'tegneserie', 'lyd'])
+            if 'flashcard' in sid: extra.extend(['flashcards', 'begreper', 'kort'])
+            if 'ovingsoppgaver' in sid: extra.extend(['oppgaver', 'oving'])
+            add(stitle, p + '#' + sid, cat, sdesc, extra)
+
+        # 3. Begrepsliste (<dt>/<dd>)
+        if '<dl' in body:
+            for dm in _re.finditer(r'<dt[^>]*>(.*?)</dt>\s*<dd[^>]*>(.*?)</dd>', body, _re.S):
+                term, dfn = _clean_text(dm.group(1)), _clean_text(dm.group(2))
+                add(term, p + '#begrepsliste', cat + ' · Begrep', dfn, [term, 'begrep', 'ordliste'] + tags[:2])
+
+    # 4. Tankekart-noder fra src/maps/*.json
+    maps_dir = os.path.join(SRC, 'maps')
+    if os.path.isdir(maps_dir):
+        for fn in sorted(os.listdir(maps_dir)):
+            if not fn.endswith('.json'):
+                continue
+            m = json.loads(read('src', 'maps', fn))
+            cat = m['center']['name']
+            trinn_tag = fn.replace('.json', '').replace('trinn', '') + '-trinn'
+            for t in m.get('topics', []):
+                add(t['name'], t['href'], cat, t.get('short', ''), [trinn_tag, t['name']])
+                for c in t.get('children', []):
+                    add(c['name'], c['href'], cat + ' · ' + t['name'], '', [trinn_tag, t['name'], c['name']])
+
+    return json.dumps(items, ensure_ascii=False, separators=(',', ':'))
+
+
 def build():
     cfg = json.loads(read('src', 'pages.json'))
     layout = read('src', 'layout.html')
@@ -153,6 +278,7 @@ def build():
             out.append(f'<a class="btn btn-soft btn-sm ext" href="{e["href"]}">{esc(e["label"])} ↗</a>')
         return '<nav class="topnav" aria-label="Hovedmeny">' + ''.join(out) + '</nav>'
     files = {}
+    files['assets/search-index.json'] = build_search_index(cfg)
     css_v, core_v = ver('assets/site.css'), ver('assets/core.js')
     for page in cfg['pages']:
         body = read('src', 'pages', page['body'] + '.html').rstrip('\n')
