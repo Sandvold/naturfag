@@ -124,6 +124,16 @@
         <div class="row" id="highlight-bar"></div>
       </div>
       <div class="note" id="trait-info" style="background:var(--soft);padding:7px 12px;border-radius:10px;" hidden></div>
+      <div class="timeline" id="timeline-bar" hidden>
+        <button type="button" class="btn-primary" id="play-btn">▶ Spill av</button>
+        <button type="button" id="step1-btn">+1 år</button>
+        <button type="button" id="step10-btn">+10 år</button>
+        <button type="button" id="speed-btn">Hastighet: 1×</button>
+        <input type="range" id="year-slider" min="0" max="100" value="0" aria-label="Velg år">
+        <strong id="year-label" style="min-width: 5.5em; text-align: right; font-variant-numeric: tabular-nums;">År 0 / 100</strong>
+      </div>
+      <div class="log-box" id="auto-log" style="padding: 8px 12px; font-size: .86rem;">Tegn øya di med minst 3 biomer, eller velg en ferdig øy over, og gå videre til Fase 2!</div>
+      <div class="note" id="mut-log" hidden style="background: var(--soft); border-radius: 10px; padding: 7px 11px; font-size: .8rem; line-height: 1.4;"></div>
       <div class="canvas-wrap">
         <canvas id="island-canvas" width="1280" height="880" aria-label="Interaktivt øykart for Hamsterøya"></canvas>
         <div class="tile-ring" id="tile-ring"></div>
@@ -137,16 +147,6 @@
         <span class="note" id="map-hint"></span>
       </div>
       <div class="legend" id="map-legend"></div>
-      <div class="timeline" id="timeline-bar" hidden>
-        <button type="button" class="btn-primary" id="play-btn">▶ Spill av</button>
-        <button type="button" id="step1-btn">+1 år</button>
-        <button type="button" id="step10-btn">+10 år</button>
-        <button type="button" id="speed-btn">Hastighet: 1×</button>
-        <input type="range" id="year-slider" min="0" max="100" value="0" aria-label="Velg år">
-        <strong id="year-label" style="min-width: 5.5em; text-align: right; font-variant-numeric: tabular-nums;">År 0 / 100</strong>
-      </div>
-      <div class="log-box" id="auto-log">Tegn øya di med minst 3 biomer, eller velg en ferdig øy over, og gå videre til Fase 2!</div>
-      <div class="note" id="mut-log" hidden style="background: var(--soft); border-radius: 10px; padding: 9px 12px;"></div>
     </div>
 
     <div class="card">
