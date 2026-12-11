@@ -772,8 +772,8 @@
     var popLeg = document.getElementById('pop-legend');
     var refHist = null;
     if (state.phase === 3 && state.res2) { refHist = state.res2.history; if (popLeg) popLeg.textContent = 'Stiplet = Fase 2'; }
-    else if (state.phase === 4 && state.isVariantB && state.res4a) { refHist = state.res4a.history; if (popLeg) popLeg.textContent = 'Stiplet = Variant A'; }
-    else if (popLeg) { popLeg.textContent = state.phase === 4 ? 'År 100–200 (med rovfugl)' : 'Bæreevne over 100 år'; }
+    else if (state.phase === 4 && state.isVariantB && state.res4a) { refHist = state.res4a.history; if (popLeg) popLeg.textContent = 'Stiplet = Variant A · Rød = rovfugl'; }
+    else if (popLeg) { popLeg.textContent = state.phase === 4 ? 'Grønn = hamstere · Rød = rovfugl' : 'Bæreevne over 100 år'; }
     if (refHist) {
       for (var ri = 0; ri < refHist.length; ri++) if (refHist[ri].total > maxP) maxP = refHist[ri].total;
     }
@@ -791,6 +791,20 @@
     var curX = pL + (state.yearIdx / (hist.length - 1)) * cw;
     var curY = pT + ch - (cur.total / maxP) * ch;
     var yearOff = state.phase === 4 ? 100 : 0;
+    var raptOverlay = '';
+    if (state.phase === 4) {
+      var maxROv = 10;
+      for (var ro = 0; ro < hist.length; ro++) if ((hist[ro].raptors || 0) > maxROv) maxROv = hist[ro].raptors;
+      maxROv = Math.ceil(maxROv / 5) * 5;
+      var roPts = [];
+      for (var ro2 = 0; ro2 <= state.yearIdx; ro2++) {
+        roPts.push((pL + (ro2 / (hist.length - 1)) * cw).toFixed(1) + ',' + (pT + ch - ((hist[ro2].raptors || 0) / maxROv) * ch).toFixed(1));
+      }
+      var roCurY = pT + ch - ((cur.raptors || 0) / maxROv) * ch;
+      raptOverlay =
+        '<polyline fill="none" stroke="#dc2626" stroke-width="2" opacity="0.85" stroke-linejoin="round" points="' + roPts.join(' ') + '"/>' +
+        '<circle cx="' + curX.toFixed(1) + '" cy="' + roCurY.toFixed(1) + '" r="3.5" fill="#dc2626"/>';
+    }
     popSvg.innerHTML =
       '<line x1="' + pL + '" y1="' + (pT + ch) + '" x2="' + (W - pR) + '" y2="' + (pT + ch) + '" stroke="#cbd5e1"/>' +
       '<text x="' + (pL - 5) + '" y="' + (pT + 6) + '" text-anchor="end" font-size="11" fill="#4b656c">' + maxP + '</text>' +
@@ -799,7 +813,8 @@
       '<text x="' + (W - pR) + '" y="' + (H - 4) + '" text-anchor="end" font-size="11" fill="#4b656c">År ' + (yearOff + 100) + '</text>' +
       refLine +
       '<polyline fill="none" stroke="#0b7a6c" stroke-width="2.8" stroke-linejoin="round" points="' + pts.join(' ') + '"/>' +
-      '<circle cx="' + curX.toFixed(1) + '" cy="' + curY.toFixed(1) + '" r="4.5" fill="#0b7a6c"/>';
+      '<circle cx="' + curX.toFixed(1) + '" cy="' + curY.toFixed(1) + '" r="4.5" fill="#0b7a6c"/>' +
+      raptOverlay;
 
     // 1b. Rovfuglgraf (synlig i Fase 4)
     if (raptCard && !raptCard.hidden && raptSvg) {
