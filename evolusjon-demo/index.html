@@ -766,7 +766,7 @@
 
     // 1. Bestandsgraf
     var W = 420, H = 135, pL = 34, pR = 10, pT = 10, pB = 22, cw = W - pL - pR, ch = H - pT - pB;
-    var maxP = 1100;
+    var maxP = state.phase === 4 ? 150 : 1100;
     for (var i = 0; i < hist.length; i++) if (hist[i].total > maxP) maxP = hist[i].total;
     var refLine = '';
     var popLeg = document.getElementById('pop-legend');
@@ -776,6 +776,9 @@
     else if (popLeg) { popLeg.textContent = state.phase === 4 ? 'År 100–200 (med rovfugl)' : 'Bæreevne over 100 år'; }
     if (refHist) {
       for (var ri = 0; ri < refHist.length; ri++) if (refHist[ri].total > maxP) maxP = refHist[ri].total;
+    }
+    if (state.phase === 4) maxP = Math.max(200, Math.ceil((maxP * 1.12) / 100) * 100);
+    if (refHist) {
       var rPts = refHist.map(function (h, idx) {
         return (pL + (idx / (refHist.length - 1)) * cw).toFixed(1) + ',' + (pT + ch - (h.total / maxP) * ch).toFixed(1);
       }).join(' ');

@@ -533,17 +533,20 @@
           var pKill = totalW > 0 ? Math.min(0.75, (vuln[r2] / totalW) * killBudget) : 0;
           if (rng() < pKill) killAt(r2, 'predator');
         }
-        // Rovfuglbestandens vekst/nedgang etter fangst per fugl (rovdyr–byttedyr-dynamikk)
+        // Rovfuglbestandens vekst/nedgang med 1 års forsinkelse (unger vokser opp året etter godt matår)
         var foodPerBird = deaths.predator / Math.max(1, st.raptors);
-        var netRate = (foodPerBird - 4.8) * 0.085;
+        var laggedFood = st.prevFoodPerBird != null ? st.prevFoodPerBird : foodPerBird;
+        st.prevFoodPerBird = foodPerBird;
+        var netRate = (laggedFood - 4.8) * 0.095;
         if (netRate > 0) {
-          netRate = Math.min(0.45, netRate) * Math.max(0, 1 - st.raptors / 28);
+          netRate = Math.min(0.48, netRate) * Math.max(0, 1 - st.raptors / 28);
         } else {
-          netRate = Math.max(-0.24, netRate);
+          netRate = Math.max(-0.28, netRate);
         }
         st.raptors = Math.max(0, st.raptors * (1 + netRate));
         if (st.raptors < 0.6) st.raptors = 0;
       } else {
+        st.prevFoodPerBird = 0;
         st.raptors *= 0.58;
         if (st.raptors < 0.6) st.raptors = 0;
       }
@@ -713,6 +716,7 @@
     if (opts.injectDefense) injectDefenseVariation(st, opts.injectPct || 0.015);
     var nb = buildNeighbors(st.grid);
     var raptors = opts.phase === 4 && !opts.noRaptors;
+    st.prevFoodPerBird = null;
     if (raptors) st.raptors = opts.startRaptors != null ? opts.startRaptors : 2;
     else st.raptors = 0;
     var initStats = collectStats(st, 0, { hunger: 0, cold: 0, thirst: 0, predator: 0, oldAge: 0 });
