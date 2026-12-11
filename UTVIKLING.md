@@ -1,5 +1,7 @@
 # Utvikling av naturfag.sandvold.as
 
+> Korte, felles regler for AI-agenter (Claude Code, Antigravity m.fl.) står i `AGENTS.md`. Denne filen er den lengre forklaringen.
+
 Nettstedet er statisk (GitHub Pages). Sidene bygges fra `src/` med ett script, og sjekkes med ett annet.
 
 ## Daglig arbeidsflyt
