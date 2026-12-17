@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-16",
- "from": "2026-11-16",
- "to": "2026-12-13",
+ "updated": "2026-12-17",
+ "from": "2026-11-17",
+ "to": "2026-12-14",
  "site": "sc-domain:naturfag.sandvold.as",
  "clicks": 0,
- "impressions": 1,
+ "impressions": 2,
  "queries": [
   {
    "query": "naturfag",
@@ -18,9 +18,9 @@
   {
    "page": "https://naturfag.sandvold.as/",
    "clicks": 0,
-   "impressions": 1,
+   "impressions": 2,
    "ctr": 0,
-   "position": 11
+   "position": 17.5
   }
  ],
  "daily": [
@@ -43,8 +43,13 @@
    "date": "2026-12-13",
    "clicks": 0,
    "impressions": 0
+  },
+  {
+   "date": "2026-12-14",
+   "clicks": 0,
+   "impressions": 1
   }
  ],
  "ctr": 0.0,
- "position": 11.0
+ "position": 17.5
 }
