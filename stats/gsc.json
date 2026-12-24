@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-23",
- "from": "2026-11-23",
- "to": "2026-12-20",
+ "updated": "2026-12-24",
+ "from": "2026-11-24",
+ "to": "2026-12-21",
  "site": "sc-domain:naturfag.sandvold.as",
  "clicks": 0,
- "impressions": 6,
+ "impressions": 8,
  "queries": [
   {
    "query": "naturfag",
@@ -19,15 +19,22 @@
    "impressions": 1,
    "ctr": 0,
    "position": 50
+  },
+  {
+   "query": "naturfagsprøven",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 65.5
   }
  ],
  "pages": [
   {
    "page": "https://naturfag.sandvold.as/",
    "clicks": 0,
-   "impressions": 6,
+   "impressions": 8,
    "ctr": 0,
-   "position": 25
+   "position": 35.1
   }
  ],
  "daily": [
@@ -85,8 +92,13 @@
    "date": "2026-12-20",
    "clicks": 0,
    "impressions": 2
+  },
+  {
+   "date": "2026-12-21",
+   "clicks": 0,
+   "impressions": 2
   }
  ],
  "ctr": 0.0,
- "position": 25.0
+ "position": 35.1
 }
