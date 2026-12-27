@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-26",
- "from": "2026-11-26",
- "to": "2026-12-23",
+ "updated": "2026-12-27",
+ "from": "2026-11-27",
+ "to": "2026-12-24",
  "site": "sc-domain:naturfag.sandvold.as",
  "clicks": 0,
  "impressions": 9,
@@ -107,6 +107,11 @@
    "date": "2026-12-23",
    "clicks": 0,
    "impressions": 1
+  },
+  {
+   "date": "2026-12-24",
+   "clicks": 0,
+   "impressions": 0
   }
  ],
  "ctr": 0.0,
