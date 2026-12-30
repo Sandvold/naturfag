@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-29",
- "from": "2026-11-29",
- "to": "2026-12-26",
+ "updated": "2026-12-30",
+ "from": "2026-11-30",
+ "to": "2026-12-27",
  "site": "sc-domain:naturfag.sandvold.as",
  "clicks": 0,
- "impressions": 11,
+ "impressions": 12,
  "queries": [
+  {
+   "query": "kompetansemål naturfag 10",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 15
+  },
   {
    "query": "naturfag",
    "clicks": 0,
@@ -35,6 +42,13 @@
    "impressions": 11,
    "ctr": 0,
    "position": 28.1
+  },
+  {
+   "page": "https://naturfag.sandvold.as/10-trinn/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 15
   }
  ],
  "daily": [
@@ -122,8 +136,13 @@
    "date": "2026-12-26",
    "clicks": 0,
    "impressions": 0
+  },
+  {
+   "date": "2026-12-27",
+   "clicks": 0,
+   "impressions": 1
   }
  ],
  "ctr": 0.0,
- "position": 28.1
+ "position": 27.0
 }
